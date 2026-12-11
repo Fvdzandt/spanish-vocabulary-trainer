@@ -1,4 +1,4 @@
-# Spaanse woordentrainer v6.13 - categorieen
+# Spaanse woordentrainer v6.14 - categorieen
 
 ## Wijzigingen
 - De vijf bestaande hoofdgroepen blijven behouden; de overige vier worden niet op subcategorie gefilterd.
@@ -19,3 +19,11 @@ De import schrijft naar Firestore maar verwijdert geen oude items. Maak vooraf e
 
 ## Niet meegeleverd
 Bestaande manifest.webmanifest, iconen, spanje-foto.jpg, Firestore-regels en Firebase functions zijn niet aangeleverd. Behoud deze bestanden op de bestaande hosting.
+
+## Versie 6.14
+De 24 woordonderwerpen zijn inklapbaar en het hele menu verdwijnt als de hoofdgroep Woorden niet is aangevinkt. De selectie van werkwoorden en vervoegingen blijft ongewijzigd.
+
+## Versie 6.15: afstemming met Spanish Vocabulary Trainer.xlsx
+De vijf tabbladnamen zijn exact gekoppeld aan het aangeleverde workbook, inclusief underscores bij de werkwoorden. De zesde tab Statistieken wordt niet geimporteerd. Kolommen A, B en H worden gebruikt; scores zijn per gebruiker in Firestore opgeslagen. De woordlijst bevat 23 benoemde categorieen; 'Overig' verschijnt alleen als er in Firestore nog woorden zonder categorie bestaan.
+
+Maak een back-up voor import. Dit is een controle van het aangeleverde Excel-exportbestand, niet van de actuele live Google Sheet.
