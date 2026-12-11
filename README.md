@@ -1,4 +1,4 @@
-# Spaanse Woordentrainer A1 - versie 6.3
+# Spaanse Woordentrainer A1 - versie 6.4
 
 Gemaakt door Frank van der Zandt | 11 december 2026 | frank.van.der.zandt@gmail.com
 
@@ -16,7 +16,7 @@ Deze versie bevat de complete webapp met Firebase Google-login, vijf oefencatego
 1. Maak eerst een back-up van de bestaande appbestanden.
 2. Upload alle acht bestanden uit deze ZIP in de root van `spanish-vocabulary-trainer` en vervang de bestaande bestanden.
 3. Commit changes en wacht op GitHub Pages.
-4. Herlaad de website en controleer dat **versie 6.3** zichtbaar is.
+4. Herlaad de website en controleer dat **versie 6.4** zichtbaar is.
 5. Log in met Google en beantwoord een vraag. Test daarna **Herhaal uitspraak**, ook met automatische uitspraak uitgeschakeld.
 
 ## Belangrijk
@@ -29,14 +29,14 @@ Deze versie bevat de complete webapp met Firebase Google-login, vijf oefencatego
 
 ¡Hasta pronto!
 
-## Nieuw in versie 6.3: knoppen tijdens een oefensessie
+## Nieuw in versie 6.4: knoppen tijdens een oefensessie
 
 - **Start oefensessie** is alleen zichtbaar als er geen sessie loopt.
 - **Stop** verschijnt zodra een sessie start.
 - Bij handmatig stoppen of automatisch afronden verdwijnt **Stop** en komt **Start oefensessie** terug.
 - Dit verandert niets aan Firebase, de woordenlijst, scores of uitspraak.
 
-## Versie 6.3: originele foto terug
+## Versie 6.4: originele foto terug
 
 - De door Frank aangeleverde foto is terug als afbeelding bovenaan de app (`spanje-foto.jpg`).
 - Dezelfde foto is gebruikt voor de installeerbare Android/PWA-iconen (`icon-192.png` en `icon-512.png`).
@@ -44,3 +44,11 @@ Deze versie bevat de complete webapp met Firebase Google-login, vijf oefencatego
 - Upload alle **negen** bestanden uit dit pakket naar de root van GitHub.
 - Als Android nog het oude pictogram toont, verwijder de snelkoppeling en installeer de PWA opnieuw.
 - Omdat GitHub Pages publiek is, wordt deze foto ook publiek beschikbaar.
+
+## Versie 6.4: nieuwe indeling
+
+- **Oefenen** staat direct onder de blauwe titelbalk als eerste inhoudsblok na inloggen.
+- **Over de app**, **Inloggen met Google**, **Uitloggen** en **Admin** staan naast elkaar in de blauwe titelbalk.
+- Accountnaam en status staan eveneens in de blauwe titelbalk.
+- Op smalle telefoons springen knoppen automatisch naar een volgende regel.
+- Alle bestaande element-ID's en Firebase-functionaliteit zijn behouden.
