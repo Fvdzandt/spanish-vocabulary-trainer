@@ -23,3 +23,9 @@ Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity
 - De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
 - Bestaande woorden en scores worden niet verwijderd.
 - Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
+
+## Versie 6.22
+- Uitgebreid persoonlijk dashboard onder Mijn statistieken, met voortgang per hoofdgroep en woordcategorie.
+- Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
+- Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
+- Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
