@@ -129,3 +129,9 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - Zoekt in de ingeladen Firestore-woordenlijst, in beide richtingen. Ook volledige zinnen die als item in de woordenlijst staan werken.
 - Geen externe vertaaldienst, API-sleutel of nieuwe Firestore-regels nodig. Willekeurige zinnen die niet in de woordenlijst staan worden niet automatisch vertaald.
 - Upload index.html, app.js, sw.js en het nieuwe translator.js. Bestaande overige bestanden blijven behouden.
+
+### Versie 6.48: geen categoriefilter meer
+- De keuze Categorie is verwijderd uit de hoofdpagina.
+- Als de hoofdgroep Woorden is aangevinkt, worden automatisch alle woorden gebruikt, ongeacht de categorie in Google Sheets of Firestore.
+- De zes hoofdgroepen onder Woorden Selectie blijven selecteerbaar.
+- Upload index.html, app.js en sw.js; behoud translator.js uit v6.47 en alle overige bestanden.

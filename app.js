@@ -32,17 +32,14 @@ for(let c of CATS){
 }
   // Subcategorieen zijn een extra filter, niet onderdeel van het Firestore document-ID.
   function subcatOf(w){return String(w.subcat||'Overig').trim()||'Overig';}
-  function renderSubcategories(){
-    const names=[...new Set(words.filter(w=>w.cat==='Woorden').map(subcatOf))].sort((a,b)=>a.localeCompare(b,'nl'));
-    for(const name of names)if(!knownSubcats.has(name)){selectedSubcats.add(name);knownSubcats.add(name);}
-    const box=$('subcategories');box.replaceChildren();$('wordCategories').hidden=!selected.has('Woorden');
-    for(const name of names){const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=selectedSubcats.has(name);cb.onchange=()=>{if(cb.checked)selectedSubcats.add(name);else selectedSubcats.delete(name);stop();updateSubcatStatus(names);};label.append(cb,document.createTextNode(' '+name));box.append(label);}
-    updateSubcatStatus(names);
-  }
+    function renderSubcategories(){
+      // Alle woorden worden automatisch gebruikt; categorie-keuze is verwijderd.
+      $('wordCategories').hidden=true;
+    }
   function updateSubcatStatus(names){const count=names.filter(n=>selectedSubcats.has(n)).length;$('subcategoryStatus').textContent=count+' van '+names.length+' onderwerpen geselecteerd.';$('subcategorySummary').textContent='('+count+' van '+names.length+' geselecteerd)';}
   $('selectAllSubcats').onclick=()=>{for(const w of words.filter(w=>w.cat==='Woorden'))selectedSubcats.add(subcatOf(w));stop();renderSubcategories();};
   $('clearSubcats').onclick=()=>{for(const w of words.filter(w=>w.cat==='Woorden'))selectedSubcats.delete(subcatOf(w));stop();renderSubcategories();};
-  function eligible(w){return selected.has(w.cat)&&(w.cat!=='Woorden'||selectedSubcats.has(subcatOf(w)));}
+  function eligible(w){return selected.has(w.cat);}
 function pool(){let f=$('filter').value;return words.filter(w=>eligible(w)&&w.nl&&w.es).filter(w=>f==='all'||f==='due'&&(!scores.get(w.id)?.due||scores.get(w.id).due<=datePlus(0))||level(scores.get(w.id))===f);}
 function normalizeAnswer(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[¡!¿?.,;:]/g,'').replace(/\s+/g,' ').trim();}
 function choicesFor(w,reverse){const value=x=>reverse?x.nl:x.es;const all=words.filter(x=>eligible(x)&&x.nl&&x.es&&normalizeAnswer(value(x))!==normalizeAnswer(value(w)));const seen=new Set([normalizeAnswer(value(w))]);const out=[w];for(const x of all.sort(()=>Math.random()-.5)){let k=normalizeAnswer(value(x));if(!seen.has(k)){seen.add(k);out.push(x);}if(out.length===4)break;}return out.sort(()=>Math.random()-.5);}
