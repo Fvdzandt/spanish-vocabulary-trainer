@@ -132,7 +132,7 @@ pronunciationToggle.addEventListener('change',()=>{try{localStorage.setItem('spa
 
 // Bijgewerkt overzicht van de geselecteerde hoofdgroepen, ook bij het uitklappen.
 const groupSummary=document.getElementById('practiceGroupsSummary');
-function updatePracticeGroupSummary(){groupSummary.textContent='('+selected.size+' van '+CATS.length+' geselecteerd)';}
+function updatePracticeGroupSummary(){groupSummary.textContent='('+selected.size+' van '+CATS.length+' geselecteerd)';$('wordCategories').hidden=!selected.has('Woorden');}
 document.getElementById('tabs').addEventListener('change',updatePracticeGroupSummary);
 updatePracticeGroupSummary();
 

@@ -103,3 +103,6 @@ De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Setting
 - De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
 - De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
 - Geen wijzigingen aan Google Sheets of Firestore-regels.
+
+## Versie 6.42
+Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
