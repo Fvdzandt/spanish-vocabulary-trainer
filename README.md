@@ -113,3 +113,6 @@ Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselec
 - Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
 - Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
 - Geen wijzigingen aan Google Sheets of Firebase.
+
+## Versie 6.45
+Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.

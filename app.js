@@ -20,9 +20,16 @@ async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(r
 function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));renderSubcategories();if(!session)status('Woordenlijst bijgewerkt: '+words.length+' items.');},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
 onAuthStateChanged(auth,async u=>{resetUI();if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
 $('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
-for(let c of CATS){let label=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.checked=true;x.onchange=()=>{if(x.checked)selected.add(c);else selected.delete(c);stop();renderSubcategories();};label.append(x,document.createTextNode(' '+c));$('tabs').append(label);}
-// Categorie direct onder Woorden, vóór de overige hoofdgroepen.
-const groupTabs=$('tabs');groupTabs.insertBefore($('wordCategories'),groupTabs.children[1]||null);
+for(let c of CATS){
+ const label=document.createElement('label'),x=document.createElement('input');
+ x.type='checkbox';x.className='main-group-checkbox';x.checked=true;
+ x.onchange=()=>{if(x.checked)selected.add(c);else selected.delete(c);stop();renderSubcategories();};
+ label.append(x,document.createTextNode(' '+c));
+ if(c==='Woorden'){
+  const card=document.createElement('div');card.className='word-selection-card';card.append(label);
+  card.append($('wordCategories'));$('tabs').append(card);
+ }else $('tabs').append(label);
+}
   // Subcategorieen zijn een extra filter, niet onderdeel van het Firestore document-ID.
   function subcatOf(w){return String(w.subcat||'Overig').trim()||'Overig';}
   function renderSubcategories(){
@@ -140,7 +147,7 @@ updatePracticeGroupSummary();
 
 // Selecteer of wis alle hoofdgroepen met dezelfde change-handler als handmatig klikken.
 function setAllPracticeGroups(checked){
-  for(const input of document.querySelectorAll('#tabs input[type="checkbox"]')){
+  for(const input of document.querySelectorAll('#tabs input.main-group-checkbox')){
     if(input.checked!==checked){input.checked=checked;input.dispatchEvent(new Event('change',{bubbles:true}));}
   }
   updatePracticeGroupSummary();
