@@ -96,3 +96,10 @@ De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Setting
 - Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
 - Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
 - Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
+
+## Versie 6.41
+- Spaanse gesprekjes is nu de zevende, enkelvoudig selecteerbare oefenmodus.
+- De losse knop Spaanse gesprekjes is verwijderd. Start oefensessie opent het bestaande gespreksvenster wanneer deze modus gekozen is.
+- De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
+- De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
+- Geen wijzigingen aan Google Sheets of Firestore-regels.

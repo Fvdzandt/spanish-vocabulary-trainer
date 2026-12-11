@@ -46,8 +46,8 @@ function finish(){const s=session;resetSpeech();showSentence(null);stop();$('act
 $('typedForm').addEventListener('submit',e=>{e.preventDefault();if(session?.mode!=='typing'||!current)return;answer(normalizeAnswer($('typedAnswer').value)===normalizeAnswer(current.es),null);});
 $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(current.es);};
 
-$('exerciseMode').onchange=()=>{stop();$('exerciseModeSummary').textContent={multiple:'Kies de Spaanse vertaling.',reverse:'Lees Spaans en kies Nederlands.',typing:'Typ zelf het Spaanse antwoord. Accenten zijn optioneel.',listening:'Luister naar Spaans en kies Nederlands.',speaking:'Spreek de Spaanse vertaling uit. De browser controleert de herkende woorden.',exam:'50 willekeurige meerkeuzevragen uit alle hoofdgroepen. Na afloop zie je je score.'}[$('exerciseMode').value];};
-$('start').onclick=()=>start($('exerciseMode').value==='exam');$('stop').onclick=stop;$('filter').onchange=stop;
+$('exerciseMode').onchange=()=>{stop();$('exerciseModeSummary').textContent={multiple:'Kies de Spaanse vertaling.',reverse:'Lees Spaans en kies Nederlands.',typing:'Typ zelf het Spaanse antwoord. Accenten zijn optioneel.',listening:'Luister naar Spaans en kies Nederlands.',speaking:'Spreek de Spaanse vertaling uit. De browser controleert de herkende woorden.',exam:'50 willekeurige meerkeuzevragen uit alle hoofdgroepen. Na afloop zie je je score.',conversation:'Oefen alledaagse Spaanse gesprekjes met meerkeuzeantwoorden en uitspraak.'}[$('exerciseMode').value];};
+$('start').onclick=()=>{const mode=$('exerciseMode').value;if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
 
 // Extra A1 voorbeeldzinnen, uitsluitend gecontroleerde handmatige voorbeelden.
 const SENTENCES={
