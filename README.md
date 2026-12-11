@@ -89,3 +89,10 @@ De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensess
 
 ## Versie 6.39
 De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
+
+## Versie 6.40: Spaanse gesprekjes
+- Nieuwe knop Spaanse gesprekjes op het oefenscherm.
+- Zes A1-situaties met elk vier interactieve dialoogvragen: Kennismaken, Restaurant, Hotel, Supermarkt, De weg vragen, Op het vliegveld.
+- Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
+- Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
+- Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
