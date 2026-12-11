@@ -161,3 +161,9 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - De algemene statistieken en Voortgang per hoofdgroep blijven bestaan.
 - Persoonlijke resultaten blijven opgeslagen; er wordt geen data verwijderd.
 - Upload index.html, app.js en sw.js.
+
+### Versie 6.53: statistiekkaarten passend
+- De kaarten krijgen meer breedte en verdelen zich automatisch over meerdere rijen.
+- Lange teksten, zoals Nog geen antwoorden, blijven binnen hun kaart.
+- Op smalle telefoons worden twee kaarten per rij getoond.
+- Upload index.html en sw.js.
