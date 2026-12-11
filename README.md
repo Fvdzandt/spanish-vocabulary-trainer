@@ -36,3 +36,13 @@ Uitloggen vraagt eerst bevestiging. Annuleren houdt de gebruiker ingelogd en Set
 
 ## Versie 6.18
 Kleurthema via keuzerondjes Systeem/Licht/Donker. Beide instellingen in blauwe vakken; Over de app heeft versienummer v6.18 op de menuregel.
+
+## Versie 6.19
+Bij oefenvragen wordt uitsluitend de Nederlandse vraag getoond, zonder de hoofdgroep tussen haakjes. Categorie-selectie blijft werken.
+
+## Versie 6.20: Getallen
+- Zesde hoofdgroep Getallen met selectievakje op het oefenscherm.
+- Admin import leest Google Sheet-tabblad Getallen 0-1000, kolommen A:H.
+- Deze groep is onafhankelijk van Woorden en de onderwerpfilter.
+- Voeg tabblad Getallen 0-1000 uit de meegeleverde Excel eerst toe aan de live Google Sheet (dezelfde spreadsheet-ID), anders mislukt de import.
+- Bestaande scores blijven ongewijzigd; nieuwe getallen krijgen eigen Firestore IDs.
