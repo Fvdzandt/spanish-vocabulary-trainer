@@ -1,48 +1,25 @@
-# Spaanse woordentrainer v6.14 - categorieen
+# Spaanse woordentrainer v6.21
 
-## Wijzigingen
-- De vijf bestaande hoofdgroepen blijven behouden; de overige vier worden niet op subcategorie gefilterd.
-- Onderwerpkeuze uitsluitend voor de hoofdgroep Woorden (meerdere tegelijk).
-- Google Sheets import leest nu A:H; H is de subcategorie.
-- Bestaande Firestore document-IDs en persoonlijke scores blijven behouden.
-- Oude rijen zonder H vallen onder Overig.
-
-## Google Sheet
-Behoud in ELK van de vijf tabbladen: A Nederlands, B Spaans, C Goed, D Fout, E Reeks, F Volgende herhaling, G Niveau. Voeg H = Categorie toe.
-Kopieer alleen A, B en H van de meegeleverde Excel naar de juiste bestaande tabbladen; overschrijf bestaande statistieken niet.
+## Nieuw
+- Omgekeerd oefenen: Spaanse vraag, Nederlandse antwoorden.
+- Zelf typen: Spaanse vertaling invoeren; hoofdletters en accenten worden tolerant gecontroleerd.
+- Luistermodus: Spaanse spraak, Nederlandse meerkeuzeantwoorden.
+- Dagelijkse leerreeks: een oefendag telt na minimaal één beantwoordde vraag, per gebruiker in Firestore.
+- A1-examen: 50 willekeurige unieke woorden uit alle zes groepen, score en overzicht van maximaal 15 fouten. Examenantwoorden tellen mee voor de bestaande persoonlijke leervoortgang.
 
 ## Installatie
-Vervang index.html, app.js en sw.js in je GitHub Pages repository. Laat firebase-config.js, admin.js en firebase.json ongewijzigd. Publiceer, laad de app opnieuw en gebruik als beheerder Settings > Admin > Importeer woorden uit Google Sheets.
+1. Maak een back-up van de huidige app en Firestore-regels.
+2. Publiceer de extra Firestore-regels uit firestore.rules. Dit is noodzakelijk voor de leerreeks op meerdere apparaten.
+3. Upload index.html, app.js, sw.js en de meegeleverde iconen/foto en bestaande configuratie naar de GitHub Pages root.
+4. Behoud manifest.webmanifest als dit al op je hosting staat; het is niet aangeleverd.
+5. Controleer de app na een harde refresh en test met twee accounts.
+
+## Beveiliging
+Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity/daily. De Firestore-regels geven uitsluitend de betreffende gebruiker lees- en schrijfrechten op deze activiteit. Beheerder heeft hier geen extra rechten.
 
 ## Belangrijk
-De import schrijft naar Firestore maar verwijdert geen oude items. Maak vooraf een back-up van Google Sheets en Firestore. De import kan bestaande woorden met dezelfde ID bijwerken, zonder de persoonlijke scores te wijzigen.
-
-## Niet meegeleverd
-Bestaande manifest.webmanifest, iconen, spanje-foto.jpg, Firestore-regels en Firebase functions zijn niet aangeleverd. Behoud deze bestanden op de bestaande hosting.
-
-## Versie 6.14
-De 24 woordonderwerpen zijn inklapbaar en het hele menu verdwijnt als de hoofdgroep Woorden niet is aangevinkt. De selectie van werkwoorden en vervoegingen blijft ongewijzigd.
-
-## Versie 6.15: afstemming met Spanish Vocabulary Trainer.xlsx
-De vijf tabbladnamen zijn exact gekoppeld aan het aangeleverde workbook, inclusief underscores bij de werkwoorden. De zesde tab Statistieken wordt niet geimporteerd. Kolommen A, B en H worden gebruikt; scores zijn per gebruiker in Firestore opgeslagen. De woordlijst bevat 23 benoemde categorieen; 'Overig' verschijnt alleen als er in Firestore nog woorden zonder categorie bestaan.
-
-Maak een back-up voor import. Dit is een controle van het aangeleverde Excel-exportbestand, niet van de actuele live Google Sheet.
-
-## Versie 6.16
-Woordonderwerpen staan nu boven Leerniveau/Aantal vragen. Automatische Spaanse uitspraak staat onder Settings en wordt lokaal onthouden.
-
-## Versie 6.17
-Uitloggen vraagt eerst bevestiging. Annuleren houdt de gebruiker ingelogd en Settings open. Over de app, Statistieken en Admin hebben een kruisje rechtsboven in plaats van een Sluiten-knop onderaan.
-
-## Versie 6.18
-Kleurthema via keuzerondjes Systeem/Licht/Donker. Beide instellingen in blauwe vakken; Over de app heeft versienummer v6.18 op de menuregel.
-
-## Versie 6.19
-Bij oefenvragen wordt uitsluitend de Nederlandse vraag getoond, zonder de hoofdgroep tussen haakjes. Categorie-selectie blijft werken.
-
-## Versie 6.20: Getallen
-- Zesde hoofdgroep Getallen met selectievakje op het oefenscherm.
-- Admin import leest Google Sheet-tabblad Getallen 0-1000, kolommen A:H.
-- Deze groep is onafhankelijk van Woorden en de onderwerpfilter.
-- Voeg tabblad Getallen 0-1000 uit de meegeleverde Excel eerst toe aan de live Google Sheet (dezelfde spreadsheet-ID), anders mislukt de import.
-- Bestaande scores blijven ongewijzigd; nieuwe getallen krijgen eigen Firestore IDs.
+- De leerreeks werkt online en synchroniseert per account na publicatie van de regels.
+- De luistermodus gebruikt browser-spraaksynthese; stemkwaliteit hangt af van het apparaat.
+- De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
+- Bestaande woorden en scores worden niet verwijderd.
+- Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
