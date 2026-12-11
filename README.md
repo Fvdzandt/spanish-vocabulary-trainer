@@ -116,3 +116,10 @@ Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselec
 
 ## Versie 6.45
 Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.
+
+## Versie 6.46 - mobiele app met updates
+- PWA voor telefoon/tablet, inclusief manifest en iconen.
+- Nieuw update.js detecteert gepubliceerde updates en biedt Nu bijwerken of Later.
+- Nieuwe serviceworker houdt oude caches niet vast na activering; appgegevens en scores blijven in Firebase.
+- Updates onderbreken geen actieve oefensessie zonder toestemming.
+- Upload ook update.js; publicatie op GitHub Pages blijft vereist.

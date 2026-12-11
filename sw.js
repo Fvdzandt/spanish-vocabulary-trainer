@@ -1,8 +1,27 @@
-const CACHE='spaans-v6-45';
-const CORE=['./','./index.html','./help.html','./app.js?v=6.45','./conversations.js?v=6.45','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./spanje-foto.jpg'];
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(e){console.warn('Niet gecachet:',url,e);}}));}).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('spaans-v')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()]));});
-self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
-if(req.mode==='navigate'){event.respondWith(fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(req,copy));}return response;}).catch(async()=>await caches.match(req)||await caches.match('./index.html')));return;}
-event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(req,copy));}return response;})));
+const CACHE='spaans-v6-46';
+const CORE=['./','./index.html','./help.html','./app.js?v=6.46','./conversations.js?v=6.46','./update.js?v=6.46','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./spanje-foto.jpg'];
+self.addEventListener('install',event=>{
+ event.waitUntil(caches.open(CACHE).then(async cache=>{
+  await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));
+ }));
+});
+self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('activate',event=>{event.waitUntil(Promise.all([
+  caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('spaans-v')&&k!==CACHE).map(k=>caches.delete(k)))),
+  self.clients.claim()
+ ]));});
+self.addEventListener('fetch',event=>{
+ const req=event.request;if(req.method!=='GET')return;
+ const url=new URL(req.url);if(url.origin!==self.location.origin)return;
+ if(req.mode==='navigate'){
+  event.respondWith(fetch(req).then(response=>{
+   if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
+   return response;
+  }).catch(async()=>await caches.match(req)||await caches.match('./index.html')));
+  return;
+ }
+ event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{
+  if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
+  return response;
+ })));
 });

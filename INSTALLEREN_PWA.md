@@ -1,4 +1,4 @@
-# Spaanse woordentrainer v6.45 - Installeerbare PWA
+# Spaanse woordentrainer v6.46 - Installeerbare PWA
 
 Deze versie is een Progressive Web App (PWA): een app-icoon op je telefoon en openen zonder browserbalk, zonder Play Store of App Store.
 
@@ -29,3 +29,8 @@ In Chrome of Edge: open de HTTPS-site en gebruik de optie **App installeren** in
 - Manifest: `manifest.webmanifest`, `display: standalone`, relatieve start_url en scope.
 - Serviceworker: `sw.js`, versiegebonden cache. API-verzoeken naar andere origins worden niet onderschept.
 - Installatieknop wordt door de browser aangeboden als het apparaat dit ondersteunt.
+
+## Automatisch updates ontvangen
+Na een nieuwe publicatie op dezelfde GitHub Pages-website controleert de geïnstalleerde app op updates wanneer je haar opent, terugkeert naar de app of na een uur actief gebruik. Bij een nieuwe versie verschijnt een groene melding **Nieuwe versie beschikbaar**. Tik op **Nu bijwerken** om de nieuwe versie te activeren en de app opnieuw te openen. **Later** laat de huidige sessie ongemoeid. Nieuwe versies moeten nog wel door de beheerder in GitHub worden gepubliceerd. De app downloadt updates automatisch via de serviceworker; installeren via de appstore is niet nodig.
+
+De eerste update vanaf een oudere versie met een serviceworker zonder updatebeheer kan één handmatige verversing vereisen.
