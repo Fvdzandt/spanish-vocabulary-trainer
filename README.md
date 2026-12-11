@@ -51,3 +51,14 @@ Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er auto
 
 ## Versie 6.28
 De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
+
+## Versie 6.29: Help
+Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad. De handleiding behandelt starten, alle oefenmodi, onderwerpkeuze, leerniveaus, leerreeks, statistieken, instellingen, beheer en veelgestelde vragen. help.html wordt ook door de serviceworker gecachet. Upload help.html naast index.html en de bijgewerkte sw.js.
+
+## Versie 6.30
+- Mijn statistieken en Mijn statistieken resetten staan onder Settings, niet meer bij de oefenknoppen.
+- A1-examen (50 vragen) is een keuze onder Oefenmodus; Start oefensessie start in die modus het examen. De aparte examenknop is verwijderd.
+- Help is bijgewerkt. Geen Google Sheets of Firebase-wijzigingen.
+
+## Versie 6.31
+De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
