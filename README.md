@@ -73,3 +73,13 @@ De app kan offline vragen oefenen met eerder geladen woorden. Google-login en sy
 - **Privacy:** Geef deelnemers geen bewerktoegang tot elkaars Sheets. Het beheer van toegangsrechten op Google Sheets gebeurt in Google Drive, niet in de openbare app. Een OAuth-testgebruikerslijst is geen volledige server-side toegangsbeveiliging voor de website.
 - **Migratie:** synchroniseer versie 4.1 voordat je bijwerkt. In versie 5.0 koppel je je bestaande eigen Google Sheet opnieuw. Bestaande scores blijven in Google Sheets bewaard.
 - **Beperking:** zonder centrale server is er geen veilige ingebouwde beheerpagina waarmee je accounts kunt aanmaken, intrekken of wachtwoorden beheren. Hiervoor is later een backend nodig. De Google OAuth-app in Testing heeft een beperkt aantal testgebruikers.
+
+## Versie 5.1: één gedeelde woordenlijst, persoonlijke scores
+
+- Alle deelnemers lezen dezelfde vijf tabbladen uit Franks bestaande Google Sheet. De app gebruikt de bestaande Spreadsheet ID.
+- Elke gebruiker logt in met een eigen Google-account. De app maakt een eigen tabblad `Statistieken_<email>` in **dezelfde Sheet** en slaat daar de persoonlijke scores op.
+- De knop **Mijn statistieken resetten** wist alleen kolommen D:G van het persoonlijke statistiekentabblad, niet de gedeelde woorden.
+- De knop **Over deze app** gebruikt nu een afzonderlijke, eenvoudige knop-handler, onafhankelijk van de hoofdapp.
+- **Instellen:** de eigenaar moet de Google Sheet via **Share** met **Editor**-rechten delen met iedere deelnemer. Anders kan de app geen persoonlijk tabblad maken of bijwerken.
+- **Privacy en beveiliging:** alle deelnemers met Editor-rechten kunnen technisch ook de woorden en statistieken van andere deelnemers bekijken of wijzigen. Deze oplossing is daarom alleen geschikt voor een kleine, vertrouwde groep. Voor strikt afgeschermde persoonlijke scores en echt gebruikersbeheer is een backend met server-side autorisatie noodzakelijk. Een tabbladnaam is geen beveiligingsgrens.
+- **Let op:** synchroniseer eerst je huidige versie en maak een back-up van de Google Sheet. Test de nieuwe app eerst met twee vertrouwde accounts. Gelijktijdige offline synchronisatie van hetzelfde account kan tot verlies van resultaten leiden.
