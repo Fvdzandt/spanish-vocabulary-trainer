@@ -182,3 +182,9 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
 - De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
 - Upload index.html en sw.js.
+
+### Versie 6.56
+- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
+- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
+- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
+- Upload index.html en sw.js.
