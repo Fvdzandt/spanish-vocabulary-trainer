@@ -13,12 +13,12 @@ const datePlus=n=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYe
 function speak(t){if(!t||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replaceAll('/',' '));u.lang='es-ES';u.rate=.85;let v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='es-es')||speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u);}
 function rememberAnswer(text){lastCorrectSpanish=String(text||'').trim();$('repeat').disabled=!lastCorrectSpanish;}
 $('repeat').onclick=()=>speak(lastCorrectSpanish);
-function updateSessionButtons(){const running=!!session;$('activeExercise').hidden=!running;$('start').hidden=running;$('stop').hidden=!running;}
+function updateSessionButtons(){const running=!!session;$('activeExercise').hidden=!running;$('start').hidden=running;$('stop').hidden=!running;$('repeat').hidden=!running;}
 function stop(){if(timer)clearTimeout(timer);timer=null;session=null;current=null;$('choices').replaceChildren();$('typedForm').hidden=true;$('listenQuestion').hidden=true;$('question').textContent='';$('speakingControls').hidden=true;updateSessionButtons();}
 function resetUI(){allowed=false;me=null;words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('account').textContent='Niet ingelogd';if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;$('dailyStreak').textContent='🔥 Leerreeks: nog geen oefendagen';if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);}
 async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited')throw Error('Je bent nog niet uitgenodigd.');}await setDoc(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp(),lastSeen:serverTimestamp()});user=await getDoc(ref);}if(user.data().status!=='active')throw Error('Dit account is geblokkeerd of verwijderd.');allowed=true;await updateDoc(ref,{lastSeen:serverTimestamp()});}
 function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));renderSubcategories();if(!session)status('Woordenlijst bijgewerkt: '+words.length+' items.');},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
-onAuthStateChanged(auth,async u=>{resetUI();if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
+onAuthStateChanged(auth,async u=>{resetUI();if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
 $('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
 for(let c of CATS){let label=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.checked=true;x.onchange=()=>{if(x.checked)selected.add(c);else selected.delete(c);stop();renderSubcategories();};label.append(x,document.createTextNode(' '+c));$('tabs').append(label);}
   // Subcategorieen zijn een extra filter, niet onderdeel van het Firestore document-ID.
@@ -170,3 +170,27 @@ modeChoices.forEach(radio=>radio.addEventListener('change',()=>{
   const key=modeStorageKey();try{if(key)localStorage.setItem(key,radio.value);}catch(e){console.warn('Oefenmodus kon niet worden bewaard',e);}
 }));
 syncModeChoices();
+
+// Leerniveau: een radiokeuze, met behoud van de bestaande filter-logica.
+const levelChoices=[...document.querySelectorAll('input[name="learningLevelChoice"]')];
+function syncLevelChoices(){
+ const select=$('filter');
+ for(const radio of levelChoices)radio.checked=radio.value===select.value;
+ const option=select.selectedOptions[0];
+ $('learningLevelSummary').textContent=option?'('+option.textContent.trim()+')':'';
+}
+function levelStorageKey(){return me&&me.uid?'spanish-trainer-level-v6:'+me.uid:null;}
+function restoreUserLevel(){
+ let saved=null;const key=levelStorageKey();
+ try{if(key)saved=localStorage.getItem(key);}catch(e){console.warn('Leerniveau niet gelezen',e);}
+ const select=$('filter');select.value=[...select.options].some(o=>o.value===saved)?saved:'all';
+ syncLevelChoices();
+}
+levelChoices.forEach(radio=>radio.addEventListener('change',()=>{
+ if(!radio.checked)return;
+ const select=$('filter');select.value=radio.value;
+ select.dispatchEvent(new Event('change',{bubbles:true}));
+ syncLevelChoices();
+ const key=levelStorageKey();try{if(key)localStorage.setItem(key,radio.value);}catch(e){console.warn('Leerniveau niet bewaard',e);}
+}));
+syncLevelChoices();

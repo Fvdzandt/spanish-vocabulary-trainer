@@ -71,3 +71,12 @@ Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe ko
 
 ## Versie 6.34
 Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.
+
+## Versie 6.35
+Leerniveau is in- en uitklapbaar met vijf radiokeuzes. Slechts één niveau kan tegelijk worden gekozen. De laatste keuze wordt per Firebase-gebruiker lokaal onthouden. Aantal vragen blijft apart zichtbaar. De bestaande filter en scorelogica zijn behouden.
+
+## Versie 6.36
+Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opnieuw rechtsboven in de blauwe kop. De bestaande Firestore-gegevens en leerreeksberekening blijven intact.
+
+## Versie 6.37
+De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
