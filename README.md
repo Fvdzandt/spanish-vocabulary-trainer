@@ -149,3 +149,15 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - De extra omlijnde kaart rondom Woorden is verwijderd.
 - De online vertaler van v6.49 en alle leerfuncties blijven behouden.
 - Upload index.html, app.js en sw.js.
+
+### Versie 6.51: meerdere zinnen vertalen
+- Meerdere zinnen of langere tekst in hetzelfde invoerveld; de online vertaler splitst deze in API-veilige delen van maximaal 450 bytes.
+- Maximaal 3000 bytes invoer, maximaal 15 verzoeken per vertaling; limieten van MyMemory blijven gelden.
+- De balk blijft op een regel. Voor langere resultaten kan horizontaal worden gescrold in het resultaatveld.
+- Upload index.html, translator.js en sw.js.
+
+### Versie 6.52: statistieken zonder woordcategorieën
+- Het onderdeel Voortgang per woordcategorie is verwijderd uit Mijn statistieken.
+- De algemene statistieken en Voortgang per hoofdgroep blijven bestaan.
+- Persoonlijke resultaten blijven opgeslagen; er wordt geen data verwijderd.
+- Upload index.html, app.js en sw.js.
