@@ -33,3 +33,6 @@ Woordonderwerpen staan nu boven Leerniveau/Aantal vragen. Automatische Spaanse u
 
 ## Versie 6.17
 Uitloggen vraagt eerst bevestiging. Annuleren houdt de gebruiker ingelogd en Settings open. Over de app, Statistieken en Admin hebben een kruisje rechtsboven in plaats van een Sluiten-knop onderaan.
+
+## Versie 6.18
+Kleurthema via keuzerondjes Systeem/Licht/Donker. Beide instellingen in blauwe vakken; Over de app heeft versienummer v6.18 op de menuregel.
