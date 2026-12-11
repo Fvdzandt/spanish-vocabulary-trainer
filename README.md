@@ -97,3 +97,35 @@ De knop **📊 Mijn statistieken** opent een overzicht met het aantal woorden, g
 - De overige functies en de Google Sheets-koppeling blijven ongewijzigd.
 - Voor publicatie moeten **acht bestanden** worden geüpload: `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `spanje-foto.jpg`, `icon-192.png`, `icon-512.png`.
 - Een eerder geïnstalleerde PWA kan het oude icoon bewaren; opnieuw installeren kan nodig zijn.
+
+## Versie 5.4: statistiekenvenster gerepareerd
+
+De knop **Mijn statistieken** vult nu eerst het persoonlijke overzicht en opent daarna het venster. Dit voorkomt dat een leeg venster wordt geopend voordat de gegevens zijn verwerkt. `app.js?v=5.4` zorgt bovendien dat browsers na publicatie de nieuwe JavaScript-versie ophalen. Het service-worker-cacheversienummer is bijgewerkt.
+
+## Versie 5.5: automatische synchronisatie
+
+De app synchroniseert automatisch na een oefensessie, na stoppen, wanneer de internetverbinding terugkeert, wanneer de app weer actief wordt en iedere minuut zolang de app open en aangemeld is. De knop **Nu synchroniseren** blijft beschikbaar voor handmatig verversen. Tijdens een sessie worden antwoorden lokaal opgeslagen en na de sessie naar Google Sheets verstuurd. Dit voorkomt dat de lopende vragen worden onderbroken.
+
+**Beperkingen:** automatische synchronisatie werkt alleen terwijl de app actief/open is en de Google OAuth-toegang nog geldig is. Na verloop van tijd kan opnieuw inloggen nodig zijn. Zonder internet blijven antwoorden lokaal bewaard. Gelijktijdig oefenen op twee apparaten met hetzelfde account kan nog steeds conflicten geven: dit is geen server-side conflictvrije synchronisatie.
+
+## Versie 5.6: wie is actief?
+
+De knop **🟢 Wie is actief?** toont gebruikers die de app in de afgelopen drie minuten actief hadden. Elke ingelogde gebruiker schrijft ongeveer eenmaal per minuut zijn Google-accountadres en tijdstip in kolommen I:J van het eigen `Statistieken_...`-tabblad. Bij het openen van de lijst worden deze tijdstippen uitgelezen.
+
+- Een gebruiker verdwijnt automatisch uit het overzicht zodra het tijdstip ouder dan drie minuten is.
+- De app schrijft alleen wanneer deze open, zichtbaar, online en ingelogd is. Een open app betekent niet noodzakelijk dat iemand op dat moment een vraag beantwoordt.
+- De lijst toont het volledige e-mailadres aan andere gebruikers met toegang tot de gedeelde Sheet. Informeer deelnemers hierover en vraag hun toestemming voordat je de functie inschakelt.
+- De aanwezigheid is **bij benadering**, geen realtime aanwezigheidsdienst. Browserbeperkingen en verlopen Google-tokens kunnen updates vertragen.
+- Alleen gebruikers van versie 5.6 of hoger worden weergegeven.
+- Het is een functie voor een kleine vertrouwde groep, niet voor vertrouwelijke personeelsmonitoring.
+
+## Versie 5.7: Admin dashboard
+
+De knop **🔐 Admin** verschijnt uitsluitend wanneer het Google-account `frank.van.der.zandt@gmail.com` is herkend. Het dashboard toont:
+
+1. **Recent actief**: accounts waarvan de app in de afgelopen drie minuten een activiteitstijdstip heeft opgeslagen.
+2. **Gebruikersprofielen**: alle `Statistieken_...`-tabbladen in de gedeelde Google Sheet, met laatste activiteit indien beschikbaar. Dit zijn accounts die de app hebben gebruikt en gegevens hebben opgeslagen, **niet** de volledige lijst met gebruikers die via Google OAuth toegang hebben gekregen.
+
+**Belangrijke beveiligingsbeperking:** deze versie gebruikt alleen client-side weergavecontrole. De GitHub Pages-code is openbaar en de Google Sheet is met Editor-rechten gedeeld. Daardoor is dit **geen echte toegangsbeveiliging**: een technisch vaardige deelnemer kan nog steeds de onderliggende Sheets-gegevens opvragen. Voor strikt admin-only inzage is een backend nodig die identiteit en autorisatie op de server controleert en gegevens afschermt.
+
+De officiële lijst met OAuth-toegestane gebruikers kun je niet met de bestaande Sheets API opvragen. In Google Cloud **In production** kan de app door meer accounts worden geautoriseerd; een lijst met statistiekentabbladen bewijst niet wie allemaal toegang heeft.
