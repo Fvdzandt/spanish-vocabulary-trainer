@@ -106,3 +106,10 @@ De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Setting
 
 ## Versie 6.42
 Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
+
+## Versie 6.43
+- Oefenen heet nu Woorden Selectie.
+- Onderwerpen bij Woorden heet Categorie.
+- Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
+- Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
+- Geen wijzigingen aan Google Sheets of Firebase.
