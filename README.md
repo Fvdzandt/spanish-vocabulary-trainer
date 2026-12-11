@@ -27,3 +27,9 @@ De 24 woordonderwerpen zijn inklapbaar en het hele menu verdwijnt als de hoofdgr
 De vijf tabbladnamen zijn exact gekoppeld aan het aangeleverde workbook, inclusief underscores bij de werkwoorden. De zesde tab Statistieken wordt niet geimporteerd. Kolommen A, B en H worden gebruikt; scores zijn per gebruiker in Firestore opgeslagen. De woordlijst bevat 23 benoemde categorieen; 'Overig' verschijnt alleen als er in Firestore nog woorden zonder categorie bestaan.
 
 Maak een back-up voor import. Dit is een controle van het aangeleverde Excel-exportbestand, niet van de actuele live Google Sheet.
+
+## Versie 6.16
+Woordonderwerpen staan nu boven Leerniveau/Aantal vragen. Automatische Spaanse uitspraak staat onder Settings en wordt lokaal onthouden.
+
+## Versie 6.17
+Uitloggen vraagt eerst bevestiging. Annuleren houdt de gebruiker ingelogd en Settings open. Over de app, Statistieken en Admin hebben een kruisje rechtsboven in plaats van een Sluiten-knop onderaan.
