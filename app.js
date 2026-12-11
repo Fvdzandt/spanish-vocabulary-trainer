@@ -23,16 +23,16 @@ for(let c of CATS){let label=document.createElement('label'),x=document.createEl
   // Subcategorieen zijn een extra filter, niet onderdeel van het Firestore document-ID.
   function subcatOf(w){return String(w.subcat||'Overig').trim()||'Overig';}
   function renderSubcategories(){
-    const names=[...new Set(words.filter(w=>selected.has(w.cat)).map(subcatOf))].sort((a,b)=>a.localeCompare(b,'nl'));
+    const names=[...new Set(words.filter(w=>w.cat==='Woorden').map(subcatOf))].sort((a,b)=>a.localeCompare(b,'nl'));
     for(const name of names)if(!knownSubcats.has(name)){selectedSubcats.add(name);knownSubcats.add(name);}
-    const box=$('subcategories');box.replaceChildren();
+    const box=$('subcategories');box.replaceChildren();document.querySelector('.subcategory-panel').hidden=!selected.has('Woorden');
     for(const name of names){const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=selectedSubcats.has(name);cb.onchange=()=>{if(cb.checked)selectedSubcats.add(name);else selectedSubcats.delete(name);stop();updateSubcatStatus(names);};label.append(cb,document.createTextNode(' '+name));box.append(label);}
     updateSubcatStatus(names);
   }
   function updateSubcatStatus(names){$('subcategoryStatus').textContent=names.filter(n=>selectedSubcats.has(n)).length+' van '+names.length+' onderwerpen geselecteerd.';}
-  $('selectAllSubcats').onclick=()=>{for(const w of words.filter(w=>selected.has(w.cat)))selectedSubcats.add(subcatOf(w));stop();renderSubcategories();};
-  $('clearSubcats').onclick=()=>{for(const w of words.filter(w=>selected.has(w.cat)))selectedSubcats.delete(subcatOf(w));stop();renderSubcategories();};
-  function eligible(w){return selected.has(w.cat)&&selectedSubcats.has(subcatOf(w));}
+  $('selectAllSubcats').onclick=()=>{for(const w of words.filter(w=>w.cat==='Woorden'))selectedSubcats.add(subcatOf(w));stop();renderSubcategories();};
+  $('clearSubcats').onclick=()=>{for(const w of words.filter(w=>w.cat==='Woorden'))selectedSubcats.delete(subcatOf(w));stop();renderSubcategories();};
+  function eligible(w){return selected.has(w.cat)&&(w.cat!=='Woorden'||selectedSubcats.has(subcatOf(w)));}
 function pool(){let f=$('filter').value;return words.filter(w=>eligible(w)).filter(w=>f==='all'||f==='due'&&(!scores.get(w.id)?.due||scores.get(w.id).due<=datePlus(0))||level(scores.get(w.id))===f);}
 function start(){if(!allowed)return;if(new Set(words.filter(w=>eligible(w)).map(w=>w.es.toLowerCase())).size<4){status('Selecteer minimaal vier verschillende vertalingen.');return;}if(!pool().length){status('Geen woorden voor dit niveau.');return;}stop();rememberAnswer('');session={done:0,good:0,bad:0,limit:Number($('limit').value)};updateSessionButtons();next();}
 function next(){if(!session)return;if(session.limit&&session.done>=session.limit){finish();return;}let p=pool().filter(w=>w.id!==last);if(!p.length)p=pool();if(!p.length){finish();return;}let weights=p.map(w=>{let s=scores.get(w.id);return 1+(level(s)==='new'?3:0)+Math.min(5,s?.bad||0)+(!s?.due||s.due<=datePlus(0)?2:0);});let r=Math.random()*weights.reduce((a,b)=>a+b,0),i=0;while(i<weights.length-1&&r>=weights[i])r-=weights[i++];current=p[i];last=current.id;$('question').textContent=current.nl+' ('+current.cat+')';$('progress').textContent='Vraag '+(session.done+1)+(session.limit?' van '+session.limit:'');$('feedback').textContent='';$('choices').replaceChildren();let options=[current],others=words.filter(w=>selected.has(w.cat)&&w.es.toLowerCase()!==current.es.toLowerCase()).sort(()=>Math.random()-.5);for(let w of others){if(!options.some(x=>x.es.toLowerCase()===w.es.toLowerCase()))options.push(w);if(options.length===4)break;}options.sort(()=>Math.random()-.5);for(let w of options){let b=document.createElement('button');b.textContent=w.es;b.onclick=()=>answer(w.es.toLocaleLowerCase('es')===current.es.toLocaleLowerCase('es'),b);$('choices').append(b);}}

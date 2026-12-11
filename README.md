@@ -1,8 +1,8 @@
-# Spaanse woordentrainer v6.12 - categorieen
+# Spaanse woordentrainer v6.13 - categorieen
 
 ## Wijzigingen
-- De vijf bestaande hoofdgroepen blijven behouden.
-- Nieuwe onderwerpkeuze op oefenscherm (meerdere tegelijk).
+- De vijf bestaande hoofdgroepen blijven behouden; de overige vier worden niet op subcategorie gefilterd.
+- Onderwerpkeuze uitsluitend voor de hoofdgroep Woorden (meerdere tegelijk).
 - Google Sheets import leest nu A:H; H is de subcategorie.
 - Bestaande Firestore document-IDs en persoonlijke scores blijven behouden.
 - Oude rijen zonder H vallen onder Overig.
