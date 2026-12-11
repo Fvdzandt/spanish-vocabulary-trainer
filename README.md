@@ -135,3 +135,17 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - Als de hoofdgroep Woorden is aangevinkt, worden automatisch alle woorden gebruikt, ongeacht de categorie in Google Sheets of Firestore.
 - De zes hoofdgroepen onder Woorden Selectie blijven selecteerbaar.
 - Upload index.html, app.js en sw.js; behoud translator.js uit v6.47 en alle overige bestanden.
+
+### Versie 6.49: online vertalen
+- Eerst wordt een exact woord of zin in de bestaande woordenlijst gezocht.
+- Als niets wordt gevonden, wordt de ingevoerde tekst via HTTPS naar de MyMemory API verzonden.
+- Werkt Nederlands ↔ Spaans; uitspraakknop en richtingwissel blijven.
+- Online vertalen vereist internet en is afhankelijk van MyMemory, de daglimiet en de kwaliteit van de dienst.
+- Privacy: ingevoerde tekst die niet in de woordenlijst voorkomt, wordt naar een externe dienst verzonden. Gebruik geen vertrouwelijke teksten.
+- Publicatie: vervang index.html, translator.js en sw.js op GitHub. app.js hoeft niet opnieuw te worden gewijzigd.
+
+### Versie 6.50: Woorden als gewone keuze
+- Woorden staat nu op dezelfde regel als de overige groepen (afhankelijk van schermbreedte).
+- De extra omlijnde kaart rondom Woorden is verwijderd.
+- De online vertaler van v6.49 en alle leerfuncties blijven behouden.
+- Upload index.html, app.js en sw.js.

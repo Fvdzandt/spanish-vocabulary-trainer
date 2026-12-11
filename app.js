@@ -25,10 +25,7 @@ for(let c of CATS){
  x.type='checkbox';x.className='main-group-checkbox';x.checked=true;
  x.onchange=()=>{if(x.checked)selected.add(c);else selected.delete(c);stop();renderSubcategories();};
  label.append(x,document.createTextNode(' '+c));
- if(c==='Woorden'){
-  const card=document.createElement('div');card.className='word-selection-card';card.append(label);
-  card.append($('wordCategories'));$('tabs').append(card);
- }else $('tabs').append(label);
+ $('tabs').append(label);
 }
   // Subcategorieen zijn een extra filter, niet onderdeel van het Firestore document-ID.
   function subcatOf(w){return String(w.subcat||'Overig').trim()||'Overig';}
@@ -138,7 +135,7 @@ pronunciationToggle.addEventListener('change',()=>{try{localStorage.setItem('spa
 
 // Bijgewerkt overzicht van de geselecteerde hoofdgroepen, ook bij het uitklappen.
 const groupSummary=document.getElementById('practiceGroupsSummary');
-function updatePracticeGroupSummary(){groupSummary.textContent='('+selected.size+' van '+CATS.length+' geselecteerd)';$('wordCategories').hidden=!selected.has('Woorden');}
+function updatePracticeGroupSummary(){groupSummary.textContent='('+selected.size+' van '+CATS.length+' geselecteerd)';$('wordCategories').hidden=true;}
 document.getElementById('tabs').addEventListener('change',updatePracticeGroupSummary);
 updatePracticeGroupSummary();
 
