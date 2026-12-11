@@ -29,3 +29,6 @@ Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity
 - Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
 - Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
 - Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
+
+## Versie 6.23: voorbeeldzinnen bij alle woorden
+Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals '¿Qué significa «palabra»?' en voor getallen 'El número es «cien».'; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
