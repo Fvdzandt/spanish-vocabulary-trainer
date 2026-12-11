@@ -1,11 +1,11 @@
-# 🇪🇸 Spaanse Woordentrainer A1 — versie 4
+# 🇪🇸 Spaanse Woordentrainer A1 — versie 5.0
 
 Een persoonlijk oefenprogramma voor **Spaans op A1-niveau**, gemaakt door **Frank van der Zandt**.
 
 **Datum:** 11 december 2026  
 **Voor vragen:** frank.van.der.zandt@gmail.com
 
-## Wat is nieuw in versie 4?
+## Wat is nieuw in versie 5.0?
 
 - **Vijf categorieën**, elk met een eigen tabblad in Google Sheets:
   1. `Woorden`
@@ -39,7 +39,7 @@ Vul in de twee vervoegingstabbladen de vervoegingen in die bij de A1-woordenlijs
 ## Installatie op GitHub Pages
 
 1. Maak eerst een **kopie van je Google Sheet** en synchroniseer alle nog openstaande antwoorden op computer en telefoon.
-2. Download het ZIP-bestand van versie 4 en pak het uit.
+2. Download het ZIP-bestand van versie 5.0 en pak het uit.
 3. Upload de vijf bestanden `index.html`, `app.js`, `sw.js`, `manifest.webmanifest` en `README.md` naar de **hoofdmap** van je bestaande GitHub-repository. Vervang de bestaande versies.
 4. Klik op **Commit changes** en wacht totdat GitHub Pages de nieuwe versie heeft gepubliceerd.
 5. Open de website opnieuw (ververs eventueel de pagina). Klik op **Verbinden met Google** en **Synchroniseren**.
@@ -62,3 +62,14 @@ De app kan offline vragen oefenen met eerder geladen woorden. Google-login en sy
 **¡Hola, amigo! ¡Mucho éxito aprendiendo español y que disfrutes practicando! 🇪🇸**
 
 *¡Hasta pronto!*
+
+## Versie 5.0: meerdere gebruikers met eigen resultaten
+
+- Elke gebruiker logt in met een eigen Google-account en koppelt een **eigen Google Sheet** met dezelfde vijf tabbladen. De app bewaart de bijbehorende Sheet ID per gebruiker in de browser.
+- De eigenaar kan in Google Cloud Console → **Google Auth Platform → Audience → Test users → Add users** Google-adressen toevoegen zolang de OAuth-app op **Testing** staat. Dit regelt alleen wie de Google-koppeling kan autoriseren, **niet** wie de openbare GitHub Pages-site kan bezoeken. Bij andere publicatiestatus gelden andere regels.
+- De eigenaar maakt een kopie van de bestaande woordenlijst als sjabloon. **Zet vóór delen alle scores (kolommen C:G) in de kopie op nul**; de persoonlijke originele Sheet blijft ongewijzigd. Deel een leesbare sjabloonlink, waarna iedere deelnemer zelf **File → Make a copy** kiest. De deelnemer plakt de ID van de eigen kopie in de app en klikt **Persoonlijke Sheet koppelen**.
+- Op een tweede apparaat logt dezelfde deelnemer in en plakt dezelfde eigen Sheet ID om de voortgang te synchroniseren.
+- De knop **Mijn statistieken resetten** wist alleen de score- en herhalingskolommen **C:G** op de vijf tabbladen van de gekoppelde Sheet; kolommen **A:B** met de woorden blijven staan. Bevestiging is vereist. Reset pas na synchroniseren, omdat openstaande offline antwoorden anders verloren kunnen gaan.
+- **Privacy:** Geef deelnemers geen bewerktoegang tot elkaars Sheets. Het beheer van toegangsrechten op Google Sheets gebeurt in Google Drive, niet in de openbare app. Een OAuth-testgebruikerslijst is geen volledige server-side toegangsbeveiliging voor de website.
+- **Migratie:** synchroniseer versie 4.1 voordat je bijwerkt. In versie 5.0 koppel je je bestaande eigen Google Sheet opnieuw. Bestaande scores blijven in Google Sheets bewaard.
+- **Beperking:** zonder centrale server is er geen veilige ingebouwde beheerpagina waarmee je accounts kunt aanmaken, intrekken of wachtwoorden beheren. Hiervoor is later een backend nodig. De Google OAuth-app in Testing heeft een beperkt aantal testgebruikers.
