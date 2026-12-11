@@ -39,3 +39,6 @@ Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse 
 - Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. 'Toon antwoord' registreert een fout.
 - Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
 - De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
+
+## Versie 6.25
+Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
