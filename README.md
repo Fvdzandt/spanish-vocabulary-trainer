@@ -83,3 +83,17 @@ De app kan offline vragen oefenen met eerder geladen woorden. Google-login en sy
 - **Instellen:** de eigenaar moet de Google Sheet via **Share** met **Editor**-rechten delen met iedere deelnemer. Anders kan de app geen persoonlijk tabblad maken of bijwerken.
 - **Privacy en beveiliging:** alle deelnemers met Editor-rechten kunnen technisch ook de woorden en statistieken van andere deelnemers bekijken of wijzigen. Deze oplossing is daarom alleen geschikt voor een kleine, vertrouwde groep. Voor strikt afgeschermde persoonlijke scores en echt gebruikersbeheer is een backend met server-side autorisatie noodzakelijk. Een tabbladnaam is geen beveiligingsgrens.
 - **Let op:** synchroniseer eerst je huidige versie en maak een back-up van de Google Sheet. Test de nieuwe app eerst met twee vertrouwde accounts. Gelijktijdige offline synchronisatie van hetzelfde account kan tot verlies van resultaten leiden.
+
+## Versie 5.2: knop Mijn statistieken
+
+De knop **📊 Mijn statistieken** opent een overzicht met het aantal woorden, goede en foute antwoorden, het percentage goed en de leerniveaus **Nieuw, Oefenen, Beheerst**. Je ziet zowel het totaal als een uitsplitsing voor alle vijf categorieën. De cijfers komen uit het persoonlijke profiel dat op dit apparaat is geladen, inclusief nog niet gesynchroniseerde antwoorden. Klik eerst op **Synchroniseren** om resultaten van andere apparaten op te halen. De bestaande knop **Mijn statistieken resetten** blijft beschikbaar.
+
+## Versie 5.3: eigen foto en app-icoon
+
+- De letters **ES** zijn uit de titel verwijderd.
+- De door Frank aangeleverde foto staat bovenaan in de app, naast de titel.
+- Dezelfde foto wordt gebruikt als app-icoon op Android en bij installatie als PWA.
+- Foto en iconen worden lokaal meegeleverd en zijn ook offline beschikbaar.
+- De overige functies en de Google Sheets-koppeling blijven ongewijzigd.
+- Voor publicatie moeten **acht bestanden** worden geüpload: `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `spanje-foto.jpg`, `icon-192.png`, `icon-512.png`.
+- Een eerder geïnstalleerde PWA kan het oude icoon bewaren; opnieuw installeren kan nodig zijn.

@@ -45,6 +45,26 @@ await api(urlRange(quote(userTab())+'!A1:G'+(rows.length+1))+'?valueInputOption=
 state.byCat=fresh;state.pending=[];save();stats();status('Woorden en persoonlijke scores gesynchroniseerd om '+new Date().toLocaleTimeString('nl-NL'));}catch(e){status('Synchronisatie mislukt: '+e.message+'. Je lokale resultaten blijven bewaard.');}}
 async function resetStats(){if(!userEmail||!token){status('Log eerst in.');return;}if(session){status('Stop eerst je sessie.');return;}if(state.pending.length){status('Synchroniseer eerst je antwoorden voordat je reset.');return;}if(!confirm('Alleen jouw persoonlijke scores resetten? De gedeelde woordenlijst blijft behouden.'))return;try{await ensureUserTab();await api(urlRange(quote(userTab())+'!D2:G')+':clear',{method:'POST',body:'{}'});for(let cat of CATS)state.byCat[cat].forEach(w=>{w.good=0;w.bad=0;w.streak=0;w.due='';});save();stats();status('Jouw persoonlijke statistieken zijn gereset.');}catch(e){status('Reset mislukt: '+e.message);}}
 function login(){if(!window.google?.accounts?.oauth2){status('Google login nog niet geladen.');return;}google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email',callback:async r=>{if(r.error){status('Login mislukt: '+r.error);return;}token=r.access_token;try{let response=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+token}});if(!response.ok)throw Error('Accountgegevens niet beschikbaar');let profile=await response.json();if(!profile.email)throw Error('Geen e-mailadres ontvangen');loadUser(profile.email);await sync();}catch(e){status('Inloggen of synchroniseren mislukt: '+e.message);}}}).requestAccessToken();}
-$('login').onclick=login;$('sync').onclick=()=>token?sync():login();$('start').onclick=start;$('resetStats').onclick=resetStats;$('stop').onclick=stop;$('pronounce').onclick=()=>{if(lastAnswer)speak(lastAnswer);else status('Beantwoord eerst een vraag.');};$('filter').onchange=()=>{stop();stats();};if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});init();status('Log in om de gedeelde woordenlijst en je persoonlijke statistieken te laden.');
+
+function showPersonalStats(){
+  const box=$('statsBreakdown');box.replaceChildren();
+  $('statsAccount').textContent=userEmail?'Account: '+userEmail:'Nog niet ingelogd. Log in om je eigen resultaten te bekijken.';
+  if(!userEmail){$('statsSummary').textContent='Geen persoonlijk profiel geladen.';return;}
+  let totals={words:0,good:0,bad:0,new:0,practice:0,mastered:0};
+  for(const cat of CATS){
+    let data=state.byCat[cat]||[],good=0,bad=0,lv={new:0,practice:0,mastered:0};
+    for(const w of data){good+=w.good;bad+=w.bad;lv[level(w)]++;}
+    totals.words+=data.length;totals.good+=good;totals.bad+=bad;
+    for(const k of Object.keys(lv))totals[k]+=lv[k];
+    const row=document.createElement('div');row.className='statrow';
+    const heading=document.createElement('strong');heading.textContent=cat;
+    const info=document.createElement('small');const attempts=good+bad;
+    info.textContent=data.length+' woorden · '+good+' goed · '+bad+' fout · '+(attempts?Math.round(100*good/attempts)+'% goed':'nog niet geoefend')+' · 🔴 '+lv.new+' 🟠 '+lv.practice+' 🟢 '+lv.mastered;
+    row.append(heading,info);box.append(row);
+  }
+  const n=totals.good+totals.bad;
+  $('statsSummary').textContent='Totaal: '+totals.words+' woorden · '+n+' antwoorden · '+totals.good+' goed · '+totals.bad+' fout · '+(n?Math.round(100*totals.good/n)+'% goed':'nog niet geoefend')+' · 🔴 Nieuw '+totals.new+' · 🟠 Oefenen '+totals.practice+' · 🟢 Beheerst '+totals.mastered;
+}
+$('login').onclick=login;$('showStats').addEventListener('click',showPersonalStats);$('sync').onclick=()=>token?sync():login();$('start').onclick=start;$('resetStats').onclick=resetStats;$('stop').onclick=stop;$('pronounce').onclick=()=>{if(lastAnswer)speak(lastAnswer);else status('Beantwoord eerst een vraag.');};$('filter').onchange=()=>{stop();stats();};if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});init();status('Log in om de gedeelde woordenlijst en je persoonlijke statistieken te laden.');
 
 
