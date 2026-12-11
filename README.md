@@ -1,73 +1,87 @@
-# Spaanse Woordentrainer A1 - versie 6.6
+# Spaanse woordentrainer A1 — versie 6.11
 
-Gemaakt door Frank van der Zandt | 11 december 2026 | frank.van.der.zandt@gmail.com
+**Gemaakt door:** Frank van der Zandt  
+**Datum:** 11 december 2026  
+**Contact:** frank.van.der.zandt@gmail.com
 
-Deze versie bevat de complete webapp met Firebase Google-login, vijf oefencategorieën, persoonlijke statistieken, slimme herhaling, Spaanse uitspraak en Admin-beheer voor het account van Frank.
+*¡Mucho éxito aprendiendo español! ¡Hasta pronto!*
 
-## Correctie in 6.1
+## Over de app
 
-- **Herhaal uitspraak** spreekt altijd het juiste Spaanse antwoord van de laatst beantwoorde vraag uit.
-- Ook als automatische uitspraak is uitgeschakeld.
-- De knop is vóór het eerste antwoord uitgeschakeld en wordt daarna beschikbaar.
-- Bij een nieuwe sessie wordt het vorige antwoord gewist, zodat het volgende antwoord niet wordt verklapt.
+Een Spaanse A1-woordentrainer met vierkeuzevragen Nederlands → Spaans, uitspraak, slimme herhaling, persoonlijke voortgang en een gedeelde woordenlijst. De app is te openen op:
 
-## Upload naar GitHub Pages
+https://fvdzandt.github.io/spanish-vocabulary-trainer/
 
-1. Maak eerst een back-up van de bestaande appbestanden.
-2. Upload alle acht bestanden uit deze ZIP in de root van `spanish-vocabulary-trainer` en vervang de bestaande bestanden.
-3. Commit changes en wacht op GitHub Pages.
-4. Herlaad de website en controleer dat **versie 6.6** zichtbaar is.
-5. Log in met Google en beantwoord een vraag. Test daarna **Herhaal uitspraak**, ook met automatische uitspraak uitgeschakeld.
+Op Android kan de website als PWA aan het startscherm worden toegevoegd.
 
-## Belangrijk
+## Oefenfuncties
 
-- De bestaande Firebase-database en Firestore-regels hoeven voor deze uitspraakcorrectie niet te worden aangepast.
-- De oude Google Sheet wordt alleen gelezen wanneer de Admin bewust een import uitvoert.
-- `firebase-config.js` bevat publieke Firebase-webconfiguratie, geen geheime service-accountgegevens.
-- Dit pakket is op JavaScript-syntaxis gecontroleerd, maar de uitspraak moet op je eigen apparaat worden getest. De beschikbaarheid van een Spaanse stem hangt af van browser en apparaat.
-- Blokkeren of 'Verwijder toegang' verhindert Firestore-toegang, maar verwijdert niet automatisch het Firebase Authentication-account.
+- Vijf categorieën: **Woorden**, **Werkwoorden**, **Onregelmatige werkwoorden**, **Vervoegingen regelmatig** en **Vervoegingen onregelmatig**.
+- Kies één of meerdere categorieën en een leerniveau: **Nieuw**, **Oefenen**, **Beheerst** of **Vandaag herhalen**.
+- Kies **5, 10, 20, 30, 50, 100** of **onbeperkt** aantal vragen.
+- De app toont vier Spaanse antwoordmogelijkheden en gaat na een antwoord automatisch verder.
+- **Spaanse uitspraak** en **Herhaal uitspraak** voor het juiste antwoord van de laatst beantwoorde vraag.
+- **Start oefensessie** is zichtbaar vóór een sessie; **Stop** alleen tijdens de sessie.
+- Eigen statistieken bekijken en resetten.
 
-¡Hasta pronto!
+## Accounts, gegevens en beveiliging
 
-## Nieuw in versie 6.6: knoppen tijdens een oefensessie
+- Aanmelden met Google via **Firebase Authentication**.
+- De gedeelde woordenlijst en persoonlijke scores staan in **Cloud Firestore**.
+- Persoonlijke resultaten zijn per Firebase-gebruikers-ID opgeslagen; Firestore Security Rules moeten de toegang beperken.
+- Alleen uitgenodigde en actieve gebruikers kunnen de beveiligde gegevens gebruiken.
+- De beheerder kan gebruikers uitnodigen, blokkeren, deblokkeren en hun toegang intrekken.
+- **Verwijder toegang** is niet hetzelfde als het definitief wissen van het Firebase Authentication-account of alle persoonsgegevens.
+- Woorden uit de oorspronkelijke Google Sheet verschijnen pas in Firestore nadat de beheerder ze importeert. Daarna zien gebruikers wijzigingen uit Firestore automatisch.
 
-- **Start oefensessie** is alleen zichtbaar als er geen sessie loopt.
-- **Stop** verschijnt zodra een sessie start.
-- Bij handmatig stoppen of automatisch afronden verdwijnt **Stop** en komt **Start oefensessie** terug.
-- Dit verandert niets aan Firebase, de woordenlijst, scores of uitspraak.
+## Instellingen
 
-## Versie 6.6: originele foto terug
+Open bovenaan **⚙️ Settings** voor:
 
-- De door Frank aangeleverde foto is terug als afbeelding bovenaan de app (`spanje-foto.jpg`).
-- Dezelfde foto is gebruikt voor de installeerbare Android/PWA-iconen (`icon-192.png` en `icon-512.png`).
-- De knopbediening uit 6.2 blijft behouden.
-- Upload alle **negen** bestanden uit dit pakket naar de root van GitHub.
-- Als Android nog het oude pictogram toont, verwijder de snelkoppeling en installeer de PWA opnieuw.
-- Omdat GitHub Pages publiek is, wordt deze foto ook publiek beschikbaar.
+- **Inloggen met Google** wanneer je bent uitgelogd, of **Uitloggen** wanneer je bent ingelogd
+- **Admin**, alleen zichtbaar voor het beheerdersaccount
+- **Kleurthema:** label en keuze Systeem/Licht/Donker op één regel. De keuze blijft lokaal bewaard.
+- **Over de app** staat helemaal onderaan in Settings.
 
-## Versie 6.6: nieuwe indeling
+Bij het sluiten van **Over de app** of **Admin** kom je terug in Settings; sluit Settings zelf om naar het hoofdscherm te gaan.
 
-- **Oefenen** staat direct onder de blauwe titelbalk als eerste inhoudsblok na inloggen.
-- **Over de app**, **Inloggen met Google**, **Uitloggen** en **Admin** staan naast elkaar in de blauwe titelbalk.
-- Accountnaam en status staan eveneens in de blauwe titelbalk.
-- Op smalle telefoons springen knoppen automatisch naar een volgende regel.
-- Alle bestaande element-ID's en Firebase-functionaliteit zijn behouden.
+## Admin en woordenbeheer — nieuw in versie 6.11
 
-## Versie 6.6: kleurthema
+De knop **Importeer woorden uit Google Sheets** is verplaatst van het hoofdscherm naar:
 
-In de blauwe titelbalk staat een keuze **Thema: Systeem / Licht / Donker**.
+**Settings → Admin → Beheer woordenlijst → Importeer woorden uit Google Sheets**
 
-- **Systeem** volgt automatisch de lichte of donkere instelling van je telefoon/computer en past zich aan als die verandert.
-- **Licht** gebruikt altijd het lichte thema.
-- **Donker** gebruikt altijd het donkere thema.
-- De keuze wordt in de browser op dit apparaat bewaard, ook na het opnieuw openen van de app. Op een ander apparaat kun je een andere voorkeur instellen.
-- De Firebase-login, gedeelde woordenlijst, persoonlijke statistieken, foto en Admin-functies zijn ongewijzigd.
+De beheerder kan hiermee de vijf categorieën uit de bestaande Google Sheet naar Firestore overzetten. De import wijzigt de oorspronkelijke Google Sheet niet. Andere gebruikers kunnen de importfunctie niet via het normale scherm starten. De toegangscontrole in de bestaande app en Firestore-regels blijft noodzakelijk: alleen een verborgen knop is geen beveiliging.
 
-## Versie 6.6: Settings-menu
+## Wijzigingen per versie
 
-- In de blauwe titelbalk staat voortaan één knop **⚙️ Settings**.
-- Deze opent een venster met **Over de app**, **Inloggen met Google**, **Uitloggen**, **Admin** en **Kleurthema (Systeem/Licht/Donker)**.
-- De Admin-knop is uitsluitend zichtbaar voor het beheerdersaccount.
-- Het instellingenvenster sluit bij de account- en navigatieacties.
-- De themavoorkeur blijft per apparaat bewaard.
-- Alle bestaande Firebase-, uitspraak-, score- en oefenfuncties zijn ongewijzigd.
+| Versie | Belangrijkste wijziging |
+|---|---|
+| 6.0 | Firebase-login, gedeelde woordenlijst, persoonlijke scores en Admin-beheer |
+| 6.1 | Herhaal uitspraak van het laatst beantwoorde Spaanse woord |
+| 6.2 | Start- en Stop-knoppen wisselen op basis van sessiestatus |
+| 6.3 | Eigen foto terug als app-afbeelding en icoon |
+| 6.4 | Oefenen bovenaan, accountbediening in blauwe titelbalk |
+| 6.5 | Licht, Donker en Systeem-thema |
+| 6.6 | Settings-menu met tandwiel |
+| 6.7 | Vanuit Over de app en Admin terug naar Settings |
+| 6.8 | Alleen relevante Inloggen- of Uitloggen-knop zichtbaar |
+| 6.9 | Google Sheets-import onder Settings → Admin → Beheer woordenlijst |
+| 6.10 | Over de app onderaan Settings en kleurthema op één regel |
+| **6.11** | **Leerniveau en Aantal vragen naast elkaar in het oefenscherm** |
+
+## Publicatie op GitHub Pages
+
+De actuele wijziging van versie 6.11 vereist **alleen `index.html` en `README.md`**. Vervang deze twee bestanden in de hoofdmap van je GitHub-repository. Laat `app.js`, `firebase-config.js`, `sw.js`, `manifest.webmanifest` en de afbeeldingen ongemoeid.
+
+1. Download het updatepakket en pak het uit.
+2. Upload `index.html` en `README.md` naar de repository en vervang de bestaande bestanden.
+3. Klik op **Commit changes** en wacht op GitHub Pages.
+4. Vernieuw de app en controleer **versie 6.11**.
+5. Test **Settings → Admin → Beheer woordenlijst**, **Over de app** onderaan en de kleurthemakeuze op één regel.
+
+**Let op:** De wijziging is op HTML-structuur gecontroleerd, maar de werking moet na publicatie in de browser worden getest. Je Firestore-database en persoonlijke statistieken worden door deze update niet aangepast.
+
+## Versie 6.11: oefeninstellingen naast elkaar
+
+**Leerniveau** en **Aantal vragen** staan nu in twee kolommen naast elkaar. Op een smal telefoonscherm blijven beide instellingen naast elkaar, met het label boven de keuzelijst om overlap te voorkomen. De keuzeopties, Firebase-koppeling en oefenlogica zijn niet gewijzigd.
