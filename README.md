@@ -123,3 +123,9 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - Nieuwe serviceworker houdt oude caches niet vast na activering; appgegevens en scores blijven in Firebase.
 - Updates onderbreken geen actieve oefensessie zonder toestemming.
 - Upload ook update.js; publicatie op GitHub Pages blijft vereist.
+
+### Versie 6.47: vertaalbalk op de hoofdpagina
+- Een compacte rij met invoerveld, omkeerknop, vertaalresultaat en uitspraakknop.
+- Zoekt in de ingeladen Firestore-woordenlijst, in beide richtingen. Ook volledige zinnen die als item in de woordenlijst staan werken.
+- Geen externe vertaaldienst, API-sleutel of nieuwe Firestore-regels nodig. Willekeurige zinnen die niet in de woordenlijst staan worden niet automatisch vertaald.
+- Upload index.html, app.js, sw.js en het nieuwe translator.js. Bestaande overige bestanden blijven behouden.
