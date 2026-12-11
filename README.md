@@ -86,3 +86,6 @@ De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensess
 - Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
 - Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
 - Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
+
+## Versie 6.39
+De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
