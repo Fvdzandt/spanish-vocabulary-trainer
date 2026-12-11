@@ -42,3 +42,6 @@ Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse 
 
 ## Versie 6.25
 Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
+
+## Versie 6.26
+Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
