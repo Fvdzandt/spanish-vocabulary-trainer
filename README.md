@@ -167,3 +167,12 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - Lange teksten, zoals Nog geen antwoorden, blijven binnen hun kaart.
 - Op smalle telefoons worden twee kaarten per rij getoond.
 - Upload index.html en sw.js.
+
+## Versie 6.54: Android-installatie en WhatsApp delen
+1. Upload alle bestanden uit deze ZIP naar dezelfde GitHub Pages map (inclusief manifest.webmanifest, icon-192.png, icon-512.png, pwa-actions.js, help.html).
+2. Open de gepubliceerde HTTPS-URL op een Android-telefoon/tablet in Chrome. Kies **App installeren** (of via Chrome-menu > App installeren / Toevoegen aan startscherm).
+3. Gebruik **Deel via WhatsApp** om de HTTPS-URL te versturen. Ontvangers openen de link en installeren op hun eigen apparaat.
+4. De app is een PWA, geen APK. Niet te installeren via WhatsApp-bijlage: verstuur de website-link.
+5. De app-shell kan worden gecachet; Firebase aanmelden, oefenen met online gegevens, synchronisatie en MyMemory vertaling vereisen internet.
+6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
+7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.

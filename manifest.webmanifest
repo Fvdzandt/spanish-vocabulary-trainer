@@ -1,15 +1,14 @@
 {
   "id": "./",
-  "name": "Spaanse woordentrainer - A1 oefenen",
+  "name": "Spaans oefenen A1 - Frank",
   "short_name": "Spaans A1",
-  "description": "Oefen Spaanse woorden, werkwoorden, getallen, uitspraak en A1-gesprekjes.",
+  "description": "Spaans leren, oefenen en vertalen. Gemaakt door Frank van der Zandt.",
   "lang": "nl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eff4f9",
-  "theme_color": "#174b79",
-  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1768b5",
   "icons": [
     {
       "src": "./icon-192.png",
