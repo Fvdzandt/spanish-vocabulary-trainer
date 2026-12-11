@@ -32,3 +32,10 @@ Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity
 
 ## Versie 6.23: voorbeeldzinnen bij alle woorden
 Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals '¿Qué significa «palabra»?' en voor getallen 'El número es «cien».'; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
+
+## Versie 6.24: uitspraak als oefenmodus
+- Uitspraak oefenen staat in het keuzemenu Oefenmodus. Het oude vak onder de vraag is verwijderd.
+- Vraag: Nederlands woord; druk op Start microfoon en spreek de Spaanse vertaling uit.
+- Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. 'Toon antwoord' registreert een fout.
+- Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
+- De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
