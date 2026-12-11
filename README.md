@@ -80,3 +80,9 @@ Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opn
 
 ## Versie 6.37
 De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
+
+## Versie 6.38
+- De lege balk onder Oefenmodus is verwijderd. De verborgen technische select blijft behouden in Oefenmodus zodat de oefenlogica blijft werken.
+- Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
+- Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
+- Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
