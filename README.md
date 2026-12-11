@@ -62,3 +62,12 @@ Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad
 
 ## Versie 6.31
 De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
+
+## Versie 6.32
+Bij Oefenen staan nu de knoppen Alles kiezen en Alles wissen, net als bij Onderwerpen bij Woorden. De teller en de selectie van de zes hoofdgroepen worden direct bijgewerkt.
+
+## Versie 6.33
+Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe kop. De link opent nog steeds help.html.
+
+## Versie 6.34
+Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.

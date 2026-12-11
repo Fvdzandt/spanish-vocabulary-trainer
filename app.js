@@ -18,7 +18,7 @@ function stop(){if(timer)clearTimeout(timer);timer=null;session=null;current=nul
 function resetUI(){allowed=false;me=null;words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('account').textContent='Niet ingelogd';if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;$('dailyStreak').textContent='🔥 Leerreeks: nog geen oefendagen';if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);}
 async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited')throw Error('Je bent nog niet uitgenodigd.');}await setDoc(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp(),lastSeen:serverTimestamp()});user=await getDoc(ref);}if(user.data().status!=='active')throw Error('Dit account is geblokkeerd of verwijderd.');allowed=true;await updateDoc(ref,{lastSeen:serverTimestamp()});}
 function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));renderSubcategories();if(!session)status('Woordenlijst bijgewerkt: '+words.length+' items.');},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
-onAuthStateChanged(auth,async u=>{resetUI();if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
+onAuthStateChanged(auth,async u=>{resetUI();if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
 $('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
 for(let c of CATS){let label=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.checked=true;x.onchange=()=>{if(x.checked)selected.add(c);else selected.delete(c);stop();renderSubcategories();};label.append(x,document.createTextNode(' '+c));$('tabs').append(label);}
   // Subcategorieen zijn een extra filter, niet onderdeel van het Firestore document-ID.
@@ -46,7 +46,7 @@ function finish(){const s=session;resetSpeech();showSentence(null);stop();$('act
 $('typedForm').addEventListener('submit',e=>{e.preventDefault();if(session?.mode!=='typing'||!current)return;answer(normalizeAnswer($('typedAnswer').value)===normalizeAnswer(current.es),null);});
 $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(current.es);};
 
-$('exerciseMode').onchange=()=>{stop();$('modeHint').textContent={multiple:'Kies de Spaanse vertaling.',reverse:'Lees Spaans en kies Nederlands.',typing:'Typ zelf het Spaanse antwoord. Accenten zijn optioneel.',listening:'Luister naar Spaans en kies Nederlands.',speaking:'Spreek de Spaanse vertaling uit. De browser controleert de herkende woorden.',exam:'50 willekeurige meerkeuzevragen uit alle hoofdgroepen. Na afloop zie je je score.'}[$('exerciseMode').value];};
+$('exerciseMode').onchange=()=>{stop();$('exerciseModeSummary').textContent={multiple:'Kies de Spaanse vertaling.',reverse:'Lees Spaans en kies Nederlands.',typing:'Typ zelf het Spaanse antwoord. Accenten zijn optioneel.',listening:'Luister naar Spaans en kies Nederlands.',speaking:'Spreek de Spaanse vertaling uit. De browser controleert de herkende woorden.',exam:'50 willekeurige meerkeuzevragen uit alle hoofdgroepen. Na afloop zie je je score.'}[$('exerciseMode').value];};
 $('start').onclick=()=>start($('exerciseMode').value==='exam');$('stop').onclick=stop;$('filter').onchange=stop;
 
 // Extra A1 voorbeeldzinnen, uitsluitend gecontroleerde handmatige voorbeelden.
@@ -135,3 +135,38 @@ const groupSummary=document.getElementById('practiceGroupsSummary');
 function updatePracticeGroupSummary(){groupSummary.textContent='('+selected.size+' van '+CATS.length+' geselecteerd)';}
 document.getElementById('tabs').addEventListener('change',updatePracticeGroupSummary);
 updatePracticeGroupSummary();
+
+// Selecteer of wis alle hoofdgroepen met dezelfde change-handler als handmatig klikken.
+function setAllPracticeGroups(checked){
+  for(const input of document.querySelectorAll('#tabs input[type="checkbox"]')){
+    if(input.checked!==checked){input.checked=checked;input.dispatchEvent(new Event('change',{bubbles:true}));}
+  }
+  updatePracticeGroupSummary();
+}
+document.getElementById('selectAllGroups').addEventListener('click',()=>setAllPracticeGroups(true));
+document.getElementById('clearAllGroups').addEventListener('click',()=>setAllPracticeGroups(false));
+
+
+// Single-choice oefenmodus; de bestaande select blijft de bron voor de oefenlogica.
+const modeChoices=[...document.querySelectorAll('input[name="exerciseModeChoice"]')];
+function syncModeChoices(){
+  const select=$('exerciseMode');
+  for(const radio of modeChoices)radio.checked=radio.value===select.value;
+  const selectedOption=select.selectedOptions[0];
+  $('exerciseModeSummary').textContent=selectedOption?'('+selectedOption.textContent.trim()+')':'';
+}
+function modeStorageKey(){return me&&me.uid?'spanish-trainer-mode-v6:'+me.uid:null;}
+function restoreUserMode(){
+  const key=modeStorageKey();let saved=null;
+  try{if(key)saved=localStorage.getItem(key);}catch(e){console.warn('Oefenmodus kon niet worden gelezen',e);}
+  const select=$('exerciseMode');select.value=[...select.options].some(o=>o.value===saved)?saved:'multiple';
+  syncModeChoices();
+}
+modeChoices.forEach(radio=>radio.addEventListener('change',()=>{
+  if(!radio.checked)return;
+  const select=$('exerciseMode');select.value=radio.value;
+  select.dispatchEvent(new Event('change',{bubbles:true}));
+  syncModeChoices();
+  const key=modeStorageKey();try{if(key)localStorage.setItem(key,radio.value);}catch(e){console.warn('Oefenmodus kon niet worden bewaard',e);}
+}));
+syncModeChoices();
