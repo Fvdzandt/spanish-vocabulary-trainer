@@ -45,3 +45,9 @@ Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Sta
 
 ## Versie 6.26
 Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
+
+## Versie 6.27
+Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er automatisch naartoe. Hierdoor is de eerste vraag direct zichtbaar, ook op mobiele schermen. De foutafhandeling van v6.26 blijft behouden.
+
+## Versie 6.28
+De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
