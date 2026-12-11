@@ -176,3 +176,9 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 5. De app-shell kan worden gecachet; Firebase aanmelden, oefenen met online gegevens, synchronisatie en MyMemory vertaling vereisen internet.
 6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
 7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.
+
+### Versie 6.55: installatie en delen alleen onder Admin
+- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
+- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
+- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
+- Upload index.html en sw.js.
