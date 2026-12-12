@@ -1,6 +1,14 @@
-# Spaanse woordentrainer · versie 6.69
+# Spaanse woordentrainer · versie 6.91
 
 ## Versiegeschiedenis (nieuwste eerst)
+
+### Versie 6.91
+- De drie knoppen voor medegebruikers, dagelijkse uitdaging en fouten oefenen staan even groot op één regel, ook op mobiel.
+- De gebruikershandleiding en Over de app zijn bijgewerkt met de actuele functies.
+
+
+### Versie 6.90
+- Wedstrijd op eigen tijd: uitgenodigde gebruikers maken dezelfde 10, 20 of 50 vragen binnen 48 uur; resultaten verschijnen in een ranglijst.
 
 ### Versie 6.73
 - Witruimte boven en onder de oefenvraag verkleind, zonder de antwoordknoppen of functionaliteit te veranderen.
