@@ -1,0 +1,1 @@
+Google Translate: Android gebruikt nu de mobiele web-URL met de q-parameter. Als Android de Google Translate-app opent zonder tekst, wordt de ingevoerde tekst ook naar het klembord gekopieerd (mits toestemming en ondersteuning), zodat je die kunt plakken. Desktop blijft ongewijzigd.

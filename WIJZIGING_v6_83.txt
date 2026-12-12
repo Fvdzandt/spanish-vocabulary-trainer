@@ -1,0 +1,1 @@
+Afsluiten: probeert venster te sluiten waar browser dit toestaat; anders verbergt de app alle schermen en toont een afsluitscherm met Android-instructies en knop opnieuw openen. Browsers/PWA kunnen niet programmatisch gegarandeerd worden afgesloten.
