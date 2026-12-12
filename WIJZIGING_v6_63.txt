@@ -1,0 +1,1 @@
+Settings: uitloggen onderaan en groen. Aantal vragen als blauw instellingenblok met invoerveld 1–100. Automatisch doorgaan als blauw instellingenblok met invoerveld 0–10 seconden. De timer start pas na antwoord. Waarden worden lokaal bewaard.
