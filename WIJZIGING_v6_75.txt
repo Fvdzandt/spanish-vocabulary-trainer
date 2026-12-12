@@ -1,0 +1,1 @@
+Nieuwe knop Gebruikershandleiding in Settings. Opent dezelfde gebruikershandleiding als de ?-helpknop, in dezelfde pop-up. Na sluiten keer je terug naar Settings. Geen wijzigingen aan Firebase of oefenfuncties.
