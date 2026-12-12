@@ -1,5 +1,5 @@
-const CACHE='spaans-v6-57';
-const CORE=['./','./index.html','./help.html','./app.js?v=6.57','./conversations.js?v=6.57','./update.js?v=6.57','./translator.js?v=6.57','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./pwa-actions.js?v=6.57','./help.html'];
+const CACHE='spaans-v6-60';
+const CORE=['./','./index.html','./help.html','./app.js?v=6.60','./conversations.js?v=6.60','./update.js?v=6.60','./translator.js?v=6.60','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./pwa-actions.js?v=6.60','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));
