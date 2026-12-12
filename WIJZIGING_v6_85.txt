@@ -1,0 +1,1 @@
+Nieuwe knop Verstuur uitnodiging naast Kopieer uitnodiging in het beheerdersvenster. Na succesvol uitnodigen opent de knop het standaard e-mailprogramma met de juiste ontvanger, onderwerp en bestaande uitnodigingstekst. Verzenden blijft een handmatige actie. Er worden geen e-mails door Firebase verzonden.

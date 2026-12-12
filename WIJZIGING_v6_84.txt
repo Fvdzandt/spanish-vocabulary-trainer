@@ -1,0 +1,1 @@
+Nieuw: Dagelijkse uitdaging met 10 vragen en wisselende meerkeuze/omgekeerd/luisteren. Score wordt per account en dag op dit apparaat bewaard. Oefen mijn fouten selecteert woorden met eerdere fouten totdat ze drie keer achtereen goed zijn. Bestaande Firebase scores worden hergebruikt, geen schemawijzigingen.

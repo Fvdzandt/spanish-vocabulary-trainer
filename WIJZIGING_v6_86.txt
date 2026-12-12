@@ -1,0 +1,1 @@
+Bij Uitspraak oefenen vraagt de app bij de knop Spreek nu expliciet microfoontoegang via de browser als die nog niet is verleend. Bij weigering verschijnt uitleg; de gebruiker kan opnieuw proberen na toestaan in browserinstellingen. De microfoonstream wordt na toestemmingscontrole direct gestopt; de bestaande spraakherkenning blijft de opname verzorgen. HTTPS vereist.
