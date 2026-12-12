@@ -1,0 +1,1 @@
+Statistiekgrafieken compacter voor mobiel. Elke grafiek bevat een korte uitleg over de betekenis. Donut: percentage goede antwoorden; Leerniveaus: nieuw/oefenen/beheerst; Hoofdgroepen: beheerste woorden ten opzichte van totaal. Bestaande Firebase-scores blijven intact.
