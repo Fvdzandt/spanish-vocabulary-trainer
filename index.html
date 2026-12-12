@@ -96,124 +96,69 @@ header .header-actions .header-question-count select{min-width:70px;max-width:12
 #settingsDialog .theme-setting .theme-radio-item{display:inline-flex!important;align-items:center!important;white-space:nowrap!important;gap:3px!important;font-size:12px!important;padding:4px 5px!important;line-height:1.25!important;min-height:30px!important}
 #settingsDialog .theme-setting .theme-radio-item input{margin:0!important;width:13px;height:13px;flex:0 0 auto}
 @media(max-width:370px){#settingsDialog .theme-setting.setting-blue{gap:4px!important;padding:8px!important}#settingsDialog .theme-setting .theme-label{font-size:12px!important}#settingsDialog .theme-setting .theme-radio-item{font-size:11px!important;padding:3px!important}}
-</style></head><body><main><header><button id="appExit" type="button" aria-label="Applicatie afsluiten" style="position:absolute;right:14px;top:12px;z-index:8">×</button><a aria-label="Open de handleiding van de Spaanse woordentrainer" class="help-button" href="help.html" id="helpOpen" aria-controls="helpDialog" aria-haspopup="dialog" title="Help en uitleg">?</a><div class="row"><img alt="Foto van een Spaans plein" class="hero" src="spanje-foto.jpg"/><div><h1>Spaanse woordentrainer</h1><p>A1 • zes categorieën • versie 6.69</p></div></div><nav aria-label="Instellingen" class="header-actions"><button aria-controls="settingsDialog" aria-haspopup="dialog" id="settingsOpen" type="button">⚙️ Settings</button><button aria-label="Bekijk mijn statistieken en leerreeks" id="dailyStreak" title="Open mijn statistieken" type="button">🔥 Leerreeks: nog geen oefendagen</button></nav><div class="account-info"><span id="account">Niet ingelogd</span><span aria-live="polite" id="status">Log in om te oefenen.</span></div></header><section id="translatorPanel" class="translator-panel" aria-label="Vertalen Nederlands Spaans"><h2>🌍 Snel vertalen</h2><div class="translator-row"><input id="translateSource" aria-label="Nederlands invoeren" placeholder="Nederlands" autocomplete="off" maxlength="20000"/><button id="translateSwap" type="button" aria-label="Vertaalrichting omdraaien" title="Wissel richting">⇄</button><input id="translateTarget" aria-label="Spaanse vertaling" placeholder="Spaans" readonly/><button id="translateGoogle" type="button" title="Open in Google Translate">🌐 Google Translate openen</button><button id="translateSpeak" type="button" aria-label="Vertaling uitspreken" title="Beluister uitspraak">🔊</button></div><p class="translator-status" id="translateStatus" role="status" aria-live="polite">Typ tekst en klik op Google Translate openen. De vertaling opent in een nieuw tabblad.</p></section><section hidden="" id="practice"><details class="subcategory-panel session-setting" id="practiceGroups"><summary><strong>Woorden Selectie</strong> <span id="practiceGroupsSummary">(6 van 6 geselecteerd)</span></summary><div class="subcategory-content"><div class="row group-select-actions"><button id="selectAllGroups" type="button">Alles kiezen</button><button id="clearAllGroups" type="button">Alles wissen</button></div><div class="tabs" id="tabs"><div id="wordCategories" hidden><span id="subcategorySummary"></span><div id="subcategories"></div><span id="subcategoryStatus"></span><button type="button" id="selectAllSubcats" hidden></button><button type="button" id="clearSubcats" hidden></button></div></div></div></details><div class="practice-settings-row session-setting"><div class="practice-setting level-setting-internal"><label for="filter">Leerniveau</label><select aria-hidden="true" id="filter" tabindex="-1"><option value="all">Alle niveaus</option><option value="new">🔴 Nieuw</option><option value="practice">🟠 Oefenen</option><option value="mastered">🟢 Beheerst</option><option value="due">Vandaag herhalen</option></select></div></div><details class="subcategory-panel session-setting" id="exerciseModeDetails"><summary><strong>Oefenmodus</strong> <span id="exerciseModeSummary">(Meerkeuze (Nederlands → Spaans))</span></summary><div class="subcategory-content"><p class="subcategory-hint">Kies één oefenmodus. Je laatste keuze wordt op dit apparaat per Google-account onthouden.</p><div class="mode-choice-grid" id="exerciseModeChoices"><label class="mode-choice"><input checked="" name="exerciseModeChoice" type="radio" value="multiple"/> Meerkeuze (Nederlands → Spaans)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="reverse"/> Omgekeerd (Spaans → Nederlands)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="typing"/> Zelf typen (Nederlands → Spaans)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="listening"/> Luisteren (Spaans → Nederlands)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="speaking"/> 🎤 Uitspraak oefenen (Nederlands → Spaans)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="exam"/> 🏆 A1-examen (50 vragen)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="conversation"/> 💬 Spaanse gesprekjes (A1)</label></div></div><select aria-hidden="true" class="mode-select-internal" hidden="" id="exerciseMode" tabindex="-1"><option value="multiple">Meerkeuze (Nederlands → Spaans)</option><option value="reverse">Omgekeerd (Spaans → Nederlands)</option><option value="typing">Zelf typen (Nederlands → Spaans)</option><option value="listening">Luisteren (Spaans → Nederlands)</option><option value="speaking">🎤 Uitspraak oefenen (Nederlands → Spaans)</option><option value="exam">🏆 A1-examen (50 vragen)</option><option value="conversation">💬 Spaanse gesprekjes (A1)</option></select></details><div class="active-exercise" hidden="" id="activeExercise"><p id="progress"></p><div class="question" id="question"></div><div class="learning-card" hidden="" id="speakingControls"><button id="speakNow" type="button">🎙️ Start microfoon</button><button id="speakSkip" type="button">Toon antwoord</button><p aria-live="polite" id="speakingStatus"></p><p class="mode-hint">De browser herkent Spaanse woorden, maar beoordeelt je accent niet.</p></div><div class="choices" id="choices"></div><form hidden="" id="typedForm"><label for="typedAnswer">Typ je antwoord in het Spaans</label><div class="row"><input autocapitalize="none" autocomplete="off" id="typedAnswer" maxlength="160" placeholder="Spaans antwoord" required="" spellcheck="false" type="text"/><button id="submitTyped" type="submit">Controleer</button></div></form><button hidden="" id="listenQuestion" type="button">🔊 Luister nogmaals</button><p aria-live="polite" id="feedback"></p><section class="learning-card" hidden="" id="sentencePanel"><strong>📚 Voorbeeldzin</strong><p id="sentenceSpanish"></p><p id="sentenceDutch"></p><button id="speakSentence" type="button">🔊 Beluister zin</button></section></div><div class="exercise-actions"><button id="start">Start oefensessie</button><button disabled="" hidden="" id="repeat" type="button">🔊 Herhaal uitspraak</button><button hidden="" id="pauseQuestion" type="button">⏸ Pauze</button><button hidden="" disabled id="nextQuestion" type="button">Volgende →</button><button hidden="" id="stop">Stop</button></div></section><dialog aria-labelledby="helpTitle" class="settings-dialog help-dialog" id="helpDialog"><div class="settings-heading"><h2 id="helpTitle">❓ Help en uitleg</h2><button type="button" id="helpClose" aria-label="Sluit help">✕</button></div><div class="help-scroll"><div class="help-readme"># Spaanse woordentrainer v6.21
+</style></head><body><main><header><button id="appExit" type="button" aria-label="Applicatie afsluiten" style="position:absolute;right:14px;top:12px;z-index:8">×</button><a aria-label="Open de handleiding van de Spaanse woordentrainer" class="help-button" href="help.html" id="helpOpen" aria-controls="helpDialog" aria-haspopup="dialog" title="Help en uitleg">?</a><div class="row"><img alt="Foto van een Spaans plein" class="hero" src="spanje-foto.jpg"/><div><h1>Spaanse woordentrainer</h1><p>A1 • zes categorieën • versie 6.70</p></div></div><nav aria-label="Instellingen" class="header-actions"><button aria-controls="settingsDialog" aria-haspopup="dialog" id="settingsOpen" type="button">⚙️ Settings</button><button aria-label="Bekijk mijn statistieken en leerreeks" id="dailyStreak" title="Open mijn statistieken" type="button">🔥 Leerreeks: nog geen oefendagen</button></nav><div class="account-info"><span id="account">Niet ingelogd</span><span aria-live="polite" id="status">Log in om te oefenen.</span></div></header><section id="translatorPanel" class="translator-panel" aria-label="Vertalen Nederlands Spaans"><h2>🌍 Snel vertalen</h2><div class="translator-row"><input id="translateSource" aria-label="Nederlands invoeren" placeholder="Nederlands" autocomplete="off" maxlength="20000"/><button id="translateSwap" type="button" aria-label="Vertaalrichting omdraaien" title="Wissel richting">⇄</button><input id="translateTarget" aria-label="Spaanse vertaling" placeholder="Spaans" readonly/><button id="translateGoogle" type="button" title="Open in Google Translate">🌐 Google Translate openen</button><button id="translateSpeak" type="button" aria-label="Vertaling uitspreken" title="Beluister uitspraak">🔊</button></div><p class="translator-status" id="translateStatus" role="status" aria-live="polite">Typ tekst en klik op Google Translate openen. De vertaling opent in een nieuw tabblad.</p></section><section hidden="" id="practice"><details class="subcategory-panel session-setting" id="practiceGroups"><summary><strong>Woorden Selectie</strong> <span id="practiceGroupsSummary">(6 van 6 geselecteerd)</span></summary><div class="subcategory-content"><div class="row group-select-actions"><button id="selectAllGroups" type="button">Alles kiezen</button><button id="clearAllGroups" type="button">Alles wissen</button></div><div class="tabs" id="tabs"><div id="wordCategories" hidden><span id="subcategorySummary"></span><div id="subcategories"></div><span id="subcategoryStatus"></span><button type="button" id="selectAllSubcats" hidden></button><button type="button" id="clearSubcats" hidden></button></div></div></div></details><div class="practice-settings-row session-setting"><div class="practice-setting level-setting-internal"><label for="filter">Leerniveau</label><select aria-hidden="true" id="filter" tabindex="-1"><option value="all">Alle niveaus</option><option value="new">🔴 Nieuw</option><option value="practice">🟠 Oefenen</option><option value="mastered">🟢 Beheerst</option><option value="due">Vandaag herhalen</option></select></div></div><details class="subcategory-panel session-setting" id="exerciseModeDetails"><summary><strong>Oefenmodus</strong> <span id="exerciseModeSummary">(Meerkeuze (Nederlands → Spaans))</span></summary><div class="subcategory-content"><p class="subcategory-hint">Kies één oefenmodus. Je laatste keuze wordt op dit apparaat per Google-account onthouden.</p><div class="mode-choice-grid" id="exerciseModeChoices"><label class="mode-choice"><input checked="" name="exerciseModeChoice" type="radio" value="multiple"/> Meerkeuze (Nederlands → Spaans)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="reverse"/> Omgekeerd (Spaans → Nederlands)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="typing"/> Zelf typen (Nederlands → Spaans)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="listening"/> Luisteren (Spaans → Nederlands)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="speaking"/> 🎤 Uitspraak oefenen (Nederlands → Spaans)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="exam"/> 🏆 A1-examen (50 vragen)</label><label class="mode-choice"><input name="exerciseModeChoice" type="radio" value="conversation"/> 💬 Spaanse gesprekjes (A1)</label></div></div><select aria-hidden="true" class="mode-select-internal" hidden="" id="exerciseMode" tabindex="-1"><option value="multiple">Meerkeuze (Nederlands → Spaans)</option><option value="reverse">Omgekeerd (Spaans → Nederlands)</option><option value="typing">Zelf typen (Nederlands → Spaans)</option><option value="listening">Luisteren (Spaans → Nederlands)</option><option value="speaking">🎤 Uitspraak oefenen (Nederlands → Spaans)</option><option value="exam">🏆 A1-examen (50 vragen)</option><option value="conversation">💬 Spaanse gesprekjes (A1)</option></select></details><div class="active-exercise" hidden="" id="activeExercise"><p id="progress"></p><div class="question" id="question"></div><div class="learning-card" hidden="" id="speakingControls"><button id="speakNow" type="button">🎙️ Start microfoon</button><button id="speakSkip" type="button">Toon antwoord</button><p aria-live="polite" id="speakingStatus"></p><p class="mode-hint">De browser herkent Spaanse woorden, maar beoordeelt je accent niet.</p></div><div class="choices" id="choices"></div><form hidden="" id="typedForm"><label for="typedAnswer">Typ je antwoord in het Spaans</label><div class="row"><input autocapitalize="none" autocomplete="off" id="typedAnswer" maxlength="160" placeholder="Spaans antwoord" required="" spellcheck="false" type="text"/><button id="submitTyped" type="submit">Controleer</button></div></form><button hidden="" id="listenQuestion" type="button">🔊 Luister nogmaals</button><p aria-live="polite" id="feedback"></p><section class="learning-card" hidden="" id="sentencePanel"><strong>📚 Voorbeeldzin</strong><p id="sentenceSpanish"></p><p id="sentenceDutch"></p><button id="speakSentence" type="button">🔊 Beluister zin</button></section></div><div class="exercise-actions"><button id="start">Start oefensessie</button><button disabled="" hidden="" id="repeat" type="button">🔊 Herhaal uitspraak</button><button hidden="" id="pauseQuestion" type="button">⏸ Pauze</button><button hidden="" disabled id="nextQuestion" type="button">Volgende →</button><button hidden="" id="stop">Stop</button></div></section><dialog aria-labelledby="helpTitle" class="settings-dialog help-dialog" id="helpDialog"><div class="settings-heading"><h2 id="helpTitle">❓ Help en uitleg</h2><button type="button" id="helpClose" aria-label="Sluit help">✕</button></div><div class="help-scroll"><div class="help-readme"># Spaanse woordentrainer · versie 6.70
 
-## Nieuw
-- Omgekeerd oefenen: Spaanse vraag, Nederlandse antwoorden.
-- Zelf typen: Spaanse vertaling invoeren; hoofdletters en accenten worden tolerant gecontroleerd.
-- Luistermodus: Spaanse spraak, Nederlandse meerkeuzeantwoorden.
-- Dagelijkse leerreeks: een oefendag telt na minimaal één beantwoordde vraag, per gebruiker in Firestore.
-- A1-examen: 50 willekeurige unieke woorden uit alle zes groepen, score en overzicht van maximaal 15 fouten. Examenantwoorden tellen mee voor de bestaande persoonlijke leervoortgang.
+## Versiegeschiedenis (nieuwste eerst)
 
-## Installatie
-1. Maak een back-up van de huidige app en Firestore-regels.
-2. Publiceer de extra Firestore-regels uit firestore.rules. Dit is noodzakelijk voor de leerreeks op meerdere apparaten.
-3. Upload index.html, app.js, sw.js en de meegeleverde iconen/foto en bestaande configuratie naar de GitHub Pages root.
-4. Behoud manifest.webmanifest als dit al op je hosting staat; het is niet aangeleverd.
-5. Controleer de app na een harde refresh en test met twee accounts.
+## Versie 6.69
+- Kleurthema is compact op één regel gezet, in dezelfde stijl als Automatische Spaanse uitspraak.
 
-## Beveiliging
-Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity/daily. De Firestore-regels geven uitsluitend de betreffende gebruiker lees- en schrijfrechten op deze activiteit. Beheerder heeft hier geen extra rechten.
+## Versie 6.68
+- Aantal vragen en Automatisch doorgaan zijn compacter gemaakt in Settings.
 
-## Belangrijk
-- De leerreeks werkt online en synchroniseert per account na publicatie van de regels.
-- De luistermodus gebruikt browser-spraaksynthese; stemkwaliteit hangt af van het apparaat.
-- De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
-- Bestaande woorden en scores worden niet verwijderd.
-- Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
+## Versie 6.67
+- Herhaal uitspraak, Pauze, Stop en Volgende staan uitgelijnd op één regel. Automatische uitspraak is compacter.
 
-## Versie 6.22
-- Uitgebreid persoonlijk dashboard onder Mijn statistieken, met voortgang per hoofdgroep en woordcategorie.
-- Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
-- Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
-- Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
+## Versie 6.66
+- Help opent als pop-up in dezelfde layout als Settings.
 
-## Versie 6.23: voorbeeldzinnen bij alle woorden
-Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals &#x27;¿Qué significa «palabra»?&#x27; en voor getallen &#x27;El número es «cien».&#x27;; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
+## Versie 6.65
+- Helppagina aangepast aan de app-layout en donkere modus.
 
-## Versie 6.24: uitspraak als oefenmodus
-- Uitspraak oefenen staat in het keuzemenu Oefenmodus. Het oude vak onder de vraag is verwijderd.
-- Vraag: Nederlands woord; druk op Start microfoon en spreek de Spaanse vertaling uit.
-- Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. &#x27;Toon antwoord&#x27; registreert een fout.
-- Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
-- De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
+## Versie 6.64
+- Instellingen compacter gemaakt; Leerniveau in blauw.
 
-## Versie 6.25
-Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
+## Versie 6.63
+- Uitloggen onderaan en groen; numerieke velden voor 1–100 vragen en 0–10 seconden.
 
-## Versie 6.26
-Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
+## Versie 6.62
+- Aantal vragen en de wachttijd voor automatisch doorgaan verplaatst naar Settings; timer begint na het antwoord.
 
-## Versie 6.27
-Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er automatisch naartoe. Hierdoor is de eerste vraag direct zichtbaar, ook op mobiele schermen. De foutafhandeling van v6.26 blijft behouden.
+## Versie 6.61
+- Contrast van de oefenvraag in donkere modus verbeterd.
 
-## Versie 6.28
-De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
+## Versie 6.60
+- Google Translate opent in een apart tabblad vanuit de vertaalbalk.
 
-## Versie 6.29: Help
-Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad. De handleiding behandelt starten, alle oefenmodi, onderwerpkeuze, leerniveaus, leerreeks, statistieken, instellingen, beheer en veelgestelde vragen. help.html wordt ook door de serviceworker gecachet. Upload help.html naast index.html en de bijgewerkte sw.js.
+## Versie 6.59
+- Help hersteld; pauze, volgende vraag en automatisch doorgaan toegevoegd.
 
-## Versie 6.30
-- Mijn statistieken en Mijn statistieken resetten staan onder Settings, niet meer bij de oefenknoppen.
-- A1-examen (50 vragen) is een keuze onder Oefenmodus; Start oefensessie start in die modus het examen. De aparte examenknop is verwijderd.
-- Help is bijgewerkt. Geen Google Sheets of Firebase-wijzigingen.
+## Versie 6.58
+- Microsoft Translator-koppeling voorbereid, later vervangen door Google Translate.
 
-## Versie 6.31
-De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
+## Versie 6.57
+- Helpknop en afsluitknop aangepast.
 
-## Versie 6.32
-Bij Oefenen staan nu de knoppen Alles kiezen en Alles wissen, net als bij Onderwerpen bij Woorden. De teller en de selectie van de zes hoofdgroepen worden direct bijgewerkt.
+## Versie 6.54: Android-installatie en WhatsApp delen
+1. Upload alle bestanden uit deze ZIP naar dezelfde GitHub Pages map (inclusief manifest.webmanifest, icon-192.png, icon-512.png, pwa-actions.js, help.html).
+2. Open de gepubliceerde HTTPS-URL op een Android-telefoon/tablet in Chrome. Kies **App installeren** (of via Chrome-menu &gt; App installeren / Toevoegen aan startscherm).
+3. Gebruik **Deel via WhatsApp** om de HTTPS-URL te versturen. Ontvangers openen de link en installeren op hun eigen apparaat.
+4. De app is een PWA, geen APK. Niet te installeren via WhatsApp-bijlage: verstuur de website-link.
+5. De app-shell kan worden gecachet; Firebase aanmelden, oefenen met online gegevens, synchronisatie en MyMemory vertaling vereisen internet.
+6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
+7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.
 
-## Versie 6.33
-Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe kop. De link opent nog steeds help.html.
+### Versie 6.55: installatie en delen alleen onder Admin
+- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
+- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
+- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
+- Upload index.html en sw.js.
 
-## Versie 6.34
-Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.
-
-## Versie 6.35
-Leerniveau is in- en uitklapbaar met vijf radiokeuzes. Slechts één niveau kan tegelijk worden gekozen. De laatste keuze wordt per Firebase-gebruiker lokaal onthouden. Aantal vragen blijft apart zichtbaar. De bestaande filter en scorelogica zijn behouden.
-
-## Versie 6.36
-Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opnieuw rechtsboven in de blauwe kop. De bestaande Firestore-gegevens en leerreeksberekening blijven intact.
-
-## Versie 6.37
-De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
-
-## Versie 6.38
-- De lege balk onder Oefenmodus is verwijderd. De verborgen technische select blijft behouden in Oefenmodus zodat de oefenlogica blijft werken.
-- Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
-- Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
-- Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
-
-## Versie 6.39
-De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
-
-## Versie 6.40: Spaanse gesprekjes
-- Nieuwe knop Spaanse gesprekjes op het oefenscherm.
-- Zes A1-situaties met elk vier interactieve dialoogvragen: Kennismaken, Restaurant, Hotel, Supermarkt, De weg vragen, Op het vliegveld.
-- Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
-- Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
-- Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
-
-## Versie 6.41
-- Spaanse gesprekjes is nu de zevende, enkelvoudig selecteerbare oefenmodus.
-- De losse knop Spaanse gesprekjes is verwijderd. Start oefensessie opent het bestaande gespreksvenster wanneer deze modus gekozen is.
-- De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
-- De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
-- Geen wijzigingen aan Google Sheets of Firestore-regels.
-
-## Versie 6.42
-Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
-
-## Versie 6.43
-- Oefenen heet nu Woorden Selectie.
-- Onderwerpen bij Woorden heet Categorie.
-- Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
-- Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
-- Geen wijzigingen aan Google Sheets of Firebase.
-
-## Versie 6.45
-Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.
+### Versie 6.56
+- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
+- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
+- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
+- Upload index.html en sw.js.
 
 ## Versie 6.46 - mobiele app met updates
 - PWA voor telefoon/tablet, inclusief manifest en iconen.
@@ -266,29 +211,127 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - Op smalle telefoons worden twee kaarten per rij getoond.
 - Upload index.html en sw.js.
 
-## Versie 6.54: Android-installatie en WhatsApp delen
-1. Upload alle bestanden uit deze ZIP naar dezelfde GitHub Pages map (inclusief manifest.webmanifest, icon-192.png, icon-512.png, pwa-actions.js, help.html).
-2. Open de gepubliceerde HTTPS-URL op een Android-telefoon/tablet in Chrome. Kies **App installeren** (of via Chrome-menu &gt; App installeren / Toevoegen aan startscherm).
-3. Gebruik **Deel via WhatsApp** om de HTTPS-URL te versturen. Ontvangers openen de link en installeren op hun eigen apparaat.
-4. De app is een PWA, geen APK. Niet te installeren via WhatsApp-bijlage: verstuur de website-link.
-5. De app-shell kan worden gecachet; Firebase aanmelden, oefenen met online gegevens, synchronisatie en MyMemory vertaling vereisen internet.
-6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
-7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.
+## Versie 6.45
+Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.
 
-### Versie 6.55: installatie en delen alleen onder Admin
-- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
-- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
-- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
-- Upload index.html en sw.js.
+## Versie 6.43
+- Oefenen heet nu Woorden Selectie.
+- Onderwerpen bij Woorden heet Categorie.
+- Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
+- Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
+- Geen wijzigingen aan Google Sheets of Firebase.
 
-### Versie 6.56
-- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
-- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
-- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
-- Upload index.html en sw.js.
+## Versie 6.42
+Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
+
+## Versie 6.41
+- Spaanse gesprekjes is nu de zevende, enkelvoudig selecteerbare oefenmodus.
+- De losse knop Spaanse gesprekjes is verwijderd. Start oefensessie opent het bestaande gespreksvenster wanneer deze modus gekozen is.
+- De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
+- De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
+- Geen wijzigingen aan Google Sheets of Firestore-regels.
+
+## Versie 6.40: Spaanse gesprekjes
+- Nieuwe knop Spaanse gesprekjes op het oefenscherm.
+- Zes A1-situaties met elk vier interactieve dialoogvragen: Kennismaken, Restaurant, Hotel, Supermarkt, De weg vragen, Op het vliegveld.
+- Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
+- Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
+- Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
+
+## Versie 6.39
+De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
+
+## Versie 6.38
+- De lege balk onder Oefenmodus is verwijderd. De verborgen technische select blijft behouden in Oefenmodus zodat de oefenlogica blijft werken.
+- Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
+- Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
+- Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
+
+## Versie 6.37
+De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
+
+## Versie 6.36
+Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opnieuw rechtsboven in de blauwe kop. De bestaande Firestore-gegevens en leerreeksberekening blijven intact.
+
+## Versie 6.35
+Leerniveau is in- en uitklapbaar met vijf radiokeuzes. Slechts één niveau kan tegelijk worden gekozen. De laatste keuze wordt per Firebase-gebruiker lokaal onthouden. Aantal vragen blijft apart zichtbaar. De bestaande filter en scorelogica zijn behouden.
+
+## Versie 6.34
+Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.
+
+## Versie 6.33
+Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe kop. De link opent nog steeds help.html.
+
+## Versie 6.32
+Bij Oefenen staan nu de knoppen Alles kiezen en Alles wissen, net als bij Onderwerpen bij Woorden. De teller en de selectie van de zes hoofdgroepen worden direct bijgewerkt.
+
+## Versie 6.31
+De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
+
+## Versie 6.30
+- Mijn statistieken en Mijn statistieken resetten staan onder Settings, niet meer bij de oefenknoppen.
+- A1-examen (50 vragen) is een keuze onder Oefenmodus; Start oefensessie start in die modus het examen. De aparte examenknop is verwijderd.
+- Help is bijgewerkt. Geen Google Sheets of Firebase-wijzigingen.
+
+## Versie 6.29: Help
+Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad. De handleiding behandelt starten, alle oefenmodi, onderwerpkeuze, leerniveaus, leerreeks, statistieken, instellingen, beheer en veelgestelde vragen. help.html wordt ook door de serviceworker gecachet. Upload help.html naast index.html en de bijgewerkte sw.js.
+
+## Versie 6.28
+De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
+
+## Versie 6.27
+Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er automatisch naartoe. Hierdoor is de eerste vraag direct zichtbaar, ook op mobiele schermen. De foutafhandeling van v6.26 blijft behouden.
+
+## Versie 6.26
+Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
+
+## Versie 6.25
+Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
+
+## Versie 6.24: uitspraak als oefenmodus
+- Uitspraak oefenen staat in het keuzemenu Oefenmodus. Het oude vak onder de vraag is verwijderd.
+- Vraag: Nederlands woord; druk op Start microfoon en spreek de Spaanse vertaling uit.
+- Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. &#x27;Toon antwoord&#x27; registreert een fout.
+- Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
+- De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
+
+## Versie 6.23: voorbeeldzinnen bij alle woorden
+Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals &#x27;¿Qué significa «palabra»?&#x27; en voor getallen &#x27;El número es «cien».&#x27;; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
+
+## Versie 6.22
+- Uitgebreid persoonlijk dashboard onder Mijn statistieken, met voortgang per hoofdgroep en woordcategorie.
+- Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
+- Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
+- Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
+
+## Algemene informatie
+
+## Nieuw
+- Omgekeerd oefenen: Spaanse vraag, Nederlandse antwoorden.
+- Zelf typen: Spaanse vertaling invoeren; hoofdletters en accenten worden tolerant gecontroleerd.
+- Luistermodus: Spaanse spraak, Nederlandse meerkeuzeantwoorden.
+- Dagelijkse leerreeks: een oefendag telt na minimaal één beantwoordde vraag, per gebruiker in Firestore.
+- A1-examen: 50 willekeurige unieke woorden uit alle zes groepen, score en overzicht van maximaal 15 fouten. Examenantwoorden tellen mee voor de bestaande persoonlijke leervoortgang.
+
+## Installatie
+1. Maak een back-up van de huidige app en Firestore-regels.
+2. Publiceer de extra Firestore-regels uit firestore.rules. Dit is noodzakelijk voor de leerreeks op meerdere apparaten.
+3. Upload index.html, app.js, sw.js en de meegeleverde iconen/foto en bestaande configuratie naar de GitHub Pages root.
+4. Behoud manifest.webmanifest als dit al op je hosting staat; het is niet aangeleverd.
+5. Controleer de app na een harde refresh en test met twee accounts.
+
+## Beveiliging
+Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity/daily. De Firestore-regels geven uitsluitend de betreffende gebruiker lees- en schrijfrechten op deze activiteit. Beheerder heeft hier geen extra rechten.
+
+## Belangrijk
+- De leerreeks werkt online en synchroniseert per account na publicatie van de regels.
+- De luistermodus gebruikt browser-spraaksynthese; stemkwaliteit hangt af van het apparaat.
+- De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
+- Bestaande woorden en scores worden niet verwijderd.
+- Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
 </div></div></dialog><dialog aria-labelledby="settingsTitle" class="settings-dialog" id="settingsDialog"><div class="settings-heading"><h2 id="settingsTitle">⚙️ Settings</h2><button aria-label="Sluit instellingen" id="settingsClose" type="button">✕</button></div><div class="settings-items"><div class="theme-setting setting-blue number-setting" role="group" aria-label="Aantal vragen"><label for="limit">Aantal vragen per oefensessie (1–100)</label><input id="limit" type="number" inputmode="numeric" min="1" max="100" step="1" value="10" aria-describedby="countSettingHelp"><small id="countSettingHelp">Het A1-examen blijft 50 vragen.</small></div>
 <div class="theme-setting setting-blue number-setting" role="group" aria-label="Automatisch doorgaan"><label for="autoAdvanceSeconds">Wachttijd na antwoord (0–10 seconden)</label><input id="autoAdvanceSeconds" type="number" inputmode="numeric" min="0" max="10" step="1" value="2" aria-describedby="delaySettingHelp"><small id="delaySettingHelp">0 = uit. De teller begint pas na je antwoord.</small></div>
-<details class="subcategory-panel session-setting" id="learningLevelDetails"><summary><strong>Leerniveau</strong> <span id="learningLevelSummary">(Alle niveaus)</span></summary><div class="subcategory-content"><p class="subcategory-hint">Kies één leerniveau. De laatste keuze wordt per account op dit apparaat onthouden.</p><div class="mode-choice-grid" id="learningLevelChoices"><label class="mode-choice"><input checked="" name="learningLevelChoice" type="radio" value="all"/> Alle niveaus</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="new"/> 🔴 Nieuw</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="practice"/> 🟠 Oefenen</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="mastered"/> 🟢 Beheerst</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="due"/> Vandaag herhalen</label></div></div></details><button id="login" type="button">Inloggen met Google</button><button hidden="" id="adminBtn" type="button">🔐 Admin</button><div aria-label="Kleurthema" class="theme-setting setting-blue" role="group"><div class="theme-label">Kleurthema</div><div class="theme-radio-options"><label class="theme-radio-item"><input name="themeRadio" type="radio" value="system"/> Systeem</label><label class="theme-radio-item"><input name="themeRadio" type="radio" value="light"/> Licht</label><label class="theme-radio-item"><input name="themeRadio" type="radio" value="dark"/> Donker</label></div><select aria-hidden="true" aria-label="Kleurthema" class="visually-hidden-theme" id="themeSelect" tabindex="-1"><option value="system">Systeem</option><option value="light">Licht</option><option value="dark">Donker</option></select></div><label class="setting-blue setting-blue-check" for="speak">Automatische Spaanse uitspraak <input aria-label="Automatische Spaanse uitspraak" checked="" id="speak" type="checkbox"/></label><button id="resetBtn" type="button">Mijn statistieken resetten</button><button id="aboutBtn" type="button">ℹ️ Over de app · v6.67</button><button id="logout" class="logout-green" type="button">Uitloggen</button></div></dialog><dialog id="about"><button aria-label="Sluit menu" class="dialog-close-x" id="aboutClose" title="Sluiten" type="button">×</button><h2>Over de app</h2><p>Spaanse woordentrainer A1 • versie 6.69<br/>Gemaakt door Frank van der Zandt<br/>11 december 2026</p><p>Zes categorieën, vierkeuzevragen, Spaanse uitspraak, slimme herhaling en persoonlijke statistieken.</p><p>Vragen: frank.van.der.zandt@gmail.com</p><p>¡Mucho éxito aprendiendo español!</p></dialog><dialog id="statsDialog"><button aria-label="Sluit menu" class="dialog-close-x" id="statsClose" title="Sluiten" type="button">×</button><h2>Mijn statistieken</h2><div id="learningDashboard"><div class="dashboard-summary" id="dashboardSummary"></div><div id="dashboardGroups"></div></div><div id="statsData"></div></dialog><dialog id="adminDialog"><button aria-label="Sluit menu" class="dialog-close-x" id="adminClose" title="Sluiten" type="button">×</button><h2>🔐 Admin</h2><section hidden="" id="adminSection"><div class="pwa-actions" id="pwaActions"><button type="button" id="pwaInstall" hidden>📲 Installeer app</button><button type="button" id="pwaShare">📤 Deel via WhatsApp</button><span id="pwaMessage" role="status" aria-live="polite"></span></div><h3>📘 Beheer woordenlijst</h3><p>Alleen de beheerder kan de woordenlijst vanuit Google Sheets importeren.</p><button id="import" type="button">Importeer woorden uit Google Sheets</button><p aria-live="polite" id="importStatus"></p></section><p id="adminStatus"></p><form id="inviteForm"><input id="inviteEmail" placeholder="gebruiker@gmail.com" required="" type="email"/><button>Uitnodigen</button></form><textarea id="inviteText" readonly="" rows="8" style="width:100%"></textarea><button id="copyInvite">Kopieer uitnodiging</button><h3>Gebruikers</h3><button id="refreshAdmin">Vernieuwen</button><div id="userList"></div><h3>Uitnodigingen</h3><div id="inviteList"></div></dialog></main><script async="" defer="" src="https://accounts.google.com/gsi/client"></script><script>(function(){const settings=document.getElementById('settingsDialog');document.getElementById('settingsOpen').addEventListener('click',()=>settings.showModal());document.getElementById('settingsClose').addEventListener('click',()=>settings.close());// Open child dialogs without losing the Settings return destination.
+<details class="subcategory-panel session-setting" id="learningLevelDetails"><summary><strong>Leerniveau</strong> <span id="learningLevelSummary">(Alle niveaus)</span></summary><div class="subcategory-content"><p class="subcategory-hint">Kies één leerniveau. De laatste keuze wordt per account op dit apparaat onthouden.</p><div class="mode-choice-grid" id="learningLevelChoices"><label class="mode-choice"><input checked="" name="learningLevelChoice" type="radio" value="all"/> Alle niveaus</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="new"/> 🔴 Nieuw</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="practice"/> 🟠 Oefenen</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="mastered"/> 🟢 Beheerst</label><label class="mode-choice"><input name="learningLevelChoice" type="radio" value="due"/> Vandaag herhalen</label></div></div></details><button id="login" type="button">Inloggen met Google</button><button hidden="" id="adminBtn" type="button">🔐 Admin</button><div aria-label="Kleurthema" class="theme-setting setting-blue" role="group"><div class="theme-label">Kleurthema</div><div class="theme-radio-options"><label class="theme-radio-item"><input name="themeRadio" type="radio" value="system"/> Systeem</label><label class="theme-radio-item"><input name="themeRadio" type="radio" value="light"/> Licht</label><label class="theme-radio-item"><input name="themeRadio" type="radio" value="dark"/> Donker</label></div><select aria-hidden="true" aria-label="Kleurthema" class="visually-hidden-theme" id="themeSelect" tabindex="-1"><option value="system">Systeem</option><option value="light">Licht</option><option value="dark">Donker</option></select></div><label class="setting-blue setting-blue-check" for="speak">Automatische Spaanse uitspraak <input aria-label="Automatische Spaanse uitspraak" checked="" id="speak" type="checkbox"/></label><button id="resetBtn" type="button">Mijn statistieken resetten</button><button id="aboutBtn" type="button">ℹ️ Over de app · v6.67</button><button id="logout" class="logout-green" type="button">Uitloggen</button></div></dialog><dialog id="about"><button aria-label="Sluit menu" class="dialog-close-x" id="aboutClose" title="Sluiten" type="button">×</button><h2>Over de app</h2><p>Spaanse woordentrainer A1 • versie 6.70<br/>Gemaakt door Frank van der Zandt<br/>11 december 2026</p><p>Zes categorieën, vierkeuzevragen, Spaanse uitspraak, slimme herhaling en persoonlijke statistieken.</p><p>Vragen: frank.van.der.zandt@gmail.com</p><p>¡Mucho éxito aprendiendo español!</p></dialog><dialog id="statsDialog"><button aria-label="Sluit menu" class="dialog-close-x" id="statsClose" title="Sluiten" type="button">×</button><h2>Mijn statistieken</h2><div id="learningDashboard"><div class="dashboard-summary" id="dashboardSummary"></div><div id="dashboardGroups"></div></div><div id="statsData"></div></dialog><dialog id="adminDialog"><button aria-label="Sluit menu" class="dialog-close-x" id="adminClose" title="Sluiten" type="button">×</button><h2>🔐 Admin</h2><section hidden="" id="adminSection"><div class="pwa-actions" id="pwaActions"><button type="button" id="pwaInstall" hidden>📲 Installeer app</button><button type="button" id="pwaShare">📤 Deel via WhatsApp</button><span id="pwaMessage" role="status" aria-live="polite"></span></div><h3>📘 Beheer woordenlijst</h3><p>Alleen de beheerder kan de woordenlijst vanuit Google Sheets importeren.</p><button id="import" type="button">Importeer woorden uit Google Sheets</button><p aria-live="polite" id="importStatus"></p></section><p id="adminStatus"></p><form id="inviteForm"><input id="inviteEmail" placeholder="gebruiker@gmail.com" required="" type="email"/><button>Uitnodigen</button></form><textarea id="inviteText" readonly="" rows="8" style="width:100%"></textarea><button id="copyInvite">Kopieer uitnodiging</button><h3>Gebruikers</h3><button id="refreshAdmin">Vernieuwen</button><div id="userList"></div><h3>Uitnodigingen</h3><div id="inviteList"></div></dialog></main><script async="" defer="" src="https://accounts.google.com/gsi/client"></script><script>(function(){const settings=document.getElementById('settingsDialog');document.getElementById('settingsOpen').addEventListener('click',()=>settings.showModal());document.getElementById('settingsClose').addEventListener('click',()=>settings.close());// Open child dialogs without losing the Settings return destination.
 const childDialogs=[['aboutBtn','about'],['adminBtn','adminDialog']];
 for(const [buttonId,dialogId] of childDialogs){
   const button=document.getElementById(buttonId),dialog=document.getElementById(dialogId);
@@ -299,4 +342,4 @@ for(const [buttonId,dialogId] of childDialogs){
 for(const id of ['login'])document.getElementById(id).addEventListener('click',()=>{if(settings.open)settings.close();},{capture:true});const loginButton=document.getElementById('login'),logoutButton=document.getElementById('logout'),accountLabel=document.getElementById('account');
 function updateLoginButtons(){const label=(accountLabel.textContent||'').trim();const loggedIn=label.startsWith('Google:')||label.startsWith('Ingelogd:');loginButton.hidden=loggedIn;logoutButton.hidden=!loggedIn;}
 new MutationObserver(updateLoginButtons).observe(accountLabel,{childList:true,subtree:true,characterData:true});updateLoginButtons();
-const key='spanish-vocabulary-theme';const select=document.getElementById('themeSelect');const media=window.matchMedia('(prefers-color-scheme: dark)');function apply(mode){document.documentElement.dataset.theme=mode==='system'?(media.matches?'dark':'light'):mode;}let stored='system';try{stored=localStorage.getItem(key)||'system';}catch(e){}if(!['system','light','dark'].includes(stored))stored='system';select.value=stored;apply(stored);select.addEventListener('change',function(){const mode=select.value;try{localStorage.setItem(key,mode);}catch(e){}apply(mode);});const changed=()=>{if(select.value==='system')apply('system');};if(media.addEventListener)media.addEventListener('change',changed);else if(media.addListener)media.addListener(changed);})();</script><script src="app.js?v=6.69" type="module"></script><script>(()=>{const select=document.getElementById('themeSelect');const radios=[...document.querySelectorAll('input[name="themeRadio"]')];function sync(){const chosen=radios.find(r=>r.value===select.value);if(chosen)chosen.checked=true;}radios.forEach(r=>r.addEventListener('change',()=>{if(r.checked){select.value=r.value;select.dispatchEvent(new Event('change',{bubbles:true}));}}));sync();})();</script><dialog aria-labelledby="conversationTitle" class="conversation-dialog" id="conversationDialog"><button aria-label="Sluit gesprekjes" class="dialog-close-x" id="conversationClose" title="Sluiten" type="button">×</button><h2 id="conversationTitle">💬 Spaanse gesprekjes (A1)</h2><p>Oefen alledaagse gesprekken. Kies het juiste Spaanse antwoord en luister naar de zinnen.</p><div class="conversation-setup"><label for="conversationScenario">Situatie</label><select id="conversationScenario"></select><button id="conversationStart" type="button">Start gesprek</button></div><label class="conversation-translation"><input checked="" id="conversationTranslations" type="checkbox"/> Nederlandse vertaling tonen</label><section aria-live="polite" hidden="" id="conversationGame"><p id="conversationProgress"></p><div class="conversation-bubble"><strong id="conversationSpeaker"></strong><p id="conversationLine"></p><p class="conversation-muted" id="conversationLineNl"></p><button id="conversationListen" type="button">🔊 Luister naar de vraag</button></div><p><strong>Wat antwoord je?</strong></p><div class="conversation-choices" id="conversationChoices"></div><p aria-live="polite" id="conversationFeedback"></p><button hidden="" id="conversationNext" type="button">Volgende →</button></section><section aria-live="polite" hidden="" id="conversationEnd"><h3>Gesprek afgerond</h3><p id="conversationResult"></p><button id="conversationAgain" type="button">Opnieuw oefenen</button></section></dialog><script defer="" src="conversations.js?v=6.69"></script><aside aria-live="polite" class="app-update-banner" hidden="" id="appUpdateBanner" role="status"><span>📲 Nieuwe versie beschikbaar</span><button id="installAppUpdate" type="button">Nu bijwerken</button><button id="laterAppUpdate" type="button">Later</button></aside><script defer="" src="update.js?v=6.69"></script><script defer src="translator.js?v=6.69"></script><script defer src="pwa-actions.js?v=6.69"></script><script>document.getElementById('appExit').onclick=()=>{if(confirm('Applicatie afsluiten?')){window.close();setTimeout(()=>{if(!window.closed){document.querySelector('main').hidden=true;document.body.insertAdjacentHTML('beforeend','<p>App afgesloten. Sluit dit venster of <a href="./index.html">open opnieuw</a>.</p>');}},150);}};</script><script>(()=>{const open=document.getElementById('helpOpen'),dialog=document.getElementById('helpDialog'),close=document.getElementById('helpClose');if(!open||!dialog||!close)return;open.addEventListener('click',e=>{e.preventDefault();if(!dialog.open)dialog.showModal()});close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});})();</script></body></html>
+const key='spanish-vocabulary-theme';const select=document.getElementById('themeSelect');const media=window.matchMedia('(prefers-color-scheme: dark)');function apply(mode){document.documentElement.dataset.theme=mode==='system'?(media.matches?'dark':'light'):mode;}let stored='system';try{stored=localStorage.getItem(key)||'system';}catch(e){}if(!['system','light','dark'].includes(stored))stored='system';select.value=stored;apply(stored);select.addEventListener('change',function(){const mode=select.value;try{localStorage.setItem(key,mode);}catch(e){}apply(mode);});const changed=()=>{if(select.value==='system')apply('system');};if(media.addEventListener)media.addEventListener('change',changed);else if(media.addListener)media.addListener(changed);})();</script><script src="app.js?v=6.70" type="module"></script><script>(()=>{const select=document.getElementById('themeSelect');const radios=[...document.querySelectorAll('input[name="themeRadio"]')];function sync(){const chosen=radios.find(r=>r.value===select.value);if(chosen)chosen.checked=true;}radios.forEach(r=>r.addEventListener('change',()=>{if(r.checked){select.value=r.value;select.dispatchEvent(new Event('change',{bubbles:true}));}}));sync();})();</script><dialog aria-labelledby="conversationTitle" class="conversation-dialog" id="conversationDialog"><button aria-label="Sluit gesprekjes" class="dialog-close-x" id="conversationClose" title="Sluiten" type="button">×</button><h2 id="conversationTitle">💬 Spaanse gesprekjes (A1)</h2><p>Oefen alledaagse gesprekken. Kies het juiste Spaanse antwoord en luister naar de zinnen.</p><div class="conversation-setup"><label for="conversationScenario">Situatie</label><select id="conversationScenario"></select><button id="conversationStart" type="button">Start gesprek</button></div><label class="conversation-translation"><input checked="" id="conversationTranslations" type="checkbox"/> Nederlandse vertaling tonen</label><section aria-live="polite" hidden="" id="conversationGame"><p id="conversationProgress"></p><div class="conversation-bubble"><strong id="conversationSpeaker"></strong><p id="conversationLine"></p><p class="conversation-muted" id="conversationLineNl"></p><button id="conversationListen" type="button">🔊 Luister naar de vraag</button></div><p><strong>Wat antwoord je?</strong></p><div class="conversation-choices" id="conversationChoices"></div><p aria-live="polite" id="conversationFeedback"></p><button hidden="" id="conversationNext" type="button">Volgende →</button></section><section aria-live="polite" hidden="" id="conversationEnd"><h3>Gesprek afgerond</h3><p id="conversationResult"></p><button id="conversationAgain" type="button">Opnieuw oefenen</button></section></dialog><script defer="" src="conversations.js?v=6.70"></script><aside aria-live="polite" class="app-update-banner" hidden="" id="appUpdateBanner" role="status"><span>📲 Nieuwe versie beschikbaar</span><button id="installAppUpdate" type="button">Nu bijwerken</button><button id="laterAppUpdate" type="button">Later</button></aside><script defer="" src="update.js?v=6.70"></script><script defer src="translator.js?v=6.70"></script><script defer src="pwa-actions.js?v=6.70"></script><script>document.getElementById('appExit').onclick=()=>{if(confirm('Applicatie afsluiten?')){window.close();setTimeout(()=>{if(!window.closed){document.querySelector('main').hidden=true;document.body.insertAdjacentHTML('beforeend','<p>App afgesloten. Sluit dit venster of <a href="./index.html">open opnieuw</a>.</p>');}},150);}};</script><script>(()=>{const open=document.getElementById('helpOpen'),dialog=document.getElementById('helpDialog'),close=document.getElementById('helpClose');if(!open||!dialog||!close)return;open.addEventListener('click',e=>{e.preventDefault();if(!dialog.open)dialog.showModal()});close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});})();</script></body></html>
