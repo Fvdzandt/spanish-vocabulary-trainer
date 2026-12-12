@@ -1,0 +1,1 @@
+Help opent nu in hetzelfde modalvenster als Settings, met dezelfde breedte, titelbalk, sluitkruis en scrollbare inhoud. De volledige README.md is opgenomen. De losse help.html blijft als fallback beschikbaar.
