@@ -1,0 +1,1 @@
+Instellingen: Aantal vragen is verplaatst naar Settings. Leerniveau blijft daar in dezelfde uitklapstijl. Nieuw: Automatisch doorgaan met 0 (uit), 1, 2, 3, 5 of 10 seconden; start pas na antwoord en wordt gepauzeerd bij Pauze. Keuzes blijven lokaal bewaard.
