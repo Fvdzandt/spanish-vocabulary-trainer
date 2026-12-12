@@ -1,0 +1,1 @@
+Statistieken vereenvoudigd: drie kerngetallen en drie grafieken (goed/fout, leerniveaus, voortgang per hoofdgroep). Dubbele tekstoverzichten en herhaalde voortgangsbalken verwijderd. De gegevens en Firebase blijven ongewijzigd.
