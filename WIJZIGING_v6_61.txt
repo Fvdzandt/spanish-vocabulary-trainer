@@ -1,0 +1,1 @@
+Donkere modus: oefenkaart en vraagtekst hebben nu dezelfde donkere achtergrond en goed leesbare lichte tekst. Lichte modus blijft donker-op-wit. Andere functionaliteit ongewijzigd.
