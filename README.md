@@ -1,6 +1,18 @@
-# Spaanse woordentrainer · versie 6.91
+# Spaanse woordentrainer · versie 6.94
 
 ## Versiegeschiedenis (nieuwste eerst)
+
+### Versie 6.94
+- Uitspraak oefenen is hernoemd naar Uitspraak bij beide uitspraakmodi. Geen wijziging in de werking.
+
+
+### Versie 6.93
+- De naam Omgekeerd (Spaans → Nederlands) is gewijzigd in Meerkeuze (Spaans → Nederlands); de werking blijft gelijk.
+
+
+### Versie 6.92
+- Nieuwe uitspraakmodus Spaans → Spaans: alleen een Spaans woord zichtbaar, te herkennen via de microfoon. De bestaande uitspraakmodus Nederlands → Spaans blijft behouden.
+
 
 ### Versie 6.91
 - De drie knoppen voor medegebruikers, dagelijkse uitdaging en fouten oefenen staan even groot op één regel, ook op mobiel.
