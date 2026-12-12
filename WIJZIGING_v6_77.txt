@@ -1,0 +1,1 @@
+Aantal vragen en Automatisch doorgaan zijn uitklapbare blauwe instellingen zoals Leerniveau. De actuele keuze wordt in de gesloten regel getoond. De bestaande grenzen, opslag en oefenlogica blijven behouden.

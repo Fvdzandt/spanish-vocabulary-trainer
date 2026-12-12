@@ -1,121 +1,77 @@
-# Spaanse woordentrainer v6.21
+# Spaanse woordentrainer · versie 6.69
 
-## Nieuw
-- Omgekeerd oefenen: Spaanse vraag, Nederlandse antwoorden.
-- Zelf typen: Spaanse vertaling invoeren; hoofdletters en accenten worden tolerant gecontroleerd.
-- Luistermodus: Spaanse spraak, Nederlandse meerkeuzeantwoorden.
-- Dagelijkse leerreeks: een oefendag telt na minimaal één beantwoordde vraag, per gebruiker in Firestore.
-- A1-examen: 50 willekeurige unieke woorden uit alle zes groepen, score en overzicht van maximaal 15 fouten. Examenantwoorden tellen mee voor de bestaande persoonlijke leervoortgang.
+## Versiegeschiedenis (nieuwste eerst)
 
-## Installatie
-1. Maak een back-up van de huidige app en Firestore-regels.
-2. Publiceer de extra Firestore-regels uit firestore.rules. Dit is noodzakelijk voor de leerreeks op meerdere apparaten.
-3. Upload index.html, app.js, sw.js en de meegeleverde iconen/foto en bestaande configuratie naar de GitHub Pages root.
-4. Behoud manifest.webmanifest als dit al op je hosting staat; het is niet aangeleverd.
-5. Controleer de app na een harde refresh en test met twee accounts.
+### Versie 6.73
+- Witruimte boven en onder de oefenvraag verkleind, zonder de antwoordknoppen of functionaliteit te veranderen.
 
-## Beveiliging
-Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity/daily. De Firestore-regels geven uitsluitend de betreffende gebruiker lees- en schrijfrechten op deze activiteit. Beheerder heeft hier geen extra rechten.
 
-## Belangrijk
-- De leerreeks werkt online en synchroniseert per account na publicatie van de regels.
-- De luistermodus gebruikt browser-spraaksynthese; stemkwaliteit hangt af van het apparaat.
-- De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
-- Bestaande woorden en scores worden niet verwijderd.
-- Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
+### Versie 6.72
+- Vier oefenknoppen op één regel, Stop erbij. Snel vertalen verdwijnt tijdens oefenen. Pauze stopt alleen automatisch doorgaan: antwoorden en handmatig Volgende blijven werken.
 
-## Versie 6.22
-- Uitgebreid persoonlijk dashboard onder Mijn statistieken, met voortgang per hoofdgroep en woordcategorie.
-- Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
-- Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
-- Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
 
-## Versie 6.23: voorbeeldzinnen bij alle woorden
-Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals '¿Qué significa «palabra»?' en voor getallen 'El número es «cien».'; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
+### Versie 6.71
+- Bij meerkeuze, omgekeerd oefenen en luisteren komen de afleidende antwoorden uitsluitend uit dezelfde hoofdgroep/tab als de vraag. Als een groep minder dan vier unieke antwoorden bevat, worden minder antwoordknoppen getoond.
 
-## Versie 6.24: uitspraak als oefenmodus
-- Uitspraak oefenen staat in het keuzemenu Oefenmodus. Het oude vak onder de vraag is verwijderd.
-- Vraag: Nederlands woord; druk op Start microfoon en spreek de Spaanse vertaling uit.
-- Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. 'Toon antwoord' registreert een fout.
-- Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
-- De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
+## Versie 6.69
+- Kleurthema is compact op één regel gezet, in dezelfde stijl als Automatische Spaanse uitspraak.
 
-## Versie 6.25
-Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
+## Versie 6.68
+- Aantal vragen en Automatisch doorgaan zijn compacter gemaakt in Settings.
 
-## Versie 6.26
-Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
+## Versie 6.67
+- Herhaal uitspraak, Pauze, Stop en Volgende staan uitgelijnd op één regel. Automatische uitspraak is compacter.
 
-## Versie 6.27
-Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er automatisch naartoe. Hierdoor is de eerste vraag direct zichtbaar, ook op mobiele schermen. De foutafhandeling van v6.26 blijft behouden.
+## Versie 6.66
+- Help opent als pop-up in dezelfde layout als Settings.
 
-## Versie 6.28
-De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
+## Versie 6.65
+- Helppagina aangepast aan de app-layout en donkere modus.
 
-## Versie 6.29: Help
-Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad. De handleiding behandelt starten, alle oefenmodi, onderwerpkeuze, leerniveaus, leerreeks, statistieken, instellingen, beheer en veelgestelde vragen. help.html wordt ook door de serviceworker gecachet. Upload help.html naast index.html en de bijgewerkte sw.js.
+## Versie 6.64
+- Instellingen compacter gemaakt; Leerniveau in blauw.
 
-## Versie 6.30
-- Mijn statistieken en Mijn statistieken resetten staan onder Settings, niet meer bij de oefenknoppen.
-- A1-examen (50 vragen) is een keuze onder Oefenmodus; Start oefensessie start in die modus het examen. De aparte examenknop is verwijderd.
-- Help is bijgewerkt. Geen Google Sheets of Firebase-wijzigingen.
+## Versie 6.63
+- Uitloggen onderaan en groen; numerieke velden voor 1–100 vragen en 0–10 seconden.
 
-## Versie 6.31
-De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
+## Versie 6.62
+- Aantal vragen en de wachttijd voor automatisch doorgaan verplaatst naar Settings; timer begint na het antwoord.
 
-## Versie 6.32
-Bij Oefenen staan nu de knoppen Alles kiezen en Alles wissen, net als bij Onderwerpen bij Woorden. De teller en de selectie van de zes hoofdgroepen worden direct bijgewerkt.
+## Versie 6.61
+- Contrast van de oefenvraag in donkere modus verbeterd.
 
-## Versie 6.33
-Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe kop. De link opent nog steeds help.html.
+## Versie 6.60
+- Google Translate opent in een apart tabblad vanuit de vertaalbalk.
 
-## Versie 6.34
-Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.
+## Versie 6.59
+- Help hersteld; pauze, volgende vraag en automatisch doorgaan toegevoegd.
 
-## Versie 6.35
-Leerniveau is in- en uitklapbaar met vijf radiokeuzes. Slechts één niveau kan tegelijk worden gekozen. De laatste keuze wordt per Firebase-gebruiker lokaal onthouden. Aantal vragen blijft apart zichtbaar. De bestaande filter en scorelogica zijn behouden.
+## Versie 6.58
+- Microsoft Translator-koppeling voorbereid, later vervangen door Google Translate.
 
-## Versie 6.36
-Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opnieuw rechtsboven in de blauwe kop. De bestaande Firestore-gegevens en leerreeksberekening blijven intact.
+## Versie 6.57
+- Helpknop en afsluitknop aangepast.
 
-## Versie 6.37
-De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
+## Versie 6.54: Android-installatie en WhatsApp delen
+1. Upload alle bestanden uit deze ZIP naar dezelfde GitHub Pages map (inclusief manifest.webmanifest, icon-192.png, icon-512.png, pwa-actions.js, help.html).
+2. Open de gepubliceerde HTTPS-URL op een Android-telefoon/tablet in Chrome. Kies **App installeren** (of via Chrome-menu > App installeren / Toevoegen aan startscherm).
+3. Gebruik **Deel via WhatsApp** om de HTTPS-URL te versturen. Ontvangers openen de link en installeren op hun eigen apparaat.
+4. De app is een PWA, geen APK. Niet te installeren via WhatsApp-bijlage: verstuur de website-link.
+5. De app-shell kan worden gecachet; Firebase aanmelden, oefenen met online gegevens, synchronisatie en MyMemory vertaling vereisen internet.
+6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
+7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.
 
-## Versie 6.38
-- De lege balk onder Oefenmodus is verwijderd. De verborgen technische select blijft behouden in Oefenmodus zodat de oefenlogica blijft werken.
-- Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
-- Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
-- Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
+### Versie 6.55: installatie en delen alleen onder Admin
+- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
+- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
+- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
+- Upload index.html en sw.js.
 
-## Versie 6.39
-De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
-
-## Versie 6.40: Spaanse gesprekjes
-- Nieuwe knop Spaanse gesprekjes op het oefenscherm.
-- Zes A1-situaties met elk vier interactieve dialoogvragen: Kennismaken, Restaurant, Hotel, Supermarkt, De weg vragen, Op het vliegveld.
-- Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
-- Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
-- Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
-
-## Versie 6.41
-- Spaanse gesprekjes is nu de zevende, enkelvoudig selecteerbare oefenmodus.
-- De losse knop Spaanse gesprekjes is verwijderd. Start oefensessie opent het bestaande gespreksvenster wanneer deze modus gekozen is.
-- De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
-- De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
-- Geen wijzigingen aan Google Sheets of Firestore-regels.
-
-## Versie 6.42
-Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
-
-## Versie 6.43
-- Oefenen heet nu Woorden Selectie.
-- Onderwerpen bij Woorden heet Categorie.
-- Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
-- Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
-- Geen wijzigingen aan Google Sheets of Firebase.
-
-## Versie 6.45
-Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.
+### Versie 6.56
+- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
+- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
+- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
+- Upload index.html en sw.js.
 
 ## Versie 6.46 - mobiele app met updates
 - PWA voor telefoon/tablet, inclusief manifest en iconen.
@@ -168,23 +124,121 @@ Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox
 - Op smalle telefoons worden twee kaarten per rij getoond.
 - Upload index.html en sw.js.
 
-## Versie 6.54: Android-installatie en WhatsApp delen
-1. Upload alle bestanden uit deze ZIP naar dezelfde GitHub Pages map (inclusief manifest.webmanifest, icon-192.png, icon-512.png, pwa-actions.js, help.html).
-2. Open de gepubliceerde HTTPS-URL op een Android-telefoon/tablet in Chrome. Kies **App installeren** (of via Chrome-menu > App installeren / Toevoegen aan startscherm).
-3. Gebruik **Deel via WhatsApp** om de HTTPS-URL te versturen. Ontvangers openen de link en installeren op hun eigen apparaat.
-4. De app is een PWA, geen APK. Niet te installeren via WhatsApp-bijlage: verstuur de website-link.
-5. De app-shell kan worden gecachet; Firebase aanmelden, oefenen met online gegevens, synchronisatie en MyMemory vertaling vereisen internet.
-6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
-7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.
+## Versie 6.45
+Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.
 
-### Versie 6.55: installatie en delen alleen onder Admin
-- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
-- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
-- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
-- Upload index.html en sw.js.
+## Versie 6.43
+- Oefenen heet nu Woorden Selectie.
+- Onderwerpen bij Woorden heet Categorie.
+- Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
+- Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
+- Geen wijzigingen aan Google Sheets of Firebase.
 
-### Versie 6.56
-- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
-- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
-- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
-- Upload index.html en sw.js.
+## Versie 6.42
+Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
+
+## Versie 6.41
+- Spaanse gesprekjes is nu de zevende, enkelvoudig selecteerbare oefenmodus.
+- De losse knop Spaanse gesprekjes is verwijderd. Start oefensessie opent het bestaande gespreksvenster wanneer deze modus gekozen is.
+- De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
+- De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
+- Geen wijzigingen aan Google Sheets of Firestore-regels.
+
+## Versie 6.40: Spaanse gesprekjes
+- Nieuwe knop Spaanse gesprekjes op het oefenscherm.
+- Zes A1-situaties met elk vier interactieve dialoogvragen: Kennismaken, Restaurant, Hotel, Supermarkt, De weg vragen, Op het vliegveld.
+- Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
+- Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
+- Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
+
+## Versie 6.39
+De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
+
+## Versie 6.38
+- De lege balk onder Oefenmodus is verwijderd. De verborgen technische select blijft behouden in Oefenmodus zodat de oefenlogica blijft werken.
+- Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
+- Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
+- Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
+
+## Versie 6.37
+De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
+
+## Versie 6.36
+Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opnieuw rechtsboven in de blauwe kop. De bestaande Firestore-gegevens en leerreeksberekening blijven intact.
+
+## Versie 6.35
+Leerniveau is in- en uitklapbaar met vijf radiokeuzes. Slechts één niveau kan tegelijk worden gekozen. De laatste keuze wordt per Firebase-gebruiker lokaal onthouden. Aantal vragen blijft apart zichtbaar. De bestaande filter en scorelogica zijn behouden.
+
+## Versie 6.34
+Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.
+
+## Versie 6.33
+Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe kop. De link opent nog steeds help.html.
+
+## Versie 6.32
+Bij Oefenen staan nu de knoppen Alles kiezen en Alles wissen, net als bij Onderwerpen bij Woorden. De teller en de selectie van de zes hoofdgroepen worden direct bijgewerkt.
+
+## Versie 6.31
+De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
+
+## Versie 6.30
+- Mijn statistieken en Mijn statistieken resetten staan onder Settings, niet meer bij de oefenknoppen.
+- A1-examen (50 vragen) is een keuze onder Oefenmodus; Start oefensessie start in die modus het examen. De aparte examenknop is verwijderd.
+- Help is bijgewerkt. Geen Google Sheets of Firebase-wijzigingen.
+
+## Versie 6.29: Help
+Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad. De handleiding behandelt starten, alle oefenmodi, onderwerpkeuze, leerniveaus, leerreeks, statistieken, instellingen, beheer en veelgestelde vragen. help.html wordt ook door de serviceworker gecachet. Upload help.html naast index.html en de bijgewerkte sw.js.
+
+## Versie 6.28
+De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
+
+## Versie 6.27
+Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er automatisch naartoe. Hierdoor is de eerste vraag direct zichtbaar, ook op mobiele schermen. De foutafhandeling van v6.26 blijft behouden.
+
+## Versie 6.26
+Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
+
+## Versie 6.25
+Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
+
+## Versie 6.24: uitspraak als oefenmodus
+- Uitspraak oefenen staat in het keuzemenu Oefenmodus. Het oude vak onder de vraag is verwijderd.
+- Vraag: Nederlands woord; druk op Start microfoon en spreek de Spaanse vertaling uit.
+- Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. 'Toon antwoord' registreert een fout.
+- Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
+- De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
+
+## Versie 6.23: voorbeeldzinnen bij alle woorden
+Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals '¿Qué significa «palabra»?' en voor getallen 'El número es «cien».'; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
+
+## Versie 6.22
+- Uitgebreid persoonlijk dashboard onder Mijn statistieken, met voortgang per hoofdgroep en woordcategorie.
+- Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
+- Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
+- Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
+
+## Algemene informatie
+
+## Nieuw
+- Omgekeerd oefenen: Spaanse vraag, Nederlandse antwoorden.
+- Zelf typen: Spaanse vertaling invoeren; hoofdletters en accenten worden tolerant gecontroleerd.
+- Luistermodus: Spaanse spraak, Nederlandse meerkeuzeantwoorden.
+- Dagelijkse leerreeks: een oefendag telt na minimaal één beantwoordde vraag, per gebruiker in Firestore.
+- A1-examen: 50 willekeurige unieke woorden uit alle zes groepen, score en overzicht van maximaal 15 fouten. Examenantwoorden tellen mee voor de bestaande persoonlijke leervoortgang.
+
+## Installatie
+1. Maak een back-up van de huidige app en Firestore-regels.
+2. Publiceer de extra Firestore-regels uit firestore.rules. Dit is noodzakelijk voor de leerreeks op meerdere apparaten.
+3. Upload index.html, app.js, sw.js en de meegeleverde iconen/foto en bestaande configuratie naar de GitHub Pages root.
+4. Behoud manifest.webmanifest als dit al op je hosting staat; het is niet aangeleverd.
+5. Controleer de app na een harde refresh en test met twee accounts.
+
+## Beveiliging
+Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity/daily. De Firestore-regels geven uitsluitend de betreffende gebruiker lees- en schrijfrechten op deze activiteit. Beheerder heeft hier geen extra rechten.
+
+## Belangrijk
+- De leerreeks werkt online en synchroniseert per account na publicatie van de regels.
+- De luistermodus gebruikt browser-spraaksynthese; stemkwaliteit hangt af van het apparaat.
+- De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
+- Bestaande woorden en scores worden niet verwijderd.
+- Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.

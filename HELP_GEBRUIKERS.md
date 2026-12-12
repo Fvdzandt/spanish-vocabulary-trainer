@@ -1,9 +1,5 @@
 # Spaanse woordentrainer A1
 
-## Nieuw in versie 6.74
-- De helpfunctie is overzichtelijker: alleen de laatste wijziging en uitleg voor gebruikers.
-- De oefenvragen hebben minder witruimte boven en onder de vraagtekst.
-
 ## 1. Beginnen
 1. Log in met je Google-account waarvoor je toegang hebt.
 2. Kies een oefenmodus op de hoofdpagina.
