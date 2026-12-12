@@ -2,6 +2,10 @@
 
 ## Versiegeschiedenis (nieuwste eerst)
 
+### Versie 6.73
+- Witruimte boven en onder de oefenvraag verkleind, zonder de antwoordknoppen of functionaliteit te veranderen.
+
+
 ### Versie 6.72
 - Vier oefenknoppen op één regel, Stop erbij. Snel vertalen verdwijnt tijdens oefenen. Pauze stopt alleen automatisch doorgaan: antwoorden en handmatig Volgende blijven werken.
 
