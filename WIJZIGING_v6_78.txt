@@ -1,0 +1,1 @@
+Gebruikershandleiding opent in hetzelfde brede witte modalvenster als Over de app, met titel links, kruis rechtsboven en scrollbare inhoud. De handleiding en overige functies zijn niet gewijzigd.
