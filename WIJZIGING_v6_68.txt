@@ -1,0 +1,1 @@
+Aantal vragen en Automatisch doorgaan zijn compacter gemaakt: tekst links, klein numeriek invoerveld rechts en korte toelichting eronder. Bereiken 1-100 en 0-10 behouden. Overige functionaliteit niet gewijzigd.
