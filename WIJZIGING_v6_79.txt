@@ -1,0 +1,1 @@
+Iedere gebruiker ziet nu in Settings de knop App installeren. Wanneer de browser een PWA-installatieprompt aanbiedt, wordt deze gebruikt; anders verschijnt een instructievenster voor Android, iOS en desktop. Geen adminrechten nodig. Bestaande functies behouden.
