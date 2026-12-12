@@ -2,6 +2,9 @@
 
 ## Versiegeschiedenis (nieuwste eerst)
 
+### Versie 6.71
+- Bij meerkeuze, omgekeerd oefenen en luisteren komen de afleidende antwoorden uitsluitend uit dezelfde hoofdgroep/tab als de vraag. Als een groep minder dan vier unieke antwoorden bevat, worden minder antwoordknoppen getoond.
+
 ## Versie 6.69
 - Kleurthema is compact op één regel gezet, in dezelfde stijl als Automatische Spaanse uitspraak.
 
