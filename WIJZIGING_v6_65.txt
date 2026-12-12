@@ -1,0 +1,1 @@
+Help opent dezelfde volledige README.md-inhoud, nu in de stijl van de app met blauwe kop, kaartlayout, automatische donkere modus en een kruisje rechtsboven om terug te keren. Andere functies niet aangepast.
