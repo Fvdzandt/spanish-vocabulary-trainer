@@ -1,0 +1,1 @@
+Mijn statistieken bevat nu een donutdiagram voor goed/fout, gekleurde voortgangsbalken voor leerniveaus en een grafiek per hoofdgroep. Grafieken worden berekend uit bestaande Firebase-scores, zonder nieuwe gegevensopslag. Geschikt voor licht/donker en mobiel.
