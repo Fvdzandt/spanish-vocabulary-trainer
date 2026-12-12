@@ -1,0 +1,1 @@
+Instellingen: dubbele titelregels verwijderd bij Aantal vragen en Automatisch doorgaan; Kleurthema op een regel waar ruimte is; Leerniveau als blauwe uitklapkaart. Invoerbereiken, pauze, automatisch doorgaan en overige functies ongewijzigd.
