@@ -1,0 +1,1 @@
+Settings opent met alle uitklapbare menu’s gesloten. Aantal vragen, Automatisch doorgaan en Leerniveau hebben een groene Bevestigen-knop. Pas bij bevestiging wordt de keuze opgeslagen en klapt het onderdeel in.

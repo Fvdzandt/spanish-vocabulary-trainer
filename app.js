@@ -57,8 +57,8 @@ async function answer(ok,button){if(!session||!current||timer)return;timer='savi
   const countSummary=$('questionCountSummary'),delaySummary=$('autoAdvanceSummary');
   function updateSummaries(){countSummary.textContent='('+count.value+' vragen)';delaySummary.textContent='('+(delay.value==='0'?'Uit':delay.value+' '+(delay.value==='1'?'seconde':'seconden'))+')';}
   updateSummaries();
-  count.addEventListener('change',()=>{const v=clampInput(count,1,100,10);try{localStorage.setItem('spaans-v63-question-count',String(v));}catch(_){}updateSummaries();});
-  delay.addEventListener('change',()=>{const v=clampInput(delay,0,10,2);try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}updateSummaries();if(session&&answerReady&&!paused){if(timer&&timer!=='saving')clearTimeout(timer);timer=null;scheduleNext();}});
+  count.addEventListener('confirmed-setting',()=>{const v=clampInput(count,1,100,10);try{localStorage.setItem('spaans-v63-question-count',String(v));}catch(_){}updateSummaries();});
+  delay.addEventListener('confirmed-setting',()=>{const v=clampInput(delay,0,10,2);try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}updateSummaries();if(session&&answerReady&&!paused){if(timer&&timer!=='saving')clearTimeout(timer);timer=null;scheduleNext();}});
 })();
 function scheduleNext(){if(!session||paused||!answerReady||!Number.isFinite(Number($('autoAdvanceSeconds').value))||Number($('autoAdvanceSeconds').value)<=0)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=setTimeout(()=>{timer=null;if(session&&!paused&&answerReady){try{next();}catch(e){console.error(e);stop();status('Volgende vraag mislukt: '+e.message);}}},Math.max(0,Math.min(10,Math.round(Number($('autoAdvanceSeconds').value)||0)))*1000);}
 $('pauseQuestion').addEventListener('click',()=>{if(!session)return;paused=!paused;$('pauseQuestion').textContent=paused?'▶ Hervatten':'⏸ Pauze';$('nextQuestion').disabled=!answerReady;if(paused){if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}$('feedback').textContent += ' · Gepauzeerd';}else{if(answerReady)scheduleNext();else $('feedback').textContent='';}});
@@ -207,7 +207,7 @@ function restoreUserLevel(){
  const select=$('filter');select.value=[...select.options].some(o=>o.value===saved)?saved:'all';
  syncLevelChoices();
 }
-levelChoices.forEach(radio=>radio.addEventListener('change',()=>{
+levelChoices.forEach(radio=>radio.addEventListener('confirmed-setting',()=>{
  if(!radio.checked)return;
  const select=$('filter');select.value=radio.value;
  select.dispatchEvent(new Event('change',{bubbles:true}));
