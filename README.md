@@ -407,3 +407,7 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.38
 - Leerniveau: de conflicterende witte tekst op blauwe achtergrond definitief vervangen door donkerblauwe tekst op lichtblauw.
 - Een uitklappijltje links, geen tweede pijl rechts.
+
+### Versie 7.39
+- Header van de Spaanse woordentrainer afgestemd op Spaanse uitdagingen: eerst compacte bediening, daaronder logo, titel en versie.
+- Taalvlag, Instellingen en App sluiten blijven op het hoofdscherm; geen terugknop op het hoofdscherm.
