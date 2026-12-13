@@ -390,3 +390,20 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.33
 - Alle uitklapmenu’s in Instellingen hebben contrastrijke donkere tekst en duidelijke pijlen rechts.
 - Leerniveau, Aantal vragen en Automatisch doorgaan zijn weer leesbaar.
+
+### Versie 7.34
+- Ontbrekende Engelse en Spaanse vertalingen in Instellingen aangevuld, inclusief koppen, knoppen, taalinstelling en informatie.
+- Pictogrammen en versieknoppen worden nu ook vertaald.
+
+### Versie 7.35
+- Taalkeuze in Instellingen via drie klikbare vlagafbeeldingen, zonder zichtbare taallijst. Geselecteerde vlag heeft blauwe rand.
+
+### Versie 7.36
+- Vertaling van dynamische instellingskoppen, vraagenaantal, seconden en leerniveau in Engels en Spaans; leesbaar contrast hersteld.
+
+### Versie 7.37
+- Instellingen: nog maar één uitklappijltje links van elke regel, geen tweede pijltje rechts.
+
+### Versie 7.38
+- Leerniveau: de conflicterende witte tekst op blauwe achtergrond definitief vervangen door donkerblauwe tekst op lichtblauw.
+- Een uitklappijltje links, geen tweede pijl rechts.
