@@ -348,3 +348,20 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.22
 - In Oefenmodus echte afbeeldingen van Nederlandse en Spaanse vlaggen, ook in de dynamische statusregel.
+
+### Versie 7.23
+- Haakjes verwijderd rond de vlaggen en taalrichting in de oefenmodus en de statusregel.
+
+### Versie 7.24
+- Instellingen- en sluitknop rechtsboven uitgelijnd op de hoogte van het zandkasteellogo, ook op mobiele schermen.
+
+### Versie 7.25
+- Alle subschermen: uniforme blauw-turquoise header met logo, paginatitel en actuele versie.
+- Alleen Terug naar vorig scherm als navigatie; sluitkruis verborgen in dialoogschermen en verwijderd bij Spaanse uitdagingen.
+- Hoofdscherm behoudt de bestaande instellingen- en afsluitknoppen.
+
+### Versie 7.26
+- Contrast in Settings hersteld: donkere leesbare tekst op lichte panelen, ook bij Aantal vragen.
+
+### Versie 7.27
+- Leesbaarheid van Kleurthema (Systeem, Licht, Donker) en Automatische Spaanse uitspraak hersteld.
