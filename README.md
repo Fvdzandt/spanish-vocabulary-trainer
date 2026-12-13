@@ -468,3 +468,9 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.54
 - Over de app-knop gebruikt automatisch de actuele versie in Nederlands, Engels en Spaans.
 - Versienummer centraal opgeslagen in meta[name=app-version], inclusief synchronisatie van de informatiepagina.
+
+### Versie 7.55
+- Kleurthema en de drie radiokeuzes staan op een enkele horizontale regel, ook op smalle schermen.
+
+### Versie 7.56
+- Wedstrijdresultaten resetten (admin) verplaatst van Account en beheer naar Onderhoud en informatie. Beheerderbeperking en bestaande resetfunctie blijven behouden.
