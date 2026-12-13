@@ -65,9 +65,27 @@ async function answer(ok,button){if(!session||!current||timer)return;timer='savi
 function scheduleNext(){if(!session||paused||!answerReady||!Number.isFinite(Number($('autoAdvanceSeconds').value))||Number($('autoAdvanceSeconds').value)<=0)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=setTimeout(()=>{timer=null;if(session&&!paused&&answerReady){try{next();}catch(e){console.error(e);stop();status('Volgende vraag mislukt: '+e.message);}}},Math.max(0,Math.min(10,Math.round(Number($('autoAdvanceSeconds').value)||0)))*1000);}
 $('pauseQuestion').addEventListener('click',()=>{if(!session)return;paused=!paused;$('pauseQuestion').textContent=paused?'▶ Hervatten':'⏸ Pauze';$('nextQuestion').disabled=!answerReady;if(paused){if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}$('feedback').textContent += ' · Gepauzeerd';}else{if(answerReady)scheduleNext();else $('feedback').textContent='';}});
 
-function startSpecial(variant){if(!allowed){status('Log eerst in om te oefenen.');return;}if(session)stop();practiceVariant=variant;try{if(variant==='mistakes'&&!pool().length){status('Geen eerder fout beantwoorde woorden om te oefenen.');practiceVariant=null;return;}if(variant==='daily'&&pool().length<1){status('Geen woorden beschikbaar voor de daguitdaging.');practiceVariant=null;return;}start(false);}catch(e){practiceVariant=null;status('Oefening starten mislukt: '+e.message);}}
+let dailyStartTimer=null;
+function cancelDailyStart(){if(dailyStartTimer!==null){clearTimeout(dailyStartTimer);dailyStartTimer=null;practiceVariant=null;}}
+function startSpecial(variant){
+ cancelDailyStart();
+ if(!allowed){status('Log eerst in om te oefenen.');return;}
+ if(session)stop();practiceVariant=variant;
+ try{
+  if(variant==='mistakes'&&!pool().length){status('Geen eerder fout beantwoorde woorden om te oefenen.');practiceVariant=null;return;}
+  if(variant==='daily'&&pool().length<1){status('Geen woorden beschikbaar voor de daguitdaging.');practiceVariant=null;return;}
+  if(variant==='daily'){
+   const lang=localStorage.getItem('spaans-a1-ui-language')||'nl';
+   status(lang==='es'?'El desafío empieza en 1 segundo…':lang==='en'?'Challenge starts in 1 second…':'De uitdaging begint over 3 seconden…');
+   dailyStartTimer=setTimeout(()=>{dailyStartTimer=null;if(!allowed||practiceVariant!=='daily')return;try{start(false);}catch(e){practiceVariant=null;status('Oefening starten mislukt: '+e.message);}},1000);
+  }else start(false);
+ }catch(e){practiceVariant=null;status('Oefening starten mislukt: '+e.message);}
+}
+document.getElementById('dailyHeaderBack')?.addEventListener('click',cancelDailyStart,{capture:true});
+
 $('dailyChallenge').addEventListener('click',()=>startSpecial('daily'));
 $('practiceMistakes').addEventListener('click',()=>startSpecial('mistakes'));
+$('start').addEventListener('click',cancelDailyStart,{capture:true});
 $('nextQuestion').addEventListener('click',()=>{if(!session||!answerReady)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=null;next();});
 function finish(){const s=session;if(s?.variant==='daily'&&me){try{localStorage.setItem('spaans-daily-'+me.uid+'-'+datePlus(0),JSON.stringify({done:s.done,good:s.good,bad:s.bad,percent:Math.round(s.good*100/Math.max(1,s.done))}));}catch(_){}}resetSpeech();showSentence(null);stop();$('activeExercise').hidden=false;$('question').textContent=s.exam?'🏆 A1-examen afgerond':'Sessie afgerond';$('progress').textContent=s.done+' vragen • '+s.good+' goed • '+s.bad+' fout'+(s.exam?' • Score: '+Math.round(100*s.good/Math.max(1,s.done))+'%':'');if(s.exam){const lines=s.errors.slice(0,15).map(x=>x.nl+' → '+x.es);$('feedback').textContent=lines.length?'Herhaal deze antwoorden: '+lines.join(' · '):'Uitstekend, alles goed!';}}
 $('typedForm').addEventListener('submit',e=>{e.preventDefault();if(session?.mode!=='typing'||!current)return;answer(normalizeAnswer($('typedAnswer').value)===normalizeAnswer(current.es),null);});

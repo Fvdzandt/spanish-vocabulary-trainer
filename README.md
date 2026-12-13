@@ -449,3 +449,11 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.49
 - Terug naar vorig scherm verwijderd uit Instellingen. Het kruis rechtsboven sluit het instellingenvenster.
 - Headerafstand aangepast zodat titel en logo niet overlappen.
+
+### Versie 7.50
+- Dagelijkse uitdaging: 3 seconden wachttijd na openen, voordat vraag 1 wordt getoond.
+- Tijdens de wachttijd kan de gebruiker terug; de geplande start wordt dan geannuleerd.
+
+### Versie 7.51
+- Startvertraging Dagelijkse uitdaging verkort van 3 naar 1 seconde.
+- Contrast Aantal vragen en Automatisch doorgaan verbeterd met donkere tekst op lichte achtergrond.
