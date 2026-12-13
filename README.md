@@ -1,23 +1,339 @@
-# Spaanse woordentrainer · versie 6.94
+# Spaanse A1-woordentrainer
+
+**Huidige versie:** 7.69  
+**Bijgewerkt:** 13 december 2026  
+**Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
+
+## Nieuw in versie 7.69
+
+- Statistiekenscherm ververst automatisch bij wijzigingen in persoonlijke scores en woordenschat.
+- Na het opslaan van een antwoord wordt een geopend dashboard direct bijgewerkt.
+- Uitleg toegevoegd: een woord wordt Beheerst na vijf opeenvolgende goede antwoorden.
+- De bestaande leerresultaten en niveaudrempels blijven behouden.
+
+## Nieuw in versie 7.68
+
+- Een **paarse knop ‘📊 Mijn statistieken’** staat op de startpagina direct onder de groene knop **Oefenen**.
+- De knop heeft dezelfde breedte en hoogte-indeling als de overige startknoppen.
+- De knop opent het bestaande statistiekenscherm. Ook onder **Instellingen → Onderhoud en informatie** blijft **Mijn statistieken** beschikbaar.
+- Er zijn voor deze versie geen nieuwe Firebase-regels nodig.
+
+## De app gebruiken
+
+1. Meld je aan met je toegestane Google-account.
+2. Kies desgewenst via **Instellingen → Weergave en geluid** de interfacetaal: **Nederlands, English of Español**. De gekozen vlag verschijnt in de header.
+3. Gebruik op het hoofdscherm de knoppen **Uitdaging met medegebruikers**, **Dagelijkse uitdaging**, **Oefen mijn fouten**, **Oefenen** of **Mijn statistieken**.
+4. Voor gewone oefeningen kies je onder de knoppen de **Woorden Selectie** en **Oefenmodus**. Je laatste oefenmodus wordt per account op dit apparaat onthouden.
+5. Tijdens oefenen kun je luisteren, antwoorden, doorgaan en teruggaan. Een volledig foutloze oefensessie kan een persoonlijke felicitatie met een beker tonen.
+
+## Belangrijkste functies
+
+- **Oefenen:** meerkeuze, typen, luisteren, uitspraak, A1-examen en Spaanse gesprekjes.
+- **Leerniveau:** alle niveaus, nieuw, oefenen, beheerst en vandaag herhalen.
+- **Dagelijkse uitdaging:** tien vragen, met een korte startvertraging.
+- **Oefen mijn fouten:** herhaal eerder fout beantwoorde woorden.
+- **Uitdagingen met anderen:** uitnodigingen, wedstrijdcodes, resultaten en ranglijsten.
+- **Mijn statistieken:** bekijk voortgang en persoonlijke leerresultaten vanuit de startpagina of Instellingen.
+- **Instellingen:** oefenopties, gebruikersnaam, thema, taal, uitspraak en onderhoud.
+- **Meertaligheid:** Nederlandse, Engelse en Spaanse interface, handleiding en informatie over de app. De Spaanse leerinhoud blijft ongewijzigd.
+- **Snelle vertaling:** gebruik de koppeling met Google Translate buiten een oefensessie.
+
+## Installatie en bijwerken via GitHub Pages
+
+1. Download het volledige ZIP-pakket van de gewenste versie en pak het uit.
+2. Upload de bestanden naar dezelfde locatie in je GitHub Pages-repository; vervang gelijknamige bestanden en laat overige benodigde bestanden staan.
+3. Controleer dat nieuwe JavaScript-bestanden, afbeeldingen en vlagbestanden ook zijn geüpload.
+4. Open de app opnieuw en ververs de browser zo nodig met **Ctrl + Shift + R**. Bij een geïnstalleerde PWA kan de cache een nieuwe versie vertraagd tonen.
+5. Controleer na het bijwerken de versie in **Over de app**, de oefenknoppen en het statistiekenscherm.
+
+## Beheer en gegevens
+
+- Firebase wordt gebruikt voor aanmelding, gedeelde inhoud en gescheiden gebruikersresultaten.
+- **Wijzig Firestore-regels alleen wanneer een nieuwe functie dat expliciet vereist.** Voor versie 7.68 is geen wijziging nodig.
+- Verwijder bestaande gebruikers-, leer- of wedstrijdgegevens niet bij een normale app-update.
+- De beheerder heeft afzonderlijke functies voor gebruikers, uitnodigingen en wedstrijdresultaten.
+
+## Controle bij elke volgende versie
+
+- Werk het versienummer in de app, **Over de app** en dit README-bestand bij.
+- Beschrijf bovenaan uitsluitend de **nieuwe wijzigingen** van die versie.
+- Werk deze gebruiksinstructies bij wanneer knoppen, schermen of werkwijzen veranderen.
+- Voeg een nieuwe versie bovenaan de geschiedenis toe en behoud de oudere vermeldingen.
+- Controleer het ZIP-bestand, de JavaScript-syntaxis en waar mogelijk de werking in een browser. Maak geen aanspraak op een live Firebase-test als die niet is uitgevoerd.
 
 ## Versiegeschiedenis (nieuwste eerst)
+
+### Versie 7.69
+- Live bijwerken van het statistiekendashboard en toelichting op de vijf opeenvolgende goede antwoorden.
+
+
+### Versie 7.68
+- Paarse knop Mijn statistieken direct onder Oefenen op de startpagina, met dezelfde breedte als de andere oefenknoppen.
+- De knop opent het bestaande statistiekenscherm; de knop in Instellingen blijft bestaan.
+
+### Versie 7.67
+- Mijn statistieken terug in Instellingen > Onderhoud en informatie. Bestaand statistiekdashboard wordt geopend.
+- Sluitknop op statistiekvenster zichtbaar.
+
+### Versie 7.66
+- Contrast in Mijn gebruikersnaam hersteld voor donkere modus: leesbare labels, statusmeldingen en invoerveld.
+
+### Versie 7.65
+- Na succesvol opslaan van een gebruikersnaam wordt de begroeting onmiddellijk vernieuwd, zonder pagina te herladen.
+
+### Versie 7.64
+- Oefenmodusstatus wordt rechtstreeks bijgewerkt vanuit de aangeklikte radioknop.
+
+### Versie 7.63
+- Over de app hersteld met leesbare afzonderlijke header en inhoud, en een zichtbare sluitknop rechtsboven.
+- De drie taalversies en de bestaande appfuncties blijven behouden.
+
+### Versie 7.62
+- Gebruikersnaam opslaan heeft een afzonderlijke Firebase-module, onafhankelijk van oefeninitialisatie.
+- Expliciete succes- en foutmelding na bevestiging vanuit Firestore.
+
+### Versie 7.61
+- Conflicterende onchange-handler verwijderd: oefenmodusstatus wordt niet meer overschreven door de beschrijving van de vorige modus.
+- Selectie, vlaggen en status gebruiken dezelfde bron.
+
+### Versie 7.60
+- Oefenmodus-status synchroniseert direct met de geselecteerde radioknop, inclusief vlagafbeeldingen.
+- Vertaalmodule overschrijft deze dynamische status niet meer.
+
+### Versie 7.59
+- Gebruikersnaam opslaan toont voortgang en concrete Firebase-foutcodes.
+- Na de transactie wordt de opgeslagen naam opnieuw uit Firestore gelezen ter bevestiging.
+- De statusmelding wordt niet meer overschreven door de vertaalmodule.
+
+### Versie 7.58
+- displayUsername wordt vóór de Firebase-aanmeldcallback geïnitialiseerd, zodat de gebruikersnaam kan worden opgehaald zonder ReferenceError.
+
+### Versie 7.57
+- Logo, titel en versieregel linksboven uitgelijnd met taalvlag, Instellingen en Afsluiten rechtsboven.
+
+### Versie 7.56
+- Wedstrijdresultaten resetten (admin) verplaatst van Account en beheer naar Onderhoud en informatie. Beheerderbeperking en bestaande resetfunctie blijven behouden.
+
+### Versie 7.55
+- Kleurthema en de drie radiokeuzes staan op een enkele horizontale regel, ook op smalle schermen.
+
+### Versie 7.54
+- Over de app-knop gebruikt automatisch de actuele versie in Nederlands, Engels en Spaans.
+- Versienummer centraal opgeslagen in meta[name=app-version], inclusief synchronisatie van de informatiepagina.
+
+### Versie 7.53
+- Leerniveau gebruikt dezelfde compacte uitklapkaart als Aantal vragen en Automatisch doorgaan, inclusief één pijltje links en goed leesbare tekst.
+
+### Versie 7.52
+- Persoonlijke felicitatiepopup met beker na een volledig foutloze oefensessie (alle vragen correct).
+- Ondersteuning voor Nederlands, Engels en Spaans; geen popup na voortijdig stoppen of fouten.
+
+### Versie 7.51
+- Startvertraging Dagelijkse uitdaging verkort van 3 naar 1 seconde.
+- Contrast Aantal vragen en Automatisch doorgaan verbeterd met donkere tekst op lichte achtergrond.
+
+### Versie 7.50
+- Dagelijkse uitdaging: 3 seconden wachttijd na openen, voordat vraag 1 wordt getoond.
+- Tijdens de wachttijd kan de gebruiker terug; de geplande start wordt dan geannuleerd.
+
+### Versie 7.49
+- Terug naar vorig scherm verwijderd uit Instellingen. Het kruis rechtsboven sluit het instellingenvenster.
+- Headerafstand aangepast zodat titel en logo niet overlappen.
+
+### Versie 7.48
+- Initialisatie van oefenmodus- en leerniveauradioknoppen vóór de Firebase-aanmeldcallback geplaatst om de modeChoices ReferenceError te voorkomen.
+
+### Versie 7.47
+- Vraagnummers tijdens oefenen worden in de gekozen taal getoond: Vraag, Question of Pregunta.
+
+### Versie 7.46
+- Over de app: knop en volledige inhoud in Nederlands, Engels en Spaans volgens de taalkeuze.
+- Actuele versie 7.46 en laatste wijzigingen bijgewerkt.
+
+### Versie 7.45
+- Volledige gebruikershandleiding beschikbaar in Nederlands, Engels en Spaans, automatisch volgens de gekozen taal.
+- Handleidingtekst bijgewerkt naar Oefenen en terugnavigatie.
+
+### Versie 7.44
+- Instellingen gegroepeerd in vier inklapbare hoofdmenu’s: Oefenen, Account en beheer, Weergave en geluid, Onderhoud en informatie.
+- Bestaande submenus en alle instellingen blijven behouden.
+
+### Versie 7.43
+- Titel van de oefenmodus gebruikt Nederlandse en Spaanse vlagafbeeldingen in plaats van NL en ES.
+- De gekozen oefenmodus en de bestaande navigatie blijven behouden.
+
+### Versie 7.42
+- Groene startknop heet Oefenen.
+- Bij starten verschijnt de gekozen oefenmodus als paginatitel; Settings en Afsluiten verdwijnen en Vorig scherm verschijnt.
+- Teruggaan herstelt de hoofdheader zonder de oefeninstellingen te veranderen.
+
+### Versie 7.41
+- Oefen mijn fouten gebruikt dezelfde subpagina-header als Dagelijkse uitdagingen: eigen titel, Vorig scherm, geen Settings of App sluiten.
+- Terugkeer herstelt de hoofdheader; oefeningen en leerdata ongewijzigd.
+
+### Versie 7.40
+- Tijdens de dagelijkse uitdaging toont de hoofdheader de titel Dagelijkse uitdagingen, een terugknop en geen Instellingen of App sluiten. Na terugkeer wordt de hoofdheader hersteld.
+
+### Versie 7.39
+- Header van de Spaanse woordentrainer afgestemd op Spaanse uitdagingen: eerst compacte bediening, daaronder logo, titel en versie.
+- Taalvlag, Instellingen en App sluiten blijven op het hoofdscherm; geen terugknop op het hoofdscherm.
+
+### Versie 7.38
+- Leerniveau: de conflicterende witte tekst op blauwe achtergrond definitief vervangen door donkerblauwe tekst op lichtblauw.
+- Een uitklappijltje links, geen tweede pijl rechts.
+
+### Versie 7.37
+- Instellingen: nog maar één uitklappijltje links van elke regel, geen tweede pijltje rechts.
+
+### Versie 7.36
+- Vertaling van dynamische instellingskoppen, vraagenaantal, seconden en leerniveau in Engels en Spaans; leesbaar contrast hersteld.
+
+### Versie 7.35
+- Taalkeuze in Instellingen via drie klikbare vlagafbeeldingen, zonder zichtbare taallijst. Geselecteerde vlag heeft blauwe rand.
+
+### Versie 7.34
+- Ontbrekende Engelse en Spaanse vertalingen in Instellingen aangevuld, inclusief koppen, knoppen, taalinstelling en informatie.
+- Pictogrammen en versieknoppen worden nu ook vertaald.
+
+### Versie 7.33
+- Alle uitklapmenu’s in Instellingen hebben contrastrijke donkere tekst en duidelijke pijlen rechts.
+- Leerniveau, Aantal vragen en Automatisch doorgaan zijn weer leesbaar.
+
+### Versie 7.32
+- Subschermheaders afgestemd op Spaanse uitdagingen: terugknop bovenaan, daaronder logo en paginatitel.
+- Sluitknoppen blijven verborgen, taalkeuze behouden.
+
+### Versie 7.31
+- Taalkeuze in Instellingen: Nederlands, Engels of Spaans.
+- Taalvlag in de header van het hoofdscherm; keuze wordt lokaal opgeslagen.
+- Vertalingen van hoofdmenu, instellingen, oefenknoppen, uitdagingen, handleiding en veel statusmeldingen.
+- Leerwoorden, antwoorden en Firebase-gegevens blijven ongewijzigd.
+
+### Versie 7.30
+- Het toelichtingsblok over Woorden Selectie, Oefenmodus, dagelijkse uitdagingen en wedstrijden is verwijderd van de oefenpagina.
+
+### Versie 7.29
+- Sluitknoppen verborgen op alle subschermen; navigatie via Vorig scherm.
+- Hoofdscherm toont geen terugknop of leerreeks-knop meer. Instellingen en App sluiten blijven op het hoofdscherm.
+- Leerreeksgegevens blijven behouden.
+
+### Versie 7.28
+- Sluitknop van Instellingen rechts in de blauwe titelbalk geplaatst. De bestaande sluitfunctie is behouden.
+
+### Versie 7.27
+- Leesbaarheid van Kleurthema (Systeem, Licht, Donker) en Automatische Spaanse uitspraak hersteld.
+
+### Versie 7.26
+- Contrast in Settings hersteld: donkere leesbare tekst op lichte panelen, ook bij Aantal vragen.
+
+### Versie 7.25
+- Alle subschermen: uniforme blauw-turquoise header met logo, paginatitel en actuele versie.
+- Alleen Terug naar vorig scherm als navigatie; sluitkruis verborgen in dialoogschermen en verwijderd bij Spaanse uitdagingen.
+- Hoofdscherm behoudt de bestaande instellingen- en afsluitknoppen.
+
+### Versie 7.24
+- Instellingen- en sluitknop rechtsboven uitgelijnd op de hoogte van het zandkasteellogo, ook op mobiele schermen.
+
+### Versie 7.23
+- Haakjes verwijderd rond de vlaggen en taalrichting in de oefenmodus en de statusregel.
+
+### Versie 7.22
+- In Oefenmodus echte afbeeldingen van Nederlandse en Spaanse vlaggen, ook in de dynamische statusregel.
+
+### Versie 7.21
+- Professioneler instellingenmenu met groepen Oefenen, Account en beheer, Weergave en geluid, Onderhoud en informatie.
+- Versieknop Over de app en subpagina-versies worden vanuit een centraal versienummer gesynchroniseerd.
+- Bestaande functies en instellingen behouden.
+
+### Versie 7.20
+- Header Spaanse uitdagingen opnieuw vastgelegd met zandkasteellogo, titel en versienummer.
+- Nieuwe versieparameter en cache voor de uitdagingenpagina om verouderde HTML te vermijden.
+
+### Versie 7.19
+- Compacte knoppen rechtsboven in het hoofdscherm: tandwiel voor Instellingen en kruis om de app af te sluiten.
+- Bestaande klikfuncties behouden; geen Firebase- of oefenlogica aangepast.
+
+### Versie 7.18
+- Geen terugknop op hoofdscherm.
+- Dezelfde blauw-turquoise header met zandkasteellogo op uitdagingen en alle dialoogschermen, met eigen paginatitel.
+- Settings en leerreeks blijven uitsluitend in de hoofdheader.
+
+### Versie 7.17
+- Statusregel van Oefenmodus toont vlaggen voor beide talen, ook na herstel van een opgeslagen keuze.
+
+### Versie 7.16
+- Woorden Selectie en Oefenmodus staan nu onder de vier startknoppen, met dezelfde werking en keuzebewaring.
+
+### Versie 7.15
+- Oefenmodus toont de Nederlandse en Spaanse vlag in plaats van de taalnamen. De oefenlogica blijft ongewijzigd.
+
+### Versie 7.14
+- Uitklapmenu’s zijn exclusief: maximaal een geopend.
+- Keuzemenu’s sluiten bij start van een van de vier oefenacties en bij Settings.
+- Terug naar vorig scherm toegevoegd aan hoofdscherm, dialoogschermen en uitdagingenpagina.
+
+### Versie 7.13
+- Over de app toont de actuele versie 7.13, met alleen de laatste wijzigingen.
+- Versiedatum bijgewerkt naar 13 december 2026.
+
+### Versie 7.12
+- Professionele visuele vormgeving: rustige blauw-turquoise kop, kaartindeling, consistente knoppen, typografie en witruimte.
+- Vier bestaande startknoppen blijven verticaal; groene oefenknop benadrukt.
+- Responsive styling en verbeterde focusweergave; geen Firebase- of oefenlogica aangepast.
+
+### Versie 7.11
+- Vier startknoppen staan verticaal en hebben dezelfde breedte; Start oefensessie blijft groen.
+- Korte toelichting op de invloed van Woorden Selectie en Oefenmodus, met uitzondering voor wedstrijden en de dagelijkse uitdaging.
+- Bestaande knoppen, handlers, Firebase-gegevens en leerinstellingen zijn ongewijzigd.
+
+### Versie 7.10
+Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte achtergrond zoals aangeleverd.
+
+### Versie 7.09
+Gebruikersnamen bewaren de exact gekozen hoofdletters en kleine letters; unieke reservering blijft hoofdletterongevoelig. Nieuwe Firestore-regels vereist.
+
+### Versie 7.08
+Gebruikersnamen worden met een hoofdletter getoond in instellingen, begroeting en ranglijsten. De unieke Firebase-gebruikersnaam blijft in kleine letters opgeslagen.
+
+### Versie 7.07
+Mijn uitdagingen: overzicht van aangemaakte en ontvangen uitdagingen, status en openen zonder code. Vereist aangepaste Firestore-listregel.
+
+### Versie 7.06
+Mijn gebruikersnaam staat nu als blauw inklapmenu in Settings van de hoofdapp; verwijderd van de uitdagingenpagina.
+
+### Versie 7.05
+Admin-overzicht van alle uitdagingen en resultaten zonder wedstrijdcode. Vereist Firestore-list voor eigenaar.
+
+### Versie 7.04
+Ranglijstknop verschijnt pas nadat een uitdaging is geopend; bij geen scores verschijnt een duidelijke melding.
+
+### Versie 7.03
+Admin-optie Wedstrijdresultaten resetten staat standaard ingeklapt in Settings.
+
+### Versie 7.02
+De onderste account-/woordenlijstregel is verwijderd. Het aantal woorden staat bij het versienummer in de titelbalk. Foutmeldingen blijven zichtbaar wanneer nodig.
+
+### Versie 7.01
+Admin: wedstrijdresultaten van een specifieke wedstrijdcode verwijderen via Settings, met dubbele bevestiging. Vereist aanvullende Firestore-regels.
+
+### Versie 7.00
+- Sluit de Spaanse uitdaging via het kruis rechtsboven.
+- Na aanmelden verschijnt bovenaan de app Goedemorgen, Goedemiddag of Goedenavond met de ingestelde gebruikersnaam.
+- Gebruikersnaam is verplicht; zonder naam verschijnt het keuzevenster.
+- De bestaande uitdaging-, WhatsApp- en ranglijstfuncties blijven behouden.
 
 ### Versie 6.94
 - Uitspraak oefenen is hernoemd naar Uitspraak bij beide uitspraakmodi. Geen wijziging in de werking.
 
-
 ### Versie 6.93
 - De naam Omgekeerd (Spaans → Nederlands) is gewijzigd in Meerkeuze (Spaans → Nederlands); de werking blijft gelijk.
-
 
 ### Versie 6.92
 - Nieuwe uitspraakmodus Spaans → Spaans: alleen een Spaans woord zichtbaar, te herkennen via de microfoon. De bestaande uitspraakmodus Nederlands → Spaans blijft behouden.
 
-
 ### Versie 6.91
 - De drie knoppen voor medegebruikers, dagelijkse uitdaging en fouten oefenen staan even groot op één regel, ook op mobiel.
 - De gebruikershandleiding en Over de app zijn bijgewerkt met de actuele functies.
-
 
 ### Versie 6.90
 - Wedstrijd op eigen tijd: uitgenodigde gebruikers maken dezelfde 10, 20 of 50 vragen binnen 48 uur; resultaten verschijnen in een ranglijst.
@@ -25,54 +341,64 @@
 ### Versie 6.73
 - Witruimte boven en onder de oefenvraag verkleind, zonder de antwoordknoppen of functionaliteit te veranderen.
 
-
 ### Versie 6.72
 - Vier oefenknoppen op één regel, Stop erbij. Snel vertalen verdwijnt tijdens oefenen. Pauze stopt alleen automatisch doorgaan: antwoorden en handmatig Volgende blijven werken.
-
 
 ### Versie 6.71
 - Bij meerkeuze, omgekeerd oefenen en luisteren komen de afleidende antwoorden uitsluitend uit dezelfde hoofdgroep/tab als de vraag. Als een groep minder dan vier unieke antwoorden bevat, worden minder antwoordknoppen getoond.
 
-## Versie 6.69
+### Versie 6.69
 - Kleurthema is compact op één regel gezet, in dezelfde stijl als Automatische Spaanse uitspraak.
 
-## Versie 6.68
+### Versie 6.68
 - Aantal vragen en Automatisch doorgaan zijn compacter gemaakt in Settings.
 
-## Versie 6.67
+### Versie 6.67
 - Herhaal uitspraak, Pauze, Stop en Volgende staan uitgelijnd op één regel. Automatische uitspraak is compacter.
 
-## Versie 6.66
+### Versie 6.66
 - Help opent als pop-up in dezelfde layout als Settings.
 
-## Versie 6.65
+### Versie 6.65
 - Helppagina aangepast aan de app-layout en donkere modus.
 
-## Versie 6.64
+### Versie 6.64
 - Instellingen compacter gemaakt; Leerniveau in blauw.
 
-## Versie 6.63
+### Versie 6.63
 - Uitloggen onderaan en groen; numerieke velden voor 1–100 vragen en 0–10 seconden.
 
-## Versie 6.62
+### Versie 6.62
 - Aantal vragen en de wachttijd voor automatisch doorgaan verplaatst naar Settings; timer begint na het antwoord.
 
-## Versie 6.61
+### Versie 6.61
 - Contrast van de oefenvraag in donkere modus verbeterd.
 
-## Versie 6.60
+### Versie 6.60
 - Google Translate opent in een apart tabblad vanuit de vertaalbalk.
 
-## Versie 6.59
+### Versie 6.59
 - Help hersteld; pauze, volgende vraag en automatisch doorgaan toegevoegd.
 
-## Versie 6.58
+### Versie 6.58
 - Microsoft Translator-koppeling voorbereid, later vervangen door Google Translate.
 
-## Versie 6.57
+### Versie 6.57
 - Helpknop en afsluitknop aangepast.
 
-## Versie 6.54: Android-installatie en WhatsApp delen
+### Versie 6.56
+- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
+- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
+- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
+- Upload index.html en sw.js.
+
+### Versie 6.55 : installatie en delen alleen onder Admin
+- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
+- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
+- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
+- Upload index.html en sw.js.
+
+### Versie 6.54 : Android-installatie en WhatsApp delen
 1. Upload alle bestanden uit deze ZIP naar dezelfde GitHub Pages map (inclusief manifest.webmanifest, icon-192.png, icon-512.png, pwa-actions.js, help.html).
 2. Open de gepubliceerde HTTPS-URL op een Android-telefoon/tablet in Chrome. Kies **App installeren** (of via Chrome-menu > App installeren / Toevoegen aan startscherm).
 3. Gebruik **Deel via WhatsApp** om de HTTPS-URL te versturen. Ontvangers openen de link en installeren op hun eigen apparaat.
@@ -81,38 +407,31 @@
 6. Gebruikers moeten nog steeds door de bestaande toegang-/inlogcontrole worden toegelaten. Deellink alleen geeft geen toegang.
 7. Na publicatie controleren op een echte Android-browser. Er is nog geen live HTTPS-URL bekend.
 
-### Versie 6.55: installatie en delen alleen onder Admin
-- Installeer app en Deel via WhatsApp zijn van de hoofdpagina naar het bestaande afgeschermde Admin-gedeelte verplaatst.
-- De knoppen zijn zichtbaar wanneer het bestaande Admin-gedeelte door de app voor de beheerder wordt vrijgegeven.
-- De browser zelf kan nog steeds App installeren aanbieden aan andere gebruikers; dit verbergen is niet mogelijk met alleen de app-interface.
+### Versie 6.53 : statistiekkaarten passend
+- De kaarten krijgen meer breedte en verdelen zich automatisch over meerdere rijen.
+- Lange teksten, zoals Nog geen antwoorden, blijven binnen hun kaart.
+- Op smalle telefoons worden twee kaarten per rij getoond.
 - Upload index.html en sw.js.
 
-### Versie 6.56
-- Leerniveau staat nu onder Settings, met dezelfde bestaande keuzes en bewaarde gebruikersvoorkeur.
-- Aantal vragen staat bovenaan in de blauwe header, opgemaakt als de Settings-knop.
-- Het bestaande select-element en de oefenlogica blijven ongewijzigd.
-- Upload index.html en sw.js.
+### Versie 6.52 : statistieken zonder woordcategorieën
+- Het onderdeel Voortgang per woordcategorie is verwijderd uit Mijn statistieken.
+- De algemene statistieken en Voortgang per hoofdgroep blijven bestaan.
+- Persoonlijke resultaten blijven opgeslagen; er wordt geen data verwijderd.
+- Upload index.html, app.js en sw.js.
 
-## Versie 6.46 - mobiele app met updates
-- PWA voor telefoon/tablet, inclusief manifest en iconen.
-- Nieuw update.js detecteert gepubliceerde updates en biedt Nu bijwerken of Later.
-- Nieuwe serviceworker houdt oude caches niet vast na activering; appgegevens en scores blijven in Firebase.
-- Updates onderbreken geen actieve oefensessie zonder toestemming.
-- Upload ook update.js; publicatie op GitHub Pages blijft vereist.
+### Versie 6.51 : meerdere zinnen vertalen
+- Meerdere zinnen of langere tekst in hetzelfde invoerveld; de online vertaler splitst deze in API-veilige delen van maximaal 450 bytes.
+- Maximaal 3000 bytes invoer, maximaal 15 verzoeken per vertaling; limieten van MyMemory blijven gelden.
+- De balk blijft op een regel. Voor langere resultaten kan horizontaal worden gescrold in het resultaatveld.
+- Upload index.html, translator.js en sw.js.
 
-### Versie 6.47: vertaalbalk op de hoofdpagina
-- Een compacte rij met invoerveld, omkeerknop, vertaalresultaat en uitspraakknop.
-- Zoekt in de ingeladen Firestore-woordenlijst, in beide richtingen. Ook volledige zinnen die als item in de woordenlijst staan werken.
-- Geen externe vertaaldienst, API-sleutel of nieuwe Firestore-regels nodig. Willekeurige zinnen die niet in de woordenlijst staan worden niet automatisch vertaald.
-- Upload index.html, app.js, sw.js en het nieuwe translator.js. Bestaande overige bestanden blijven behouden.
+### Versie 6.50 : Woorden als gewone keuze
+- Woorden staat nu op dezelfde regel als de overige groepen (afhankelijk van schermbreedte).
+- De extra omlijnde kaart rondom Woorden is verwijderd.
+- De online vertaler van v6.49 en alle leerfuncties blijven behouden.
+- Upload index.html, app.js en sw.js.
 
-### Versie 6.48: geen categoriefilter meer
-- De keuze Categorie is verwijderd uit de hoofdpagina.
-- Als de hoofdgroep Woorden is aangevinkt, worden automatisch alle woorden gebruikt, ongeacht de categorie in Google Sheets of Firestore.
-- De zes hoofdgroepen onder Woorden Selectie blijven selecteerbaar.
-- Upload index.html, app.js en sw.js; behoud translator.js uit v6.47 en alle overige bestanden.
-
-### Versie 6.49: online vertalen
+### Versie 6.49 : online vertalen
 - Eerst wordt een exact woord of zin in de bestaande woordenlijst gezocht.
 - Als niets wordt gevonden, wordt de ingevoerde tekst via HTTPS naar de MyMemory API verzonden.
 - Werkt Nederlands ↔ Spaans; uitspraakknop en richtingwissel blijven.
@@ -120,401 +439,114 @@
 - Privacy: ingevoerde tekst die niet in de woordenlijst voorkomt, wordt naar een externe dienst verzonden. Gebruik geen vertrouwelijke teksten.
 - Publicatie: vervang index.html, translator.js en sw.js op GitHub. app.js hoeft niet opnieuw te worden gewijzigd.
 
-### Versie 6.50: Woorden als gewone keuze
-- Woorden staat nu op dezelfde regel als de overige groepen (afhankelijk van schermbreedte).
-- De extra omlijnde kaart rondom Woorden is verwijderd.
-- De online vertaler van v6.49 en alle leerfuncties blijven behouden.
-- Upload index.html, app.js en sw.js.
+### Versie 6.48 : geen categoriefilter meer
+- De keuze Categorie is verwijderd uit de hoofdpagina.
+- Als de hoofdgroep Woorden is aangevinkt, worden automatisch alle woorden gebruikt, ongeacht de categorie in Google Sheets of Firestore.
+- De zes hoofdgroepen onder Woorden Selectie blijven selecteerbaar.
+- Upload index.html, app.js en sw.js; behoud translator.js uit v6.47 en alle overige bestanden.
 
-### Versie 6.51: meerdere zinnen vertalen
-- Meerdere zinnen of langere tekst in hetzelfde invoerveld; de online vertaler splitst deze in API-veilige delen van maximaal 450 bytes.
-- Maximaal 3000 bytes invoer, maximaal 15 verzoeken per vertaling; limieten van MyMemory blijven gelden.
-- De balk blijft op een regel. Voor langere resultaten kan horizontaal worden gescrold in het resultaatveld.
-- Upload index.html, translator.js en sw.js.
+### Versie 6.47 : vertaalbalk op de hoofdpagina
+- Een compacte rij met invoerveld, omkeerknop, vertaalresultaat en uitspraakknop.
+- Zoekt in de ingeladen Firestore-woordenlijst, in beide richtingen. Ook volledige zinnen die als item in de woordenlijst staan werken.
+- Geen externe vertaaldienst, API-sleutel of nieuwe Firestore-regels nodig. Willekeurige zinnen die niet in de woordenlijst staan worden niet automatisch vertaald.
+- Upload index.html, app.js, sw.js en het nieuwe translator.js. Bestaande overige bestanden blijven behouden.
 
-### Versie 6.52: statistieken zonder woordcategorieën
-- Het onderdeel Voortgang per woordcategorie is verwijderd uit Mijn statistieken.
-- De algemene statistieken en Voortgang per hoofdgroep blijven bestaan.
-- Persoonlijke resultaten blijven opgeslagen; er wordt geen data verwijderd.
-- Upload index.html, app.js en sw.js.
+### Versie 6.46 - mobiele app met updates
+- PWA voor telefoon/tablet, inclusief manifest en iconen.
+- Nieuw update.js detecteert gepubliceerde updates en biedt Nu bijwerken of Later.
+- Nieuwe serviceworker houdt oude caches niet vast na activering; appgegevens en scores blijven in Firebase.
+- Updates onderbreken geen actieve oefensessie zonder toestemming.
+- Upload ook update.js; publicatie op GitHub Pages blijft vereist.
 
-### Versie 6.53: statistiekkaarten passend
-- De kaarten krijgen meer breedte en verdelen zich automatisch over meerdere rijen.
-- Lange teksten, zoals Nog geen antwoorden, blijven binnen hun kaart.
-- Op smalle telefoons worden twee kaarten per rij getoond.
-- Upload index.html en sw.js.
-
-## Versie 6.45
+### Versie 6.45
 Categorie is nu echt binnen het vakje Woorden geplaatst, met de Woorden-checkbox erboven. Bij uitschakelen verdwijnt alleen de categorie-inhoud. Alles kiezen/wissen wijzigt uitsluitend de zes hoofdgroepen, niet de categorieën. PWA-installatie blijft behouden.
 
-## Versie 6.43
+### Versie 6.43
 - Oefenen heet nu Woorden Selectie.
 - Onderwerpen bij Woorden heet Categorie.
 - Categorie is verplaatst binnen Woorden Selectie, direct onder het vinkje Woorden en boven de andere hoofdgroepen.
 - Categorie wordt alleen getoond als Woorden is aangevinkt; de eerdere categoriekeuzes blijven behouden.
 - Geen wijzigingen aan Google Sheets of Firebase.
 
-## Versie 6.42
+### Versie 6.42
 Onderwerpen bij Woorden is alleen zichtbaar als de hoofdgroep Woorden is geselecteerd. Bij uitschakelen verdwijnt het gehele menu; bij opnieuw inschakelen komt het terug met behoud van de geselecteerde onderwerpen.
 
-## Versie 6.41
+### Versie 6.41
 - Spaanse gesprekjes is nu de zevende, enkelvoudig selecteerbare oefenmodus.
 - De losse knop Spaanse gesprekjes is verwijderd. Start oefensessie opent het bestaande gespreksvenster wanneer deze modus gekozen is.
 - De knop Start oefensessie is gecentreerd en groen; Stop blijft voor normale oefensessies.
 - De laatstgekozen oefenmodus blijft per gebruiker op hetzelfde apparaat bewaard.
 - Geen wijzigingen aan Google Sheets of Firestore-regels.
 
-## Versie 6.40: Spaanse gesprekjes
+### Versie 6.40 : Spaanse gesprekjes
 - Nieuwe knop Spaanse gesprekjes op het oefenscherm.
 - Zes A1-situaties met elk vier interactieve dialoogvragen: Kennismaken, Restaurant, Hotel, Supermarkt, De weg vragen, Op het vliegveld.
 - Spaanse spraaksynthese, optionele Nederlandse vertalingen, feedback per vraag en eindscore.
 - Gesprekken werken onafhankelijk van de bestaande oefensessie en schrijven geen scores naar Firebase. Er zijn geen nieuwe Firestore-regels nodig.
 - Nieuw bestand conversations.js moet samen met index.html, sw.js en help.html worden geupload.
 
-## Versie 6.39
+### Versie 6.39
 De leerreeks is nu een blauwe knop met dezelfde vormgeving en hoogte als Settings. Klik erop om Mijn statistieken te openen. De aparte knop Mijn statistieken is uit Settings verwijderd. De resetfunctie blijft in Settings.
 
-## Versie 6.38
+### Versie 6.38
 - De lege balk onder Oefenmodus is verwijderd. De verborgen technische select blijft behouden in Oefenmodus zodat de oefenlogica blijft werken.
 - Bij een actieve oefensessie worden Oefenen, Onderwerpen bij Woorden, Leerniveau, Aantal vragen en Oefenmodus verborgen.
 - Na Stop of afronding komen de instellingen terug. De huidige keuzes worden niet gewijzigd.
 - Herhaal uitspraak blijft alleen tijdens de sessie zichtbaar.
 
-## Versie 6.37
+### Versie 6.37
 De knop Herhaal uitspraak is uitsluitend zichtbaar tijdens een actieve oefensessie. Voor het eerste antwoord is de knop uitgeschakeld. Na Stop of het afronden verdwijnt de knop.
 
-## Versie 6.36
+### Versie 6.36
 Leerreeks en record staan bovenaan naast Settings. Het help-vraagteken staat opnieuw rechtsboven in de blauwe kop. De bestaande Firestore-gegevens en leerreeksberekening blijven intact.
 
-## Versie 6.35
+### Versie 6.35
 Leerniveau is in- en uitklapbaar met vijf radiokeuzes. Slechts één niveau kan tegelijk worden gekozen. De laatste keuze wordt per Firebase-gebruiker lokaal onthouden. Aantal vragen blijft apart zichtbaar. De bestaande filter en scorelogica zijn behouden.
 
-## Versie 6.34
+### Versie 6.34
 Oefenmodus is nu in- en uitklapbaar, zoals Onderwerpen bij Woorden. Kies precies een van zes radioknoppen. De laatstgekozen oefenmodus wordt per ingelogd Firebase UID in de lokale browseropslag bewaard en bij opnieuw inloggen hersteld. De keuze synchroniseert niet automatisch tussen apparaten. De bestaande oefenlogica blijft via het originele (verborgen) select-element werken.
 
-## Versie 6.33
+### Versie 6.33
 Het ronde help-vraagteken staat nu direct naast de Settings-knop in de blauwe kop. De link opent nog steeds help.html.
 
-## Versie 6.32
+### Versie 6.32
 Bij Oefenen staan nu de knoppen Alles kiezen en Alles wissen, net als bij Onderwerpen bij Woorden. De teller en de selectie van de zes hoofdgroepen worden direct bijgewerkt.
 
-## Versie 6.31
+### Versie 6.31
 De zes hoofdgroepen zijn nu in- en uitklapbaar onder Oefenen, gelijk aan Onderwerpen bij Woorden. De samenvatting toont hoeveel van de zes hoofdgroepen geselecteerd zijn. De selecties en oefenlogica blijven behouden.
 
-## Versie 6.30
+### Versie 6.30
 - Mijn statistieken en Mijn statistieken resetten staan onder Settings, niet meer bij de oefenknoppen.
 - A1-examen (50 vragen) is een keuze onder Oefenmodus; Start oefensessie start in die modus het examen. De aparte examenknop is verwijderd.
 - Help is bijgewerkt. Geen Google Sheets of Firebase-wijzigingen.
 
-## Versie 6.29: Help
+### Versie 6.29 : Help
 Een vraagteken rechtsboven in de blauwe kop opent help.html in een nieuw tabblad. De handleiding behandelt starten, alle oefenmodi, onderwerpkeuze, leerniveaus, leerreeks, statistieken, instellingen, beheer en veelgestelde vragen. help.html wordt ook door de serviceworker gecachet. Upload help.html naast index.html en de bijgewerkte sw.js.
 
-## Versie 6.28
+### Versie 6.28
 De startfout is opgelost: exampleFor en showSentence waren per ongeluk verwijderd bij de aanpassing van de uitspraakfunctie. Beide functies zijn hersteld.
 
-## Versie 6.27
+### Versie 6.27
 Het oefenvak verschijnt nu direct boven de actieknoppen en de app scrolt er automatisch naartoe. Hierdoor is de eerste vraag direct zichtbaar, ook op mobiele schermen. De foutafhandeling van v6.26 blijft behouden.
 
-## Versie 6.26
+### Versie 6.26
 Een startfout laat niet langer alleen Stop zien met een leeg scherm. De app herstelt de Start-knop en toont de concrete fout. Meerkeuze-antwoorden komen alleen uit geselecteerde groepen en onvolledige items worden overgeslagen.
 
-## Versie 6.25
+### Versie 6.25
 Leerniveau/Aantal vragen staat boven Oefenmodus. Start A1-examen staat naast Start oefensessie, Mijn statistieken en Mijn statistieken resetten. Op smalle schermen lopen knoppen automatisch door naar volgende regel.
 
-## Versie 6.24: uitspraak als oefenmodus
+### Versie 6.24 : uitspraak als oefenmodus
 - Uitspraak oefenen staat in het keuzemenu Oefenmodus. Het oude vak onder de vraag is verwijderd.
 - Vraag: Nederlands woord; druk op Start microfoon en spreek de Spaanse vertaling uit.
 - Correct herkende woorden tellen als goed, niet-herkende/foute antwoorden als fout. 'Toon antwoord' registreert een fout.
 - Browserondersteuning en microfoontoestemming zijn noodzakelijk; gebruik bij voorkeur Chrome op Android/desktop. Safari/iOS en Firefox kunnen beperkingen hebben.
 - De herkenning beoordeelt niet de daadwerkelijke uitspraak of het accent.
 
-## Versie 6.23: voorbeeldzinnen bij alle woorden
+### Versie 6.23 : voorbeeldzinnen bij alle woorden
 Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse zin, Nederlandse vertaling en afspeelknop. De 30 bestaande specifieke A1-zinnen blijven behouden. Voor de overige items worden grammaticaal veilige voorbeeldzinnen gemaakt zoals '¿Qué significa «palabra»?' en voor getallen 'El número es «cien».'; dit zijn dus niet allemaal contextzinnen die het woord in een alledaagse situatie toepassen. Geen Google Sheets of Firebase wijzigingen vereist.
 
-## Versie 6.22
+### Versie 6.22
 - Uitgebreid persoonlijk dashboard onder Mijn statistieken, met voortgang per hoofdgroep en woordcategorie.
 - Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
 - Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
 - Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
-
-## Algemene informatie
-
-## Nieuw
-- Omgekeerd oefenen: Spaanse vraag, Nederlandse antwoorden.
-- Zelf typen: Spaanse vertaling invoeren; hoofdletters en accenten worden tolerant gecontroleerd.
-- Luistermodus: Spaanse spraak, Nederlandse meerkeuzeantwoorden.
-- Dagelijkse leerreeks: een oefendag telt na minimaal één beantwoordde vraag, per gebruiker in Firestore.
-- A1-examen: 50 willekeurige unieke woorden uit alle zes groepen, score en overzicht van maximaal 15 fouten. Examenantwoorden tellen mee voor de bestaande persoonlijke leervoortgang.
-
-## Installatie
-1. Maak een back-up van de huidige app en Firestore-regels.
-2. Publiceer de extra Firestore-regels uit firestore.rules. Dit is noodzakelijk voor de leerreeks op meerdere apparaten.
-3. Upload index.html, app.js, sw.js en de meegeleverde iconen/foto en bestaande configuratie naar de GitHub Pages root.
-4. Behoud manifest.webmanifest als dit al op je hosting staat; het is niet aangeleverd.
-5. Controleer de app na een harde refresh en test met twee accounts.
-
-## Beveiliging
-Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity/daily. De Firestore-regels geven uitsluitend de betreffende gebruiker lees- en schrijfrechten op deze activiteit. Beheerder heeft hier geen extra rechten.
-
-## Belangrijk
-- De leerreeks werkt online en synchroniseert per account na publicatie van de regels.
-- De luistermodus gebruikt browser-spraaksynthese; stemkwaliteit hangt af van het apparaat.
-- De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
-- Bestaande woorden en scores worden niet verwijderd.
-- Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
-
-
-## Versie 7.00
-- Sluit de Spaanse uitdaging via het kruis rechtsboven.
-- Na aanmelden verschijnt bovenaan de app Goedemorgen, Goedemiddag of Goedenavond met de ingestelde gebruikersnaam.
-- Gebruikersnaam is verplicht; zonder naam verschijnt het keuzevenster.
-- De bestaande uitdaging-, WhatsApp- en ranglijstfuncties blijven behouden.
-
-## Versie 7.01
-Admin: wedstrijdresultaten van een specifieke wedstrijdcode verwijderen via Settings, met dubbele bevestiging. Vereist aanvullende Firestore-regels.
-
-## Versie 7.02
-De onderste account-/woordenlijstregel is verwijderd. Het aantal woorden staat bij het versienummer in de titelbalk. Foutmeldingen blijven zichtbaar wanneer nodig.
-
-## Versie 7.03
-Admin-optie Wedstrijdresultaten resetten staat standaard ingeklapt in Settings.
-
-## Versie 7.04
-Ranglijstknop verschijnt pas nadat een uitdaging is geopend; bij geen scores verschijnt een duidelijke melding.
-
-## Versie 7.05
-Admin-overzicht van alle uitdagingen en resultaten zonder wedstrijdcode. Vereist Firestore-list voor eigenaar.
-
-## Versie 7.06
-Mijn gebruikersnaam staat nu als blauw inklapmenu in Settings van de hoofdapp; verwijderd van de uitdagingenpagina.
-
-## Versie 7.07
-Mijn uitdagingen: overzicht van aangemaakte en ontvangen uitdagingen, status en openen zonder code. Vereist aangepaste Firestore-listregel.
-
-## Versie 7.08
-Gebruikersnamen worden met een hoofdletter getoond in instellingen, begroeting en ranglijsten. De unieke Firebase-gebruikersnaam blijft in kleine letters opgeslagen.
-
-## Versie 7.09
-Gebruikersnamen bewaren de exact gekozen hoofdletters en kleine letters; unieke reservering blijft hoofdletterongevoelig. Nieuwe Firestore-regels vereist.
-
-## Versie 7.10
-Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte achtergrond zoals aangeleverd.
-
-### Versie 7.11
-- Vier startknoppen staan verticaal en hebben dezelfde breedte; Start oefensessie blijft groen.
-- Korte toelichting op de invloed van Woorden Selectie en Oefenmodus, met uitzondering voor wedstrijden en de dagelijkse uitdaging.
-- Bestaande knoppen, handlers, Firebase-gegevens en leerinstellingen zijn ongewijzigd.
-
-### Versie 7.12
-- Professionele visuele vormgeving: rustige blauw-turquoise kop, kaartindeling, consistente knoppen, typografie en witruimte.
-- Vier bestaande startknoppen blijven verticaal; groene oefenknop benadrukt.
-- Responsive styling en verbeterde focusweergave; geen Firebase- of oefenlogica aangepast.
-
-### Versie 7.13
-- Over de app toont de actuele versie 7.13, met alleen de laatste wijzigingen.
-- Versiedatum bijgewerkt naar 13 december 2026.
-
-### Versie 7.14
-- Uitklapmenu’s zijn exclusief: maximaal een geopend.
-- Keuzemenu’s sluiten bij start van een van de vier oefenacties en bij Settings.
-- Terug naar vorig scherm toegevoegd aan hoofdscherm, dialoogschermen en uitdagingenpagina.
-
-### Versie 7.15
-- Oefenmodus toont de Nederlandse en Spaanse vlag in plaats van de taalnamen. De oefenlogica blijft ongewijzigd.
-
-### Versie 7.16
-- Woorden Selectie en Oefenmodus staan nu onder de vier startknoppen, met dezelfde werking en keuzebewaring.
-
-### Versie 7.17
-- Statusregel van Oefenmodus toont vlaggen voor beide talen, ook na herstel van een opgeslagen keuze.
-
-### Versie 7.18
-- Geen terugknop op hoofdscherm.
-- Dezelfde blauw-turquoise header met zandkasteellogo op uitdagingen en alle dialoogschermen, met eigen paginatitel.
-- Settings en leerreeks blijven uitsluitend in de hoofdheader.
-
-### Versie 7.19
-- Compacte knoppen rechtsboven in het hoofdscherm: tandwiel voor Instellingen en kruis om de app af te sluiten.
-- Bestaande klikfuncties behouden; geen Firebase- of oefenlogica aangepast.
-
-### Versie 7.20
-- Header Spaanse uitdagingen opnieuw vastgelegd met zandkasteellogo, titel en versienummer.
-- Nieuwe versieparameter en cache voor de uitdagingenpagina om verouderde HTML te vermijden.
-
-### Versie 7.21
-- Professioneler instellingenmenu met groepen Oefenen, Account en beheer, Weergave en geluid, Onderhoud en informatie.
-- Versieknop Over de app en subpagina-versies worden vanuit een centraal versienummer gesynchroniseerd.
-- Bestaande functies en instellingen behouden.
-
-### Versie 7.22
-- In Oefenmodus echte afbeeldingen van Nederlandse en Spaanse vlaggen, ook in de dynamische statusregel.
-
-### Versie 7.23
-- Haakjes verwijderd rond de vlaggen en taalrichting in de oefenmodus en de statusregel.
-
-### Versie 7.24
-- Instellingen- en sluitknop rechtsboven uitgelijnd op de hoogte van het zandkasteellogo, ook op mobiele schermen.
-
-### Versie 7.25
-- Alle subschermen: uniforme blauw-turquoise header met logo, paginatitel en actuele versie.
-- Alleen Terug naar vorig scherm als navigatie; sluitkruis verborgen in dialoogschermen en verwijderd bij Spaanse uitdagingen.
-- Hoofdscherm behoudt de bestaande instellingen- en afsluitknoppen.
-
-### Versie 7.26
-- Contrast in Settings hersteld: donkere leesbare tekst op lichte panelen, ook bij Aantal vragen.
-
-### Versie 7.27
-- Leesbaarheid van Kleurthema (Systeem, Licht, Donker) en Automatische Spaanse uitspraak hersteld.
-
-### Versie 7.28
-- Sluitknop van Instellingen rechts in de blauwe titelbalk geplaatst. De bestaande sluitfunctie is behouden.
-
-### Versie 7.29
-- Sluitknoppen verborgen op alle subschermen; navigatie via Vorig scherm.
-- Hoofdscherm toont geen terugknop of leerreeks-knop meer. Instellingen en App sluiten blijven op het hoofdscherm.
-- Leerreeksgegevens blijven behouden.
-
-### Versie 7.30
-- Het toelichtingsblok over Woorden Selectie, Oefenmodus, dagelijkse uitdagingen en wedstrijden is verwijderd van de oefenpagina.
-
-### Versie 7.31
-- Taalkeuze in Instellingen: Nederlands, Engels of Spaans.
-- Taalvlag in de header van het hoofdscherm; keuze wordt lokaal opgeslagen.
-- Vertalingen van hoofdmenu, instellingen, oefenknoppen, uitdagingen, handleiding en veel statusmeldingen.
-- Leerwoorden, antwoorden en Firebase-gegevens blijven ongewijzigd.
-
-### Versie 7.32
-- Subschermheaders afgestemd op Spaanse uitdagingen: terugknop bovenaan, daaronder logo en paginatitel.
-- Sluitknoppen blijven verborgen, taalkeuze behouden.
-
-### Versie 7.33
-- Alle uitklapmenu’s in Instellingen hebben contrastrijke donkere tekst en duidelijke pijlen rechts.
-- Leerniveau, Aantal vragen en Automatisch doorgaan zijn weer leesbaar.
-
-### Versie 7.34
-- Ontbrekende Engelse en Spaanse vertalingen in Instellingen aangevuld, inclusief koppen, knoppen, taalinstelling en informatie.
-- Pictogrammen en versieknoppen worden nu ook vertaald.
-
-### Versie 7.35
-- Taalkeuze in Instellingen via drie klikbare vlagafbeeldingen, zonder zichtbare taallijst. Geselecteerde vlag heeft blauwe rand.
-
-### Versie 7.36
-- Vertaling van dynamische instellingskoppen, vraagenaantal, seconden en leerniveau in Engels en Spaans; leesbaar contrast hersteld.
-
-### Versie 7.37
-- Instellingen: nog maar één uitklappijltje links van elke regel, geen tweede pijltje rechts.
-
-### Versie 7.38
-- Leerniveau: de conflicterende witte tekst op blauwe achtergrond definitief vervangen door donkerblauwe tekst op lichtblauw.
-- Een uitklappijltje links, geen tweede pijl rechts.
-
-### Versie 7.39
-- Header van de Spaanse woordentrainer afgestemd op Spaanse uitdagingen: eerst compacte bediening, daaronder logo, titel en versie.
-- Taalvlag, Instellingen en App sluiten blijven op het hoofdscherm; geen terugknop op het hoofdscherm.
-
-### Versie 7.40
-- Tijdens de dagelijkse uitdaging toont de hoofdheader de titel Dagelijkse uitdagingen, een terugknop en geen Instellingen of App sluiten. Na terugkeer wordt de hoofdheader hersteld.
-
-### Versie 7.41
-- Oefen mijn fouten gebruikt dezelfde subpagina-header als Dagelijkse uitdagingen: eigen titel, Vorig scherm, geen Settings of App sluiten.
-- Terugkeer herstelt de hoofdheader; oefeningen en leerdata ongewijzigd.
-
-### Versie 7.42
-- Groene startknop heet Oefenen.
-- Bij starten verschijnt de gekozen oefenmodus als paginatitel; Settings en Afsluiten verdwijnen en Vorig scherm verschijnt.
-- Teruggaan herstelt de hoofdheader zonder de oefeninstellingen te veranderen.
-
-### Versie 7.43
-- Titel van de oefenmodus gebruikt Nederlandse en Spaanse vlagafbeeldingen in plaats van NL en ES.
-- De gekozen oefenmodus en de bestaande navigatie blijven behouden.
-
-### Versie 7.44
-- Instellingen gegroepeerd in vier inklapbare hoofdmenu’s: Oefenen, Account en beheer, Weergave en geluid, Onderhoud en informatie.
-- Bestaande submenus en alle instellingen blijven behouden.
-
-### Versie 7.45
-- Volledige gebruikershandleiding beschikbaar in Nederlands, Engels en Spaans, automatisch volgens de gekozen taal.
-- Handleidingtekst bijgewerkt naar Oefenen en terugnavigatie.
-
-### Versie 7.46
-- Over de app: knop en volledige inhoud in Nederlands, Engels en Spaans volgens de taalkeuze.
-- Actuele versie 7.46 en laatste wijzigingen bijgewerkt.
-
-### Versie 7.47
-- Vraagnummers tijdens oefenen worden in de gekozen taal getoond: Vraag, Question of Pregunta.
-
-### Versie 7.48
-- Initialisatie van oefenmodus- en leerniveauradioknoppen vóór de Firebase-aanmeldcallback geplaatst om de modeChoices ReferenceError te voorkomen.
-
-### Versie 7.49
-- Terug naar vorig scherm verwijderd uit Instellingen. Het kruis rechtsboven sluit het instellingenvenster.
-- Headerafstand aangepast zodat titel en logo niet overlappen.
-
-### Versie 7.50
-- Dagelijkse uitdaging: 3 seconden wachttijd na openen, voordat vraag 1 wordt getoond.
-- Tijdens de wachttijd kan de gebruiker terug; de geplande start wordt dan geannuleerd.
-
-### Versie 7.51
-- Startvertraging Dagelijkse uitdaging verkort van 3 naar 1 seconde.
-- Contrast Aantal vragen en Automatisch doorgaan verbeterd met donkere tekst op lichte achtergrond.
-
-### Versie 7.52
-- Persoonlijke felicitatiepopup met beker na een volledig foutloze oefensessie (alle vragen correct).
-- Ondersteuning voor Nederlands, Engels en Spaans; geen popup na voortijdig stoppen of fouten.
-
-### Versie 7.53
-- Leerniveau gebruikt dezelfde compacte uitklapkaart als Aantal vragen en Automatisch doorgaan, inclusief één pijltje links en goed leesbare tekst.
-
-### Versie 7.54
-- Over de app-knop gebruikt automatisch de actuele versie in Nederlands, Engels en Spaans.
-- Versienummer centraal opgeslagen in meta[name=app-version], inclusief synchronisatie van de informatiepagina.
-
-### Versie 7.55
-- Kleurthema en de drie radiokeuzes staan op een enkele horizontale regel, ook op smalle schermen.
-
-### Versie 7.56
-- Wedstrijdresultaten resetten (admin) verplaatst van Account en beheer naar Onderhoud en informatie. Beheerderbeperking en bestaande resetfunctie blijven behouden.
-
-### Versie 7.57
-- Logo, titel en versieregel linksboven uitgelijnd met taalvlag, Instellingen en Afsluiten rechtsboven.
-
-### Versie 7.58
-- displayUsername wordt vóór de Firebase-aanmeldcallback geïnitialiseerd, zodat de gebruikersnaam kan worden opgehaald zonder ReferenceError.
-
-### Versie 7.59
-- Gebruikersnaam opslaan toont voortgang en concrete Firebase-foutcodes.
-- Na de transactie wordt de opgeslagen naam opnieuw uit Firestore gelezen ter bevestiging.
-- De statusmelding wordt niet meer overschreven door de vertaalmodule.
-
-### Versie 7.60
-- Oefenmodus-status synchroniseert direct met de geselecteerde radioknop, inclusief vlagafbeeldingen.
-- Vertaalmodule overschrijft deze dynamische status niet meer.
-
-### Versie 7.61
-- Conflicterende onchange-handler verwijderd: oefenmodusstatus wordt niet meer overschreven door de beschrijving van de vorige modus.
-- Selectie, vlaggen en status gebruiken dezelfde bron.
-
-### Versie 7.62
-- Gebruikersnaam opslaan heeft een afzonderlijke Firebase-module, onafhankelijk van oefeninitialisatie.
-- Expliciete succes- en foutmelding na bevestiging vanuit Firestore.
-
-### Versie 7.63
-- Over de app hersteld met leesbare afzonderlijke header en inhoud, en een zichtbare sluitknop rechtsboven.
-- De drie taalversies en de bestaande appfuncties blijven behouden.
-
-### Versie 7.64
-- Oefenmodusstatus wordt rechtstreeks bijgewerkt vanuit de aangeklikte radioknop.
-
-### Versie 7.65
-- Na succesvol opslaan van een gebruikersnaam wordt de begroeting onmiddellijk vernieuwd, zonder pagina te herladen.
-
-### Versie 7.66
-- Contrast in Mijn gebruikersnaam hersteld voor donkere modus: leesbare labels, statusmeldingen en invoerveld.
-
-### Versie 7.67
-- Mijn statistieken terug in Instellingen > Onderhoud en informatie. Bestaand statistiekdashboard wordt geopend.
-- Sluitknop op statistiekvenster zichtbaar.
-
-### Versie 7.68
-- Paarse knop Mijn statistieken direct onder Oefenen op de startpagina, met dezelfde breedte als de andere oefenknoppen.
-- De knop opent het bestaande statistiekenscherm; de knop in Instellingen blijft bestaan.
