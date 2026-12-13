@@ -474,3 +474,6 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.56
 - Wedstrijdresultaten resetten (admin) verplaatst van Account en beheer naar Onderhoud en informatie. Beheerderbeperking en bestaande resetfunctie blijven behouden.
+
+### Versie 7.57
+- Logo, titel en versieregel linksboven uitgelijnd met taalvlag, Instellingen en Afsluiten rechtsboven.
