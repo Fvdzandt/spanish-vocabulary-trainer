@@ -507,3 +507,14 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.65
 - Na succesvol opslaan van een gebruikersnaam wordt de begroeting onmiddellijk vernieuwd, zonder pagina te herladen.
+
+### Versie 7.66
+- Contrast in Mijn gebruikersnaam hersteld voor donkere modus: leesbare labels, statusmeldingen en invoerveld.
+
+### Versie 7.67
+- Mijn statistieken terug in Instellingen > Onderhoud en informatie. Bestaand statistiekdashboard wordt geopend.
+- Sluitknop op statistiekvenster zichtbaar.
+
+### Versie 7.68
+- Paarse knop Mijn statistieken direct onder Oefenen op de startpagina, met dezelfde breedte als de andere oefenknoppen.
+- De knop opent het bestaande statistiekenscherm; de knop in Instellingen blijft bestaan.

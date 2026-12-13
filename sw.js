@@ -1,5 +1,5 @@
-const CACHE='spaans-v7-65';
-const CORE=['./','./index.html','./help.html','./app.js?v=7.65','./conversations.js?v=7.65','./update.js?v=7.65','./translator.js?v=7.65','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=7.65','./username-settings.js?v=7.65','./apple-touch-icon.png','./favicon-64.png','./competition.html?v=7.65','./competition.js?v=7.65','./pwa-actions.js?v=7.65','./help.html'];
+const CACHE='spaans-v7-68';
+const CORE=['./','./index.html','./help.html','./app.js?v=7.68','./conversations.js?v=7.68','./update.js?v=7.68','./translator.js?v=7.68','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=7.68','./username-settings.js?v=7.68','./apple-touch-icon.png','./favicon-64.png','./competition.html?v=7.68','./competition.js?v=7.68','./pwa-actions.js?v=7.68','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));
