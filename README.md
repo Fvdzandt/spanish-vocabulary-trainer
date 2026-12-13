@@ -439,3 +439,9 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.46
 - Over de app: knop en volledige inhoud in Nederlands, Engels en Spaans volgens de taalkeuze.
 - Actuele versie 7.46 en laatste wijzigingen bijgewerkt.
+
+### Versie 7.47
+- Vraagnummers tijdens oefenen worden in de gekozen taal getoond: Vraag, Question of Pregunta.
+
+### Versie 7.48
+- Initialisatie van oefenmodus- en leerniveauradioknoppen vóór de Firebase-aanmeldcallback geplaatst om de modeChoices ReferenceError te voorkomen.
