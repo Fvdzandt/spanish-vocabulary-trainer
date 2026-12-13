@@ -260,11 +260,20 @@ document.getElementById('clearAllGroups').addEventListener('click',()=>setAllPra
 // Single-choice oefenmodus; de bestaande select blijft de bron voor de oefenlogica.
 
 function syncModeChoices(){
-  const select=$('exerciseMode');
-  for(const radio of modeChoices)radio.checked=radio.value===select.value;
-  const selectedOption=select.selectedOptions[0];
-  $('exerciseModeSummary').textContent=selectedOption?'('+selectedOption.textContent.trim().replaceAll('Nederlands','🇳🇱').replaceAll('Spaans','🇪🇸')+')':'';
+ const select=$('exerciseMode');
+ for(const radio of modeChoices)radio.checked=radio.value===select.value;
+ const summary=$('exerciseModeSummary');
+ const chosen=modeChoices.find(r=>r.checked);
+ if(!summary)return;
+ // Clone the actual visible option, including flag images, instead of a stale text label.
+ if(chosen){
+  const label=chosen.closest('label');
+  const fragment=document.createDocumentFragment();
+  for(const node of label.childNodes){if(node===chosen)continue;fragment.appendChild(node.cloneNode(true));}
+  summary.replaceChildren(fragment);
+ }else summary.textContent=select.selectedOptions[0]?.textContent.trim()||'';
 }
+
 function modeStorageKey(){return me&&me.uid?'spanish-trainer-mode-v6:'+me.uid:null;}
 function restoreUserMode(){
   const key=modeStorageKey();let saved=null;
@@ -272,6 +281,7 @@ function restoreUserMode(){
   const select=$('exerciseMode');select.value=[...select.options].some(o=>o.value===saved)?saved:'multiple';
   syncModeChoices();
 }
+$('exerciseMode').addEventListener('change',syncModeChoices);
 modeChoices.forEach(radio=>radio.addEventListener('change',()=>{
   if(!radio.checked)return;
   const select=$('exerciseMode');select.value=radio.value;
@@ -386,7 +396,7 @@ $('settingsUsernameSave').addEventListener('click',async()=>{
  if(!u){info.textContent='Log eerst in.';return;}
  const name=$('settingsUsername').value.trim();
  if(!/^[A-Za-z0-9_]{3,20}$/.test(name)){info.textContent='Gebruik 3 tot 20 tekens: a-z, cijfers of _.';return;}
- button.disabled=true;
+ info.textContent='Gebruikersnaam opslaan…';button.disabled=true;
  try{
   await runTransaction(db,async tx=>{
    const profileRef=doc(db,'users',u.uid),claimRef=doc(db,'usernames',name.toLowerCase());
@@ -400,8 +410,11 @@ $('settingsUsernameSave').addEventListener('click',async()=>{
    if(old!==name)tx.update(profileRef,{username:name});
    if(oldRef&&oldClaim?.exists()&&oldClaim.data().uid===u.uid)tx.delete(oldRef);
   });
-  $('settingsUsername').value=displayUsername(name);info.textContent='Gebruikersnaam opgeslagen.';
+  // Confirm the value in Firestore instead of assuming a successful transaction means it is saved.
+  const confirmed=await getDoc(doc(db,'users',u.uid));
+  if(confirmed.data()?.username!==name)throw Error('De opgeslagen naam komt niet overeen. Probeer opnieuw.');
+  $('settingsUsername').value=displayUsername(name);info.textContent='Opgeslagen als '+name+'.';
   showWelcome(name);
- }catch(e){info.textContent='Opslaan mislukt: '+e.message;}
+ }catch(e){console.error('Gebruikersnaam opslaan',e);info.textContent='Opslaan mislukt: '+(e.code?e.code+' · ':'')+e.message;}
  finally{button.disabled=false;}
 });

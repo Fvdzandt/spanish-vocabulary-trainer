@@ -480,3 +480,12 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.58
 - displayUsername wordt vóór de Firebase-aanmeldcallback geïnitialiseerd, zodat de gebruikersnaam kan worden opgehaald zonder ReferenceError.
+
+### Versie 7.59
+- Gebruikersnaam opslaan toont voortgang en concrete Firebase-foutcodes.
+- Na de transactie wordt de opgeslagen naam opnieuw uit Firestore gelezen ter bevestiging.
+- De statusmelding wordt niet meer overschreven door de vertaalmodule.
+
+### Versie 7.60
+- Oefenmodus-status synchroniseert direct met de geselecteerde radioknop, inclusief vlagafbeeldingen.
+- Vertaalmodule overschrijft deze dynamische status niet meer.
