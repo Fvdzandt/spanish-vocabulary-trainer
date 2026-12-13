@@ -87,7 +87,28 @@ $('dailyChallenge').addEventListener('click',()=>startSpecial('daily'));
 $('practiceMistakes').addEventListener('click',()=>startSpecial('mistakes'));
 $('start').addEventListener('click',cancelDailyStart,{capture:true});
 $('nextQuestion').addEventListener('click',()=>{if(!session||!answerReady)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=null;next();});
-function finish(){const s=session;if(s?.variant==='daily'&&me){try{localStorage.setItem('spaans-daily-'+me.uid+'-'+datePlus(0),JSON.stringify({done:s.done,good:s.good,bad:s.bad,percent:Math.round(s.good*100/Math.max(1,s.done))}));}catch(_){}}resetSpeech();showSentence(null);stop();$('activeExercise').hidden=false;$('question').textContent=s.exam?'🏆 A1-examen afgerond':'Sessie afgerond';$('progress').textContent=s.done+' vragen • '+s.good+' goed • '+s.bad+' fout'+(s.exam?' • Score: '+Math.round(100*s.good/Math.max(1,s.done))+'%':'');if(s.exam){const lines=s.errors.slice(0,15).map(x=>x.nl+' → '+x.es);$('feedback').textContent=lines.length?'Herhaal deze antwoorden: '+lines.join(' · '):'Uitstekend, alles goed!';}}
+function showPerfectScore(s){
+ if(!s||s.done<1||s.bad!==0||s.good!==s.done)return;
+ const dialog=$('perfectScoreDialog');if(!dialog||dialog.open)return;
+ const lang=localStorage.getItem('spaans-a1-ui-language')||'nl';
+ const raw=$('settingsUsername')?.value?.trim()||'';
+ const name=raw||({nl:'kanjer',en:'champion',es:'campeón'}[lang]);
+ const t={
+ nl:{eyebrow:'Foutloos afgerond',title:'Geweldig gedaan, '+name+'!',message:'Je hebt alle vragen goed beantwoord. Wat een mooie prestatie! Blijf zo oefenen, je maakt echt vooruitgang.',count:s.good+' van '+s.done+' goed',close:'Verder'},
+ en:{eyebrow:'Perfect score',title:'Brilliant work, '+name+'!',message:'You answered every question correctly. That is a fantastic achievement! Keep practising, your progress is showing.',count:s.good+' out of '+s.done+' correct',close:'Continue'},
+ es:{eyebrow:'Sin errores',title:'¡Excelente trabajo, '+name+'!',message:'Has respondido correctamente a todas las preguntas. ¡Un logro fantástico! Sigue practicando, tu progreso se nota.',count:s.good+' de '+s.done+' correctas',close:'Continuar'}
+ }[lang]||null;
+ if(!t)return;
+ $('perfectScoreEyebrow').textContent=t.eyebrow;
+ $('perfectScoreTitle').textContent=t.title;
+ $('perfectScoreMessage').textContent=t.message;
+ $('perfectScoreCount').textContent=t.count;
+ $('perfectScoreClose').textContent=t.close;
+ dialog.showModal();
+}
+$('perfectScoreClose').addEventListener('click',()=>{$('perfectScoreDialog').close();});
+
+function finish(){const s=session;if(s?.variant==='daily'&&me){try{localStorage.setItem('spaans-daily-'+me.uid+'-'+datePlus(0),JSON.stringify({done:s.done,good:s.good,bad:s.bad,percent:Math.round(s.good*100/Math.max(1,s.done))}));}catch(_){}}resetSpeech();showSentence(null);stop();$('activeExercise').hidden=false;$('question').textContent=s.exam?'🏆 A1-examen afgerond':'Sessie afgerond';$('progress').textContent=s.done+' vragen • '+s.good+' goed • '+s.bad+' fout'+(s.exam?' • Score: '+Math.round(100*s.good/Math.max(1,s.done))+'%':'');if(s.exam){const lines=s.errors.slice(0,15).map(x=>x.nl+' → '+x.es);$('feedback').textContent=lines.length?'Herhaal deze antwoorden: '+lines.join(' · '):'Uitstekend, alles goed!';}showPerfectScore(s);}
 $('typedForm').addEventListener('submit',e=>{e.preventDefault();if(session?.mode!=='typing'||!current)return;answer(normalizeAnswer($('typedAnswer').value)===normalizeAnswer(current.es),null);});
 $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(current.es);};
 

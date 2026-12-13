@@ -457,3 +457,14 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.51
 - Startvertraging Dagelijkse uitdaging verkort van 3 naar 1 seconde.
 - Contrast Aantal vragen en Automatisch doorgaan verbeterd met donkere tekst op lichte achtergrond.
+
+### Versie 7.52
+- Persoonlijke felicitatiepopup met beker na een volledig foutloze oefensessie (alle vragen correct).
+- Ondersteuning voor Nederlands, Engels en Spaans; geen popup na voortijdig stoppen of fouten.
+
+### Versie 7.53
+- Leerniveau gebruikt dezelfde compacte uitklapkaart als Aantal vragen en Automatisch doorgaan, inclusief één pijltje links en goed leesbare tekst.
+
+### Versie 7.54
+- Over de app-knop gebruikt automatisch de actuele versie in Nederlands, Engels en Spaans.
+- Versienummer centraal opgeslagen in meta[name=app-version], inclusief synchronisatie van de informatiepagina.
