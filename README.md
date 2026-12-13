@@ -489,3 +489,7 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.60
 - Oefenmodus-status synchroniseert direct met de geselecteerde radioknop, inclusief vlagafbeeldingen.
 - Vertaalmodule overschrijft deze dynamische status niet meer.
+
+### Versie 7.61
+- Conflicterende onchange-handler verwijderd: oefenmodusstatus wordt niet meer overschreven door de beschrijving van de vorige modus.
+- Selectie, vlaggen en status gebruiken dezelfde bron.
