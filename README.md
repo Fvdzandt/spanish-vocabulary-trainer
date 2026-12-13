@@ -445,3 +445,7 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.48
 - Initialisatie van oefenmodus- en leerniveauradioknoppen vóór de Firebase-aanmeldcallback geplaatst om de modeChoices ReferenceError te voorkomen.
+
+### Versie 7.49
+- Terug naar vorig scherm verwijderd uit Instellingen. Het kruis rechtsboven sluit het instellingenvenster.
+- Headerafstand aangepast zodat titel en logo niet overlappen.
