@@ -316,6 +316,7 @@ levelChoices.forEach(radio=>radio.addEventListener('confirmed-setting',()=>{
 syncLevelChoices();
 
 
+window.addEventListener('spanishUsernameUpdated',event=>{const name=event.detail?.name;if(name)showWelcome(name);});
 function showWelcome(name){
  const clean=String(name||'').trim();
  if(!clean){$('welcomeGreeting').hidden=true;return;}

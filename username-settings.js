@@ -28,6 +28,7 @@ if(button&&field&&message){
    const saved=await getDoc(profileRef);
    if(saved.data()?.username!==name)throw Error('Firebase heeft de nieuwe naam niet bevestigd.');
    field.value=name;say('Opgeslagen als '+name+'.');
+   window.dispatchEvent(new CustomEvent('spanishUsernameUpdated',{detail:{name,uid:user.uid}}));
   }catch(error){console.error('Username save failed',error);say('Opslaan mislukt: '+(error.code?error.code+' · ':'')+error.message);}
   finally{button.disabled=false;}
  });

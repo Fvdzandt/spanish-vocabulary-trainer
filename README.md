@@ -504,3 +504,6 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.64
 - Oefenmodusstatus wordt rechtstreeks bijgewerkt vanuit de aangeklikte radioknop.
+
+### Versie 7.65
+- Na succesvol opslaan van een gebruikersnaam wordt de begroeting onmiddellijk vernieuwd, zonder pagina te herladen.
