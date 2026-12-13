@@ -477,3 +477,6 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.57
 - Logo, titel en versieregel linksboven uitgelijnd met taalvlag, Instellingen en Afsluiten rechtsboven.
+
+### Versie 7.58
+- displayUsername wordt vóór de Firebase-aanmeldcallback geïnitialiseerd, zodat de gebruikersnaam kan worden opgehaald zonder ReferenceError.
