@@ -391,30 +391,4 @@ async function loadSettingsUsername(u){
   $('settingsUsernameInfo').textContent='Je kunt je gebruikersnaam later wijzigen.';
  }catch(e){$('settingsUsernameInfo').textContent='Ophalen mislukt: '+e.message;}
 }
-$('settingsUsernameSave').addEventListener('click',async()=>{
- const u=auth.currentUser,button=$('settingsUsernameSave'),info=$('settingsUsernameInfo');
- if(!u){info.textContent='Log eerst in.';return;}
- const name=$('settingsUsername').value.trim();
- if(!/^[A-Za-z0-9_]{3,20}$/.test(name)){info.textContent='Gebruik 3 tot 20 tekens: a-z, cijfers of _.';return;}
- info.textContent='Gebruikersnaam opslaan…';button.disabled=true;
- try{
-  await runTransaction(db,async tx=>{
-   const profileRef=doc(db,'users',u.uid),claimRef=doc(db,'usernames',name.toLowerCase());
-   const profile=await tx.get(profileRef),claim=await tx.get(claimRef);
-   if(!profile.exists())throw Error('Gebruikersprofiel ontbreekt.');
-   const old=String(profile.data().username||'').trim();
-   const oldRef=old&&old.toLowerCase()!==name.toLowerCase()?doc(db,'usernames',old.toLowerCase()):null;
-   const oldClaim=oldRef?await tx.get(oldRef):null;
-   if(claim.exists()&&claim.data().uid!==u.uid)throw Error('Deze gebruikersnaam is al bezet.');
-   if(!claim.exists())tx.set(claimRef,{uid:u.uid});
-   if(old!==name)tx.update(profileRef,{username:name});
-   if(oldRef&&oldClaim?.exists()&&oldClaim.data().uid===u.uid)tx.delete(oldRef);
-  });
-  // Confirm the value in Firestore instead of assuming a successful transaction means it is saved.
-  const confirmed=await getDoc(doc(db,'users',u.uid));
-  if(confirmed.data()?.username!==name)throw Error('De opgeslagen naam komt niet overeen. Probeer opnieuw.');
-  $('settingsUsername').value=displayUsername(name);info.textContent='Opgeslagen als '+name+'.';
-  showWelcome(name);
- }catch(e){console.error('Gebruikersnaam opslaan',e);info.textContent='Opslaan mislukt: '+(e.code?e.code+' · ':'')+e.message;}
- finally{button.disabled=false;}
-});
+

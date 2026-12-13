@@ -493,3 +493,7 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.61
 - Conflicterende onchange-handler verwijderd: oefenmodusstatus wordt niet meer overschreven door de beschrijving van de vorige modus.
 - Selectie, vlaggen en status gebruiken dezelfde bron.
+
+### Versie 7.62
+- Gebruikersnaam opslaan heeft een afzonderlijke Firebase-module, onafhankelijk van oefeninitialisatie.
+- Expliciete succes- en foutmelding na bevestiging vanuit Firestore.
