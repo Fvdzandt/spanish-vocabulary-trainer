@@ -296,3 +296,6 @@ Gebruikersnamen worden met een hoofdletter getoond in instellingen, begroeting e
 
 ## Versie 7.09
 Gebruikersnamen bewaren de exact gekozen hoofdletters en kleine letters; unieke reservering blijft hoofdletterongevoelig. Nieuwe Firestore-regels vereist.
+
+## Versie 7.10
+Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte achtergrond zoals aangeleverd.
