@@ -376,3 +376,9 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.30
 - Het toelichtingsblok over Woorden Selectie, Oefenmodus, dagelijkse uitdagingen en wedstrijden is verwijderd van de oefenpagina.
+
+### Versie 7.31
+- Taalkeuze in Instellingen: Nederlands, Engels of Spaans.
+- Taalvlag in de header van het hoofdscherm; keuze wordt lokaal opgeslagen.
+- Vertalingen van hoofdmenu, instellingen, oefenknoppen, uitdagingen, handleiding en veel statusmeldingen.
+- Leerwoorden, antwoorden en Firebase-gegevens blijven ongewijzigd.
