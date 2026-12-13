@@ -290,3 +290,9 @@ Mijn gebruikersnaam staat nu als blauw inklapmenu in Settings van de hoofdapp; v
 
 ## Versie 7.07
 Mijn uitdagingen: overzicht van aangemaakte en ontvangen uitdagingen, status en openen zonder code. Vereist aangepaste Firestore-listregel.
+
+## Versie 7.08
+Gebruikersnamen worden met een hoofdletter getoond in instellingen, begroeting en ranglijsten. De unieke Firebase-gebruikersnaam blijft in kleine letters opgeslagen.
+
+## Versie 7.09
+Gebruikersnamen bewaren de exact gekozen hoofdletters en kleine letters; unieke reservering blijft hoofdletterongevoelig. Nieuwe Firestore-regels vereist.

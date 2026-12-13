@@ -263,12 +263,13 @@ levelChoices.forEach(radio=>radio.addEventListener('confirmed-setting',()=>{
 }));
 syncLevelChoices();
 
+const displayUsername=name=>String(name||'');
 function showWelcome(name){
  const clean=String(name||'').trim();
  if(!clean){$('welcomeGreeting').hidden=true;return;}
  const hour=new Date().getHours();
  const greeting=hour<12?'Goedemorgen':hour<18?'Goedemiddag':'Goedenavond';
- $('welcomeGreeting').textContent=greeting+', '+clean+'! Welkom terug.';
+ $('welcomeGreeting').textContent=greeting+', '+displayUsername(clean)+'! Welkom terug.';
  $('welcomeGreeting').hidden=false;
 }
 let usernamePromptUid=null;
@@ -287,18 +288,18 @@ async function promptUsernameIfMissing(u){
 $('firstUsernameSave').onclick=async()=>{
  const u=auth.currentUser;
  if(!u||u.uid!==usernamePromptUid)return;
- const name=$('firstUsername').value.trim().toLowerCase();
- if(!/^[a-z0-9_]{3,20}$/.test(name)){$('firstUsernameError').textContent='Gebruik 3 tot 20 tekens: letters, cijfers of _.';return;}
+ const name=$('firstUsername').value.trim();
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(name)){$('firstUsernameError').textContent='Gebruik 3 tot 20 tekens: letters, cijfers of _.';return;}
  $('firstUsernameSave').disabled=true;
  try{
   await runTransaction(db,async tx=>{
-   const profile=doc(db,'users',u.uid),claim=doc(db,'usernames',name);
+   const profile=doc(db,'users',u.uid),claim=doc(db,'usernames',name.toLowerCase());
    const [userSnap,claimSnap]=await Promise.all([tx.get(profile),tx.get(claim)]);
    if(!userSnap.exists())throw Error('Gebruikersprofiel ontbreekt.');
    if(claimSnap.exists()&&claimSnap.data().uid!==u.uid)throw Error('Deze gebruikersnaam is al bezet.');
-   tx.set(claim,{uid:u.uid});tx.update(profile,{username:name});
+   if(!claimSnap.exists())tx.set(claim,{uid:u.uid});tx.update(profile,{username:name});
   });
-  $('usernameFirstDialog').close();showWelcome(name);$('settingsUsername').value=name;
+  $('usernameFirstDialog').close();showWelcome(name);$('settingsUsername').value=displayUsername(name);
  }catch(e){ $('firstUsernameError').textContent='Opslaan mislukt: '+e.message; }
  finally{$('firstUsernameSave').disabled=false;}
 };
@@ -334,30 +335,30 @@ async function loadSettingsUsername(u){
  if(!u)return;
  try{const profile=await getDoc(doc(db,'users',u.uid));
   if(auth.currentUser?.uid!==u.uid)return;
-  $('settingsUsername').value=profile.data()?.username||'';
+  $('settingsUsername').value=displayUsername(profile.data()?.username||'');
   $('settingsUsernameInfo').textContent='Je kunt je gebruikersnaam later wijzigen.';
  }catch(e){$('settingsUsernameInfo').textContent='Ophalen mislukt: '+e.message;}
 }
 $('settingsUsernameSave').addEventListener('click',async()=>{
  const u=auth.currentUser,button=$('settingsUsernameSave'),info=$('settingsUsernameInfo');
  if(!u){info.textContent='Log eerst in.';return;}
- const name=$('settingsUsername').value.trim().toLowerCase();
- if(!/^[a-z0-9_]{3,20}$/.test(name)){info.textContent='Gebruik 3 tot 20 tekens: a-z, cijfers of _.';return;}
+ const name=$('settingsUsername').value.trim();
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(name)){info.textContent='Gebruik 3 tot 20 tekens: a-z, cijfers of _.';return;}
  button.disabled=true;
  try{
   await runTransaction(db,async tx=>{
-   const profileRef=doc(db,'users',u.uid),claimRef=doc(db,'usernames',name);
+   const profileRef=doc(db,'users',u.uid),claimRef=doc(db,'usernames',name.toLowerCase());
    const profile=await tx.get(profileRef),claim=await tx.get(claimRef);
    if(!profile.exists())throw Error('Gebruikersprofiel ontbreekt.');
-   const old=String(profile.data().username||'').trim().toLowerCase();
-   const oldRef=old&&old!==name?doc(db,'usernames',old):null;
+   const old=String(profile.data().username||'').trim();
+   const oldRef=old&&old.toLowerCase()!==name.toLowerCase()?doc(db,'usernames',old.toLowerCase()):null;
    const oldClaim=oldRef?await tx.get(oldRef):null;
    if(claim.exists()&&claim.data().uid!==u.uid)throw Error('Deze gebruikersnaam is al bezet.');
    if(!claim.exists())tx.set(claimRef,{uid:u.uid});
    if(old!==name)tx.update(profileRef,{username:name});
    if(oldRef&&oldClaim?.exists()&&oldClaim.data().uid===u.uid)tx.delete(oldRef);
   });
-  $('settingsUsername').value=name;info.textContent='Gebruikersnaam opgeslagen.';
+  $('settingsUsername').value=displayUsername(name);info.textContent='Gebruikersnaam opgeslagen.';
   showWelcome(name);
  }catch(e){info.textContent='Opslaan mislukt: '+e.message;}
  finally{button.disabled=false;}
