@@ -327,3 +327,12 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.17
 - Statusregel van Oefenmodus toont vlaggen voor beide talen, ook na herstel van een opgeslagen keuze.
+
+### Versie 7.18
+- Geen terugknop op hoofdscherm.
+- Dezelfde blauw-turquoise header met zandkasteellogo op uitdagingen en alle dialoogschermen, met eigen paginatitel.
+- Settings en leerreeks blijven uitsluitend in de hoofdheader.
+
+### Versie 7.19
+- Compacte knoppen rechtsboven in het hoofdscherm: tandwiel voor Instellingen en kruis om de app af te sluiten.
+- Bestaande klikfuncties behouden; geen Firebase- of oefenlogica aangepast.
