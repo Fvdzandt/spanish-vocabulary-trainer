@@ -423,3 +423,7 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 - Groene startknop heet Oefenen.
 - Bij starten verschijnt de gekozen oefenmodus als paginatitel; Settings en Afsluiten verdwijnen en Vorig scherm verschijnt.
 - Teruggaan herstelt de hoofdheader zonder de oefeninstellingen te veranderen.
+
+### Versie 7.43
+- Titel van de oefenmodus gebruikt Nederlandse en Spaanse vlagafbeeldingen in plaats van NL en ES.
+- De gekozen oefenmodus en de bestaande navigatie blijven behouden.
