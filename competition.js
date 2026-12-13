@@ -2,10 +2,10 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,collection,getDocs} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig,'competition'),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,answered=false;
+const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,answered=false;
 const msg=t=>$('status').textContent=t;
 $('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg(e.message));
-onAuthStateChanged(auth,u=>{user=u;$('account').textContent=u?.email||'Niet ingelogd';$('setup').hidden=!u;$('join').hidden=!u;});
+onAuthStateChanged(auth,u=>{user=u;$('login').hidden=!!u;$('account').textContent=u?.email||'Niet ingelogd';$('setup').hidden=!u;$('join').hidden=!u;});
 const norm=s=>String(s||'').trim().toLowerCase();
 const shuffle=a=>a.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.x);
 $('create').onclick=async()=>{if(!user)return;try{
