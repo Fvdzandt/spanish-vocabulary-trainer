@@ -382,3 +382,11 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 - Taalvlag in de header van het hoofdscherm; keuze wordt lokaal opgeslagen.
 - Vertalingen van hoofdmenu, instellingen, oefenknoppen, uitdagingen, handleiding en veel statusmeldingen.
 - Leerwoorden, antwoorden en Firebase-gegevens blijven ongewijzigd.
+
+### Versie 7.32
+- Subschermheaders afgestemd op Spaanse uitdagingen: terugknop bovenaan, daaronder logo en paginatitel.
+- Sluitknoppen blijven verborgen, taalkeuze behouden.
+
+### Versie 7.33
+- Alle uitklapmenu’s in Instellingen hebben contrastrijke donkere tekst en duidelijke pijlen rechts.
+- Leerniveau, Aantal vragen en Automatisch doorgaan zijn weer leesbaar.
