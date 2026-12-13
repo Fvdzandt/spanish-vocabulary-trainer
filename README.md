@@ -336,3 +336,15 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.19
 - Compacte knoppen rechtsboven in het hoofdscherm: tandwiel voor Instellingen en kruis om de app af te sluiten.
 - Bestaande klikfuncties behouden; geen Firebase- of oefenlogica aangepast.
+
+### Versie 7.20
+- Header Spaanse uitdagingen opnieuw vastgelegd met zandkasteellogo, titel en versienummer.
+- Nieuwe versieparameter en cache voor de uitdagingenpagina om verouderde HTML te vermijden.
+
+### Versie 7.21
+- Professioneler instellingenmenu met groepen Oefenen, Account en beheer, Weergave en geluid, Onderhoud en informatie.
+- Versieknop Over de app en subpagina-versies worden vanuit een centraal versienummer gesynchroniseerd.
+- Bestaande functies en instellingen behouden.
+
+### Versie 7.22
+- In Oefenmodus echte afbeeldingen van Nederlandse en Spaanse vlaggen, ook in de dynamische statusregel.
