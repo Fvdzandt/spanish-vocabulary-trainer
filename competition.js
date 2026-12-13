@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,collection,getDocs,runTransaction} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,collection,getDocs,runTransaction,query,where} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,answered=false,username='';
 const msg=t=>$('status').textContent=t;
@@ -9,31 +9,14 @@ const cleanName=v=>String(v||'').trim().toLowerCase();
 async function loadUsername(){
  if(!user)return;
  try{const snap=await getDoc(doc(db,'users',user.uid));username=snap.data()?.username||'';
- $('username').value=username;$('account').textContent=username?('Welkom, '+username+'!'):'Nog geen gebruikersnaam ingesteld';
- $('nameInfo').textContent=username?'Je kunt je gebruikersnaam later wijzigen.':'Kies een unieke gebruikersnaam van 3 tot 20 tekens.';
+ $('account').textContent=username?('Welkom, '+username+'!'):'Nog geen gebruikersnaam ingesteld';
+ 
  }catch(e){msg('Gebruikersnaam ophalen mislukt: '+e.message)}
 }
-$('saveName').onclick=async()=>{
- if(!user)return;
- const name=cleanName($('username').value);
- if(!/^[a-z0-9_]{3,20}$/.test(name)){msg('Gebruik 3-20 tekens: kleine letters, cijfers of _.');return;}
- if(name===username){msg('Deze gebruikersnaam is al ingesteld.');return;}
- $('saveName').disabled=true;
- try{const old=username;
- await runTransaction(db,async tx=>{
- const profile=doc(db,'users',user.uid),claim=doc(db,'usernames',name);
- const reads=await Promise.all([tx.get(profile),tx.get(claim),...(old?[tx.get(doc(db,'usernames',old))]:[])]);
- if(reads[1].exists()&&reads[1].data().uid!==user.uid)throw Error('Deze gebruikersnaam is al bezet.');
- tx.set(claim,{uid:user.uid});
- tx.update(profile,{username:name});
- if(old&&old!==name&&reads[2]?.exists()&&reads[2].data().uid===user.uid)tx.delete(doc(db,'usernames',old));
- });username=name;$('account').textContent='Welkom, '+name+'!';$('nameInfo').textContent='Gebruikersnaam opgeslagen.';msg('Gebruikersnaam bijgewerkt.');
- }catch(e){msg('Opslaan mislukt: '+e.message)}finally{$('saveName').disabled=false}
-};
 onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
- $('profile').hidden=!u;$('setup').hidden=!u;$('join').hidden=!u;
- if(u)await loadUsername();else username='';
+ $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;$('setup').hidden=!u;$('join').hidden=!u;
+ if(u){await loadUsername();void loadMyChallenges();}else{username='';$('myChallengesList').replaceChildren();}
 });
 const norm=s=>String(s||'').trim().toLowerCase();
 const shuffle=a=>a.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.x);
@@ -49,13 +32,79 @@ $('create').onclick=async()=>{if(!user)return;try{
 async function openGame(){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;
  $('details').textContent=game.title+' · '+game.questions.length+' vragen · '+(finished?'gesloten':'open tot '+new Date(game.expires).toLocaleString('nl-NL'));
  const results=await getDocs(collection(db,'competitions',id,'results'));const entries=results.docs.map(x=>x.data()).sort((a,b)=>b.good-a.good||a.completedAt-b.completedAt);
- $('rank').replaceChildren();$('rank').hidden=true;$('showRanking').textContent='🏆 Bekijk ranglijst';const heading=document.createElement('h3');heading.textContent='Ranglijst';$('rank').append(heading);if(!entries.length){const empty=document.createElement('p');empty.textContent='Er zijn nog geen resultaten voor deze uitdaging.';$('rank').append(empty);}entries.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+game.questions.length+' goed';$('rank').append(line)});
+ $('rank').replaceChildren();$('rank').hidden=true;$('showRanking').hidden=false;$('showRanking').textContent='🏆 Bekijk ranglijst';const heading=document.createElement('h3');heading.textContent='Ranglijst';$('rank').append(heading);if(!entries.length){const empty=document.createElement('p');empty.textContent='Er zijn nog geen resultaten voor deze uitdaging.';$('rank').append(empty);}entries.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+game.questions.length+' goed';$('rank').append(line)});
  $('play').hidden=finished||results.docs.some(x=>x.id===user.uid);$('copy').hidden=false;$('shareWhatsapp').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
 $('load').onclick=openGame;
-$('showRanking').onclick=()=>{const el=$('rank');el.hidden=!el.hidden;$('showRanking').textContent=el.hidden?'🏆 Bekijk ranglijst':'🏆 Verberg ranglijst';};
+$('showRanking').onclick=()=>{if(!game||!gameId){msg('Open eerst een uitdaging met de wedstrijdcode.');return;}const el=$('rank');el.hidden=!el.hidden;$('showRanking').textContent=el.hidden?'🏆 Bekijk ranglijst':'🏆 Verberg ranglijst';};
 const invitationText=()=> 'Doe mee aan mijn Spaanse uitdaging! Open '+new URL('competition.html',location.href).href+' en vul wedstrijdcode '+gameId+' in. Log in met het uitgenodigde Google-account.';
 $('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdaging.');return;}window.open('https://wa.me/?text='+encodeURIComponent(invitationText()),'_blank','noopener,noreferrer');};
 $('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
 $('play').onclick=()=>{index=0;good=0;$('quiz').hidden=false;$('play').hidden=true;show()};
 function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;$('next').hidden=false};$('answers').append(b)})}
-$('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
+$('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
+
+// Admin-only overzicht; Firestore rules must independently enforce owner access.
+$('loadAllScores').addEventListener('click',async()=>{
+ const box=$('allScoresList'),status=$('allScoresStatus'),button=$('loadAllScores');
+ box.replaceChildren();
+ if(!user||user.email?.toLowerCase()!=='frank.van.der.zandt@gmail.com'){status.textContent='Alleen beschikbaar voor de beheerder.';return;}
+ button.disabled=true;status.textContent='Resultaten ophalen...';
+ try{
+  const games=await getDocs(collection(db,'competitions'));
+  const items=games.docs.sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
+  if(!items.length){status.textContent='Er zijn nog geen uitdagingen.';return;}
+  let total=0;
+  for(const item of items){
+   const data=item.data(),results=await getDocs(collection(db,'competitions',item.id,'results'));
+   total+=results.size;
+   const details=document.createElement('details');details.style.margin='12px 0';
+   const summary=document.createElement('summary');summary.textContent=(data.title||'Uitdaging')+' · '+results.size+' resultaten · '+item.id;details.append(summary);
+   const ordered=results.docs.map(x=>x.data()).sort((a,b)=>(b.good||0)-(a.good||0));
+   if(!ordered.length){const empty=document.createElement('p');empty.textContent='Nog geen resultaten.';details.append(empty);}
+   ordered.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+(r.total||data.questions?.length||'?')+' goed';details.append(line);});
+   box.append(details);
+  }
+  status.textContent=items.length+' uitdagingen, '+total+' resultaten.';
+ }catch(e){status.textContent='Ophalen mislukt: '+e.message;}
+ finally{button.disabled=false;}
+});
+
+
+async function loadMyChallenges(){
+ const current=user,button=$('refreshMyChallenges'),box=$('myChallengesList'),status=$('myChallengesStatus');
+ if(!current)return;
+ button.disabled=true;box.replaceChildren();status.textContent='Uitdagingen ophalen...';
+ try{
+  // Firestore Rules require an array-contains query, not an unrestricted list.
+  const games=await getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(current.email))));
+  if(user?.uid!==current.uid)return;
+  const items=games.docs.sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
+  if(!items.length){status.textContent='Je hebt nog geen uitdagingen gemaakt of ontvangen.';return;}
+  let count=0;
+  for(const item of items){
+   const data=item.data(),rows=await getDocs(collection(db,'competitions',item.id,'results'));
+   if(user?.uid!==current.uid)return;
+   const mine=rows.docs.some(x=>x.id===current.uid),owner=data.ownerUid===current.uid;
+   const ownerDone=rows.docs.some(x=>x.id===data.ownerUid),expired=Date.now()>data.expires;
+   const total=Array.isArray(data.emails)?data.emails.length:0;
+   const done=rows.size;
+   let state;
+   if(expired)state='Gesloten'+(mine?' · Jij hebt gespeeld':' · Niet gespeeld');
+   else if(done>=total&&total>0)state='Klaar · Alle deelnemers hebben gespeeld';
+   else if(!mine)state='Open voor mij · Jij kunt nog spelen';
+   else if(owner&&!ownerDone)state='Open voor uitdager';
+   else state='Door jou afgerond · Wacht op '+(total-done)+' deelnemer(s)';
+   const card=document.createElement('div');card.className='challenge-row';
+   const title=document.createElement('strong');title.textContent=data.title||'Spaanse uitdaging';card.append(title);
+   const meta=document.createElement('p');meta.textContent=(owner?'Door jou gemaakt':'Uitgenodigd')+' · '+(data.questions?.length||0)+' vragen · '+done+'/'+total+' gespeeld';card.append(meta);
+   const badge=document.createElement('p');badge.className='challenge-state';badge.textContent=state;card.append(badge);
+   const until=document.createElement('small');until.textContent='Sluit: '+new Date(data.expires).toLocaleString('nl-NL');card.append(until);
+   const open=document.createElement('button');open.type='button';open.textContent='Open uitdaging';
+   open.addEventListener('click',()=>{$('code').value=item.id;void openGame();$('join').scrollIntoView({behavior:'smooth',block:'start'});});
+   card.append(document.createElement('br'),open);box.append(card);count++;
+  }
+  status.textContent=count+' uitdagingen gevonden.';
+ }catch(e){status.textContent='Ophalen mislukt: '+e.message+' Controleer de Firestore-listregels.';}
+ finally{button.disabled=false;}
+}
+$('refreshMyChallenges').addEventListener('click',loadMyChallenges);

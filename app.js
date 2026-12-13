@@ -18,7 +18,7 @@ function stop(){practiceVariant=null;if(timer&&timer!=='saving')clearTimeout(tim
 function resetUI(){allowed=false;me=null;words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('adminCompetitionReset').hidden=true;$('account').textContent='Niet ingelogd';if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;$('dailyStreak').textContent='🔥 Leerreeks: nog geen oefendagen';if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);}
 async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited')throw Error('Je bent nog niet uitgenodigd.');}await setDoc(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp(),lastSeen:serverTimestamp()});user=await getDoc(ref);}if(user.data().status!=='active')throw Error('Dit account is geblokkeerd of verwijderd.');allowed=true;await updateDoc(ref,{lastSeen:serverTimestamp()});}
 function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));window.dispatchEvent(new CustomEvent('spanishVocabularyUpdated',{detail:words}));renderSubcategories();$('vocabCountNumber').textContent=String(words.length);$('vocabCountHeader').hidden=false;},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
-onAuthStateChanged(auth,async u=>{resetUI();$('quickLogin').hidden=!!u;if(!u){$('welcomeGreeting').hidden=true;if($('usernameFirstDialog').open)$('usernameFirstDialog').close();}if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminCompetitionReset').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');void promptUsernameIfMissing(u);accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
+onAuthStateChanged(auth,async u=>{resetUI();$('quickLogin').hidden=!!u;void loadSettingsUsername(u);if(!u){$('welcomeGreeting').hidden=true;if($('usernameFirstDialog').open)$('usernameFirstDialog').close();}if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminCompetitionReset').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');void promptUsernameIfMissing(u);accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
 $('quickLogin').onclick=()=>$('login').click();$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
 for(let c of CATS){
  const label=document.createElement('label'),x=document.createElement('input');
@@ -298,7 +298,7 @@ $('firstUsernameSave').onclick=async()=>{
    if(claimSnap.exists()&&claimSnap.data().uid!==u.uid)throw Error('Deze gebruikersnaam is al bezet.');
    tx.set(claim,{uid:u.uid});tx.update(profile,{username:name});
   });
-  $('usernameFirstDialog').close();showWelcome(name);
+  $('usernameFirstDialog').close();showWelcome(name);$('settingsUsername').value=name;
  }catch(e){ $('firstUsernameError').textContent='Opslaan mislukt: '+e.message; }
  finally{$('firstUsernameSave').disabled=false;}
 };
@@ -324,5 +324,41 @@ $('resetCompetitionResults').addEventListener('click',async()=>{
   for(const item of results.docs){await deleteDoc(item.ref);count++;}
   output.textContent=count+' wedstrijdresultaten verwijderd. De uitdaging blijft bestaan.';
  }catch(e){output.textContent='Reset mislukt: '+e.message;}
+ finally{button.disabled=false;}
+});
+
+
+// Gebruikersnaam in Settings; gekoppeld aan hetzelfde Firebase-profiel als uitdagingen.
+async function loadSettingsUsername(u){
+ const section=$('usernameSettings');section.hidden=!u;
+ if(!u)return;
+ try{const profile=await getDoc(doc(db,'users',u.uid));
+  if(auth.currentUser?.uid!==u.uid)return;
+  $('settingsUsername').value=profile.data()?.username||'';
+  $('settingsUsernameInfo').textContent='Je kunt je gebruikersnaam later wijzigen.';
+ }catch(e){$('settingsUsernameInfo').textContent='Ophalen mislukt: '+e.message;}
+}
+$('settingsUsernameSave').addEventListener('click',async()=>{
+ const u=auth.currentUser,button=$('settingsUsernameSave'),info=$('settingsUsernameInfo');
+ if(!u){info.textContent='Log eerst in.';return;}
+ const name=$('settingsUsername').value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,20}$/.test(name)){info.textContent='Gebruik 3 tot 20 tekens: a-z, cijfers of _.';return;}
+ button.disabled=true;
+ try{
+  await runTransaction(db,async tx=>{
+   const profileRef=doc(db,'users',u.uid),claimRef=doc(db,'usernames',name);
+   const profile=await tx.get(profileRef),claim=await tx.get(claimRef);
+   if(!profile.exists())throw Error('Gebruikersprofiel ontbreekt.');
+   const old=String(profile.data().username||'').trim().toLowerCase();
+   const oldRef=old&&old!==name?doc(db,'usernames',old):null;
+   const oldClaim=oldRef?await tx.get(oldRef):null;
+   if(claim.exists()&&claim.data().uid!==u.uid)throw Error('Deze gebruikersnaam is al bezet.');
+   if(!claim.exists())tx.set(claimRef,{uid:u.uid});
+   if(old!==name)tx.update(profileRef,{username:name});
+   if(oldRef&&oldClaim?.exists()&&oldClaim.data().uid===u.uid)tx.delete(oldRef);
+  });
+  $('settingsUsername').value=name;info.textContent='Gebruikersnaam opgeslagen.';
+  showWelcome(name);
+ }catch(e){info.textContent='Opslaan mislukt: '+e.message;}
  finally{button.disabled=false;}
 });

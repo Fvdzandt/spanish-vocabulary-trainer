@@ -275,3 +275,18 @@ Admin: wedstrijdresultaten van een specifieke wedstrijdcode verwijderen via Sett
 
 ## Versie 7.02
 De onderste account-/woordenlijstregel is verwijderd. Het aantal woorden staat bij het versienummer in de titelbalk. Foutmeldingen blijven zichtbaar wanneer nodig.
+
+## Versie 7.03
+Admin-optie Wedstrijdresultaten resetten staat standaard ingeklapt in Settings.
+
+## Versie 7.04
+Ranglijstknop verschijnt pas nadat een uitdaging is geopend; bij geen scores verschijnt een duidelijke melding.
+
+## Versie 7.05
+Admin-overzicht van alle uitdagingen en resultaten zonder wedstrijdcode. Vereist Firestore-list voor eigenaar.
+
+## Versie 7.06
+Mijn gebruikersnaam staat nu als blauw inklapmenu in Settings van de hoofdapp; verwijderd van de uitdagingenpagina.
+
+## Versie 7.07
+Mijn uitdagingen: overzicht van aangemaakte en ontvangen uitdagingen, status en openen zonder code. Vereist aangepaste Firestore-listregel.
