@@ -309,3 +309,12 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 - Professionele visuele vormgeving: rustige blauw-turquoise kop, kaartindeling, consistente knoppen, typografie en witruimte.
 - Vier bestaande startknoppen blijven verticaal; groene oefenknop benadrukt.
 - Responsive styling en verbeterde focusweergave; geen Firebase- of oefenlogica aangepast.
+
+### Versie 7.13
+- Over de app toont de actuele versie 7.13, met alleen de laatste wijzigingen.
+- Versiedatum bijgewerkt naar 13 december 2026.
+
+### Versie 7.14
+- Uitklapmenu’s zijn exclusief: maximaal een geopend.
+- Keuzemenu’s sluiten bij start van een van de vier oefenacties en bij Settings.
+- Terug naar vorig scherm toegevoegd aan hoofdscherm, dialoogschermen en uitdagingenpagina.
