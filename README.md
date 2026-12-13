@@ -411,3 +411,15 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 ### Versie 7.39
 - Header van de Spaanse woordentrainer afgestemd op Spaanse uitdagingen: eerst compacte bediening, daaronder logo, titel en versie.
 - Taalvlag, Instellingen en App sluiten blijven op het hoofdscherm; geen terugknop op het hoofdscherm.
+
+### Versie 7.40
+- Tijdens de dagelijkse uitdaging toont de hoofdheader de titel Dagelijkse uitdagingen, een terugknop en geen Instellingen of App sluiten. Na terugkeer wordt de hoofdheader hersteld.
+
+### Versie 7.41
+- Oefen mijn fouten gebruikt dezelfde subpagina-header als Dagelijkse uitdagingen: eigen titel, Vorig scherm, geen Settings of App sluiten.
+- Terugkeer herstelt de hoofdheader; oefeningen en leerdata ongewijzigd.
+
+### Versie 7.42
+- Groene startknop heet Oefenen.
+- Bij starten verschijnt de gekozen oefenmodus als paginatitel; Settings en Afsluiten verdwijnen en Vorig scherm verschijnt.
+- Teruggaan herstelt de hoofdheader zonder de oefeninstellingen te veranderen.
