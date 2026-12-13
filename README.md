@@ -299,3 +299,8 @@ Gebruikersnamen bewaren de exact gekozen hoofdletters en kleine letters; unieke 
 
 ## Versie 7.10
 Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte achtergrond zoals aangeleverd.
+
+### Versie 7.11
+- Vier startknoppen staan verticaal en hebben dezelfde breedte; Start oefensessie blijft groen.
+- Korte toelichting op de invloed van Woorden Selectie en Oefenmodus, met uitzondering voor wedstrijden en de dagelijkse uitdaging.
+- Bestaande knoppen, handlers, Firebase-gegevens en leerinstellingen zijn ongewijzigd.
