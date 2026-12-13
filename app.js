@@ -221,7 +221,7 @@ function syncModeChoices(){
   const select=$('exerciseMode');
   for(const radio of modeChoices)radio.checked=radio.value===select.value;
   const selectedOption=select.selectedOptions[0];
-  $('exerciseModeSummary').textContent=selectedOption?'('+selectedOption.textContent.trim()+')':'';
+  $('exerciseModeSummary').textContent=selectedOption?'('+selectedOption.textContent.trim().replaceAll('Nederlands','🇳🇱').replaceAll('Spaans','🇪🇸')+')':'';
 }
 function modeStorageKey(){return me&&me.uid?'spanish-trainer-mode-v6:'+me.uid:null;}
 function restoreUserMode(){

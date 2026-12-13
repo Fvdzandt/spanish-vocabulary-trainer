@@ -318,3 +318,12 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 - Uitklapmenu’s zijn exclusief: maximaal een geopend.
 - Keuzemenu’s sluiten bij start van een van de vier oefenacties en bij Settings.
 - Terug naar vorig scherm toegevoegd aan hoofdscherm, dialoogschermen en uitdagingenpagina.
+
+### Versie 7.15
+- Oefenmodus toont de Nederlandse en Spaanse vlag in plaats van de taalnamen. De oefenlogica blijft ongewijzigd.
+
+### Versie 7.16
+- Woorden Selectie en Oefenmodus staan nu onder de vier startknoppen, met dezelfde werking en keuzebewaring.
+
+### Versie 7.17
+- Statusregel van Oefenmodus toont vlaggen voor beide talen, ook na herstel van een opgeslagen keuze.
