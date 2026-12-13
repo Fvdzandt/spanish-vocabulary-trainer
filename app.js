@@ -1,12 +1,12 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction,deleteDoc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 const $=id=>document.getElementById(id),OWNER='frank.van.der.zandt@gmail.com',CATS=['Woorden','Werkwoorden','Onregelmatige werkwoorden','Vervoegingen regelmatig','Vervoegingen onregelmatig','Getallen'];
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 let streakData=null,streakUnsub=null,examResult=null,practiceVariant=null;
 let me=null,allowed=false,words=[],scores=new Map(),selected=new Set(CATS),selectedSubcats=new Set(),knownSubcats=new Set(),session=null,current=null,last=null,timer=null,unsubWords=null,unsubScores=null,accessTimer=null,lastCorrectSpanish='',paused=false,answerReady=false;
-const status=t=>$('status').textContent=t,adminStatus=t=>$('adminStatus').textContent=t;
+const status=t=>{const el=$('status');el.textContent=t;el.hidden=(!t||t==='Welkom!'||t.startsWith('Woordenlijst bijgewerkt:'));},adminStatus=t=>$('adminStatus').textContent=t;
 const safeId=(cat,nl,es)=>encodeURIComponent(cat+'|'+nl+'|'+es).replaceAll('%','_');
 const level=s=>!s||s.good+s.bad===0?'new':s.streak>=5?'mastered':'practice';
 const datePlus=n=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
@@ -15,10 +15,10 @@ function rememberAnswer(text){lastCorrectSpanish=String(text||'').trim();$('repe
 $('repeat').onclick=()=>speak(lastCorrectSpanish);
 function updateSessionButtons(){const running=!!session;$('pauseQuestion').hidden=!running;$('nextQuestion').hidden=!running;$('activeExercise').hidden=!running;$('start').hidden=running;$('stop').hidden=!running;$('repeat').hidden=!running;$('translatorPanel').hidden=running;$('specialPracticeActions').hidden=running;document.querySelectorAll('#practice .session-setting').forEach(el=>{el.hidden=running;});}
 function stop(){practiceVariant=null;if(timer&&timer!=='saving')clearTimeout(timer);timer=null;paused=false;answerReady=false;$('pauseQuestion').textContent='⏸ Pauze';$('nextQuestion').disabled=true;session=null;current=null;$('choices').replaceChildren();$('typedForm').hidden=true;$('listenQuestion').hidden=true;$('question').textContent='';$('speakingControls').hidden=true;$('activeExercise').classList.remove('spanish-pronunciation-only');updateSessionButtons();}
-function resetUI(){allowed=false;me=null;words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('account').textContent='Niet ingelogd';if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;$('dailyStreak').textContent='🔥 Leerreeks: nog geen oefendagen';if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);}
+function resetUI(){allowed=false;me=null;words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('adminCompetitionReset').hidden=true;$('account').textContent='Niet ingelogd';if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;$('dailyStreak').textContent='🔥 Leerreeks: nog geen oefendagen';if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);}
 async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited')throw Error('Je bent nog niet uitgenodigd.');}await setDoc(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp(),lastSeen:serverTimestamp()});user=await getDoc(ref);}if(user.data().status!=='active')throw Error('Dit account is geblokkeerd of verwijderd.');allowed=true;await updateDoc(ref,{lastSeen:serverTimestamp()});}
-function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));window.dispatchEvent(new CustomEvent('spanishVocabularyUpdated',{detail:words}));renderSubcategories();if(!session)status('Woordenlijst bijgewerkt: '+words.length+' items.');},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
-onAuthStateChanged(auth,async u=>{resetUI();$('quickLogin').hidden=!!u;if(!u){$('welcomeGreeting').hidden=true;if($('usernameFirstDialog').open)$('usernameFirstDialog').close();}if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');void promptUsernameIfMissing(u);accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
+function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));window.dispatchEvent(new CustomEvent('spanishVocabularyUpdated',{detail:words}));renderSubcategories();$('vocabCountNumber').textContent=String(words.length);$('vocabCountHeader').hidden=false;},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
+onAuthStateChanged(auth,async u=>{resetUI();$('quickLogin').hidden=!!u;if(!u){$('welcomeGreeting').hidden=true;if($('usernameFirstDialog').open)$('usernameFirstDialog').close();}if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminCompetitionReset').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');void promptUsernameIfMissing(u);accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
 $('quickLogin').onclick=()=>$('login').click();$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
 for(let c of CATS){
  const label=document.createElement('label'),x=document.createElement('input');
@@ -304,3 +304,25 @@ $('firstUsernameSave').onclick=async()=>{
 };
 
 $('usernameFirstDialog').addEventListener('cancel',e=>{e.preventDefault();$('firstUsernameError').textContent='Kies eerst een gebruikersnaam om verder te gaan.';});
+
+// Beheerfunctie: verwijder alleen wedstrijdresultaten, nooit wedstrijd of gebruikersdata.
+$('resetCompetitionResults').addEventListener('click',async()=>{
+ const u=auth.currentUser,code=$('resetCompetitionCode').value.trim();
+ const output=$('resetCompetitionStatus');
+ if(!u||u.email?.toLowerCase()!==OWNER){output.textContent='Alleen de beheerder mag dit doen.';return;}
+ if(!/^[A-Za-z0-9_-]{6,100}$/.test(code)){output.textContent='Vul een geldige wedstrijdcode in.';return;}
+ const button=$('resetCompetitionResults');button.disabled=true;
+ try{
+  const gameRef=doc(db,'competitions',code),gameSnap=await getDoc(gameRef);
+  if(!gameSnap.exists())throw Error('Uitdaging niet gevonden.');
+  const title=gameSnap.data().title||code;
+  const results=await getDocs(collection(db,'competitions',code,'results'));
+  if(!results.size){output.textContent='Deze uitdaging heeft geen resultaten.';return;}
+  if(!confirm('Alle '+results.size+' resultaten van "'+title+'" definitief verwijderen?'))return;
+  if(prompt('Typ RESET om het verwijderen te bevestigen:')!=='RESET'){output.textContent='Reset geannuleerd.';return;}
+  let count=0;
+  for(const item of results.docs){await deleteDoc(item.ref);count++;}
+  output.textContent=count+' wedstrijdresultaten verwijderd. De uitdaging blijft bestaan.';
+ }catch(e){output.textContent='Reset mislukt: '+e.message;}
+ finally{button.disabled=false;}
+});

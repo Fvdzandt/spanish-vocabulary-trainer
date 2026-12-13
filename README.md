@@ -269,3 +269,9 @@ Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity
 - Na aanmelden verschijnt bovenaan de app Goedemorgen, Goedemiddag of Goedenavond met de ingestelde gebruikersnaam.
 - Gebruikersnaam is verplicht; zonder naam verschijnt het keuzevenster.
 - De bestaande uitdaging-, WhatsApp- en ranglijstfuncties blijven behouden.
+
+## Versie 7.01
+Admin: wedstrijdresultaten van een specifieke wedstrijdcode verwijderen via Settings, met dubbele bevestiging. Vereist aanvullende Firestore-regels.
+
+## Versie 7.02
+De onderste account-/woordenlijstregel is verwijderd. Het aantal woorden staat bij het versienummer in de titelbalk. Foutmeldingen blijven zichtbaar wanneer nodig.

@@ -1,0 +1,23 @@
+FIRESTORE-AANPASSING (naast je bestaande regels):
+
+Binnen match /competitions/{competitionId}:
+VERVANG:
+  allow get: if competitionMember();
+DOOR:
+  allow get: if competitionMember() || owner();
+
+Binnen match /competitions/{competitionId}/results/{uid}:
+VERVANG:
+  allow get, list: if resultMember();
+DOOR:
+  allow get, list: if resultMember() || owner();
+
+VERVANG:
+  allow update, delete: if false;
+DOOR:
+  allow update: if false;
+  allow delete: if owner();
+
+LET OP: vervang alleen de regels binnen de wedstrijd-resultaten.
+De app verwijdert scores per wedstrijdcode, niet alle wedstrijden tegelijk.
+Bestaande wedstrijdresultaten kunnen na reset opnieuw worden ingediend zolang de wedstrijd open is.
