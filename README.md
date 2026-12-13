@@ -1,8 +1,14 @@
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.69  
+**Huidige versie:** 7.70  
 **Bijgewerkt:** 13 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
+
+## Nieuw in versie 7.70
+
+- Het testscherm verschijnt direct onder **Uitdaging openen**, niet langer onderaan de pagina.
+- Bij **Start mijn test** wordt automatisch naar vraag 1 gescrold.
+- De wedstrijdlogica, resultaten en overige functies blijven behouden.
 
 ## Nieuw in versie 7.69
 
@@ -62,6 +68,10 @@
 - Controleer het ZIP-bestand, de JavaScript-syntaxis en waar mogelijk de werking in een browser. Maak geen aanspraak op een live Firebase-test als die niet is uitgevoerd.
 
 ## Versiegeschiedenis (nieuwste eerst)
+
+### Versie 7.70
+- Test direct onder Uitdaging openen geplaatst en automatisch naar vraag 1 scrollen.
+
 
 ### Versie 7.69
 - Live bijwerken van het statistiekendashboard en toelichting op de vijf opeenvolgende goede antwoorden.
