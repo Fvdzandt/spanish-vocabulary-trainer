@@ -365,3 +365,14 @@ Nieuw zandkasteellogo op het startscherm en bovenaan de app, voorlopig met witte
 
 ### Versie 7.27
 - Leesbaarheid van Kleurthema (Systeem, Licht, Donker) en Automatische Spaanse uitspraak hersteld.
+
+### Versie 7.28
+- Sluitknop van Instellingen rechts in de blauwe titelbalk geplaatst. De bestaande sluitfunctie is behouden.
+
+### Versie 7.29
+- Sluitknoppen verborgen op alle subschermen; navigatie via Vorig scherm.
+- Hoofdscherm toont geen terugknop of leerreeks-knop meer. Instellingen en App sluiten blijven op het hoofdscherm.
+- Leerreeksgegevens blijven behouden.
+
+### Versie 7.30
+- Het toelichtingsblok over Woorden Selectie, Oefenmodus, dagelijkse uitdagingen en wedstrijden is verwijderd van de oefenpagina.
