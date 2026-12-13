@@ -9,7 +9,7 @@ const cleanName=v=>String(v||'').trim().toLowerCase();
 async function loadUsername(){
  if(!user)return;
  try{const snap=await getDoc(doc(db,'users',user.uid));username=snap.data()?.username||'';
- $('username').value=username;$('account').textContent=username||'Nog geen gebruikersnaam ingesteld';
+ $('username').value=username;$('account').textContent=username?('Welkom, '+username+'!'):'Nog geen gebruikersnaam ingesteld';
  $('nameInfo').textContent=username?'Je kunt je gebruikersnaam later wijzigen.':'Kies een unieke gebruikersnaam van 3 tot 20 tekens.';
  }catch(e){msg('Gebruikersnaam ophalen mislukt: '+e.message)}
 }
@@ -27,7 +27,7 @@ $('saveName').onclick=async()=>{
  tx.set(claim,{uid:user.uid});
  tx.update(profile,{username:name});
  if(old&&old!==name&&reads[2]?.exists()&&reads[2].data().uid===user.uid)tx.delete(doc(db,'usernames',old));
- });username=name;$('account').textContent=name;$('nameInfo').textContent='Gebruikersnaam opgeslagen.';msg('Gebruikersnaam bijgewerkt.');
+ });username=name;$('account').textContent='Welkom, '+name+'!';$('nameInfo').textContent='Gebruikersnaam opgeslagen.';msg('Gebruikersnaam bijgewerkt.');
  }catch(e){msg('Opslaan mislukt: '+e.message)}finally{$('saveName').disabled=false}
 };
 onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
@@ -50,10 +50,12 @@ async function openGame(){if(!user)return;try{const id=$('code').value.trim();if
  $('details').textContent=game.title+' · '+game.questions.length+' vragen · '+(finished?'gesloten':'open tot '+new Date(game.expires).toLocaleString('nl-NL'));
  const results=await getDocs(collection(db,'competitions',id,'results'));const entries=results.docs.map(x=>x.data()).sort((a,b)=>b.good-a.good||a.completedAt-b.completedAt);
  $('rank').replaceChildren();$('rank').hidden=true;$('showRanking').textContent='🏆 Bekijk ranglijst';const heading=document.createElement('h3');heading.textContent='Ranglijst';$('rank').append(heading);if(!entries.length){const empty=document.createElement('p');empty.textContent='Er zijn nog geen resultaten voor deze uitdaging.';$('rank').append(empty);}entries.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+game.questions.length+' goed';$('rank').append(line)});
- $('play').hidden=finished||results.docs.some(x=>x.id===user.uid);$('copy').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
+ $('play').hidden=finished||results.docs.some(x=>x.id===user.uid);$('copy').hidden=false;$('shareWhatsapp').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
 $('load').onclick=openGame;
 $('showRanking').onclick=()=>{const el=$('rank');el.hidden=!el.hidden;$('showRanking').textContent=el.hidden?'🏆 Bekijk ranglijst':'🏆 Verberg ranglijst';};
-$('copy').onclick=async()=>{const text='Doe mee aan mijn Spaanse uitdaging! Open '+new URL('competition.html',location.href).href+' en vul wedstrijdcode '+gameId+' in. Log in met het uitgenodigde Google-account.';try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
+const invitationText=()=> 'Doe mee aan mijn Spaanse uitdaging! Open '+new URL('competition.html',location.href).href+' en vul wedstrijdcode '+gameId+' in. Log in met het uitgenodigde Google-account.';
+$('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdaging.');return;}window.open('https://wa.me/?text='+encodeURIComponent(invitationText()),'_blank','noopener,noreferrer');};
+$('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
 $('play').onclick=()=>{index=0;good=0;$('quiz').hidden=false;$('play').hidden=true;show()};
 function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;$('next').hidden=false};$('answers').append(b)})}
 $('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};

@@ -262,3 +262,10 @@ Scores blijven in users/{uid}/scores. De leerreeks gebruikt users/{uid}/activity
 - De A1-examenmodus is een eigen oefentoets, geen officieel DELE-examen.
 - Bestaande woorden en scores worden niet verwijderd.
 - Firebase functions, manifest.webmanifest en eventuele bestaande regels voor andere services zijn niet meegeleverd.
+
+
+## Versie 7.00
+- Sluit de Spaanse uitdaging via het kruis rechtsboven.
+- Na aanmelden verschijnt bovenaan de app Goedemorgen, Goedemiddag of Goedenavond met de ingestelde gebruikersnaam.
+- Gebruikersnaam is verplicht; zonder naam verschijnt het keuzevenster.
+- De bestaande uitdaging-, WhatsApp- en ranglijstfuncties blijven behouden.

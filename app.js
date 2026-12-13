@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 const $=id=>document.getElementById(id),OWNER='frank.van.der.zandt@gmail.com',CATS=['Woorden','Werkwoorden','Onregelmatige werkwoorden','Vervoegingen regelmatig','Vervoegingen onregelmatig','Getallen'];
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
@@ -18,8 +18,8 @@ function stop(){practiceVariant=null;if(timer&&timer!=='saving')clearTimeout(tim
 function resetUI(){allowed=false;me=null;words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('account').textContent='Niet ingelogd';if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;$('dailyStreak').textContent='🔥 Leerreeks: nog geen oefendagen';if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);}
 async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited')throw Error('Je bent nog niet uitgenodigd.');}await setDoc(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp(),lastSeen:serverTimestamp()});user=await getDoc(ref);}if(user.data().status!=='active')throw Error('Dit account is geblokkeerd of verwijderd.');allowed=true;await updateDoc(ref,{lastSeen:serverTimestamp()});}
 function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));unsubWords=onSnapshot(collection(db,'vocabulary'),s=>{words=s.docs.map(d=>({id:d.id,...d.data()}));window.dispatchEvent(new CustomEvent('spanishVocabularyUpdated',{detail:words}));renderSubcategories();if(!session)status('Woordenlijst bijgewerkt: '+words.length+' items.');},e=>status('Woorden ophalen mislukt: '+e.message));unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));},e=>status('Scores ophalen mislukt: '+e.message));}
-onAuthStateChanged(auth,async u=>{resetUI();if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
-$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
+onAuthStateChanged(auth,async u=>{resetUI();$('quickLogin').hidden=!!u;if(!u){$('welcomeGreeting').hidden=true;if($('usernameFirstDialog').open)$('usernameFirstDialog').close();}if(!u){status('Log in met Google.');return;}me=u;$('account').textContent='Google: '+u.email;try{if(!u.emailVerified)throw Error('Google e-mailadres niet geverifieerd.');await verifyAccess(u);restoreUserMode();restoreUserLevel();$('practice').hidden=false;let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminSection').hidden=!owner;listen();status('Welkom!');void promptUsernameIfMissing(u);accessTimer=setInterval(async()=>{try{await verifyAccess(u);}catch(e){resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(e.message);}});
+$('quickLogin').onclick=()=>$('login').click();$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};$('logout').onclick=async()=>{if(!window.confirm('Weet je zeker dat je wilt uitloggen?'))return;try{await signOut(auth);$('settingsDialog').close();}catch(e){status('Uitloggen mislukt: '+e.message);}};
 for(let c of CATS){
  const label=document.createElement('label'),x=document.createElement('input');
  x.type='checkbox';x.className='main-group-checkbox';x.checked=true;
@@ -262,3 +262,45 @@ levelChoices.forEach(radio=>radio.addEventListener('confirmed-setting',()=>{
  const key=levelStorageKey();try{if(key)localStorage.setItem(key,radio.value);}catch(e){console.warn('Leerniveau niet bewaard',e);}
 }));
 syncLevelChoices();
+
+function showWelcome(name){
+ const clean=String(name||'').trim();
+ if(!clean){$('welcomeGreeting').hidden=true;return;}
+ const hour=new Date().getHours();
+ const greeting=hour<12?'Goedemorgen':hour<18?'Goedemiddag':'Goedenavond';
+ $('welcomeGreeting').textContent=greeting+', '+clean+'! Welkom terug.';
+ $('welcomeGreeting').hidden=false;
+}
+let usernamePromptUid=null;
+async function promptUsernameIfMissing(u){
+ try{
+  const profile=await getDoc(doc(db,'users',u.uid));
+  if(auth.currentUser?.uid!==u.uid)return;
+  const existingName=String(profile.data()?.username||'').trim();
+  if(existingName){showWelcome(existingName);return;}
+  $('welcomeGreeting').hidden=true;
+  usernamePromptUid=u.uid;
+  $('firstUsername').value='';$('firstUsernameError').textContent='';
+  if(!$('usernameFirstDialog').open)$('usernameFirstDialog').showModal();
+ }catch(e){console.warn('Gebruikersnaamcontrole:',e);$('welcomeGreeting').hidden=true;}
+}
+$('firstUsernameSave').onclick=async()=>{
+ const u=auth.currentUser;
+ if(!u||u.uid!==usernamePromptUid)return;
+ const name=$('firstUsername').value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,20}$/.test(name)){$('firstUsernameError').textContent='Gebruik 3 tot 20 tekens: letters, cijfers of _.';return;}
+ $('firstUsernameSave').disabled=true;
+ try{
+  await runTransaction(db,async tx=>{
+   const profile=doc(db,'users',u.uid),claim=doc(db,'usernames',name);
+   const [userSnap,claimSnap]=await Promise.all([tx.get(profile),tx.get(claim)]);
+   if(!userSnap.exists())throw Error('Gebruikersprofiel ontbreekt.');
+   if(claimSnap.exists()&&claimSnap.data().uid!==u.uid)throw Error('Deze gebruikersnaam is al bezet.');
+   tx.set(claim,{uid:u.uid});tx.update(profile,{username:name});
+  });
+  $('usernameFirstDialog').close();showWelcome(name);
+ }catch(e){ $('firstUsernameError').textContent='Opslaan mislukt: '+e.message; }
+ finally{$('firstUsernameSave').disabled=false;}
+};
+
+$('usernameFirstDialog').addEventListener('cancel',e=>{e.preventDefault();$('firstUsernameError').textContent='Kies eerst een gebruikersnaam om verder te gaan.';});
