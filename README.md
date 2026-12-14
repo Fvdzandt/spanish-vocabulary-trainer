@@ -1,15 +1,20 @@
-#### Versie 7.79
-- Het welkomstgedeelte toont nieuwe ontvangen uitdagingen met afzenders en verzonden uitdagingen die nog niet zijn geaccepteerd met de namen van ontvangers.
-- Alleen niet-verlopen uitnodigingen tellen mee.
+#### Versie 7.82
+- Instelling Nooit automatisch doorgaan onder Automatisch doorgaan; bewaart keuze lokaal en voorkomt automatische overgang na antwoorden.
 
-### Nieuw in versie 7.75
+#### Versie 7.82
+- Geselecteerde uitdaging blijft verborgen tot een uitdaging daadwerkelijk wordt geopend.
+
+#### Versie 7.82
+- Vernieuwen wordt bij openen, terugkeren en focus van de uitdagingenpagina automatisch geactiveerd. Cacheversie en scriptverwijzingen zijn bijgewerkt.
+
+### Nieuw in versie 7.82
 - Wedstrijdcode-invoer verwijderd; uitdagingen openen vanuit Mijn uitdagingen.
 - Ranglijst zichtbaar onder Mijn uitdagingen, met uitslagen van volledig gespeelde duels.
 - Gespeelde uitdagingen verborgen zonder scores te verwijderen.
 
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.75  
+**Huidige versie:** 7.82  
 **Bijgewerkt:** 13 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
 
@@ -576,5 +581,5 @@ Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse 
 - Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
 - Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
 
-### Versie 7.75
+### Versie 7.82
 - Verstuurknop hernoemd en bevestigingsvenster na succesvolle verzending.

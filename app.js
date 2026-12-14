@@ -52,18 +52,19 @@ async function answer(ok,button){if(!session||!current||timer)return;timer='savi
 
 // Oefeninstellingen: dezelfde opmaak als Leerniveau, lokaal onthouden.
 (function setupPracticeSettings(){
-  const count=$('limit'),delay=$('autoAdvanceSeconds');
+  const count=$('limit'),delay=$('autoAdvanceSeconds'),disable=$('disableAutoAdvance');
   function clampInput(el,min,max,fallback){const n=Number(el.value);const v=el.value.trim()===''||!Number.isFinite(n)?fallback:Math.max(min,Math.min(max,Math.round(n)));el.value=String(v);return v;}
   try{const v=localStorage.getItem('spaans-v63-question-count')??localStorage.getItem('spaans-v62-question-count');if(v!==null&&v!=='0')count.value=v;}catch(_){}
   try{const v=localStorage.getItem('spaans-v63-auto-advance')??localStorage.getItem('spaans-v62-auto-advance');if(v!==null)delay.value=v;}catch(_){}
   clampInput(count,1,100,10);clampInput(delay,0,10,2);
+    try{disable.checked=localStorage.getItem('spaans-disable-auto-advance')==='true';}catch(_){}
   const countSummary=$('questionCountSummary'),delaySummary=$('autoAdvanceSummary');
-  function updateSummaries(){countSummary.textContent='('+count.value+' vragen)';delaySummary.textContent='('+(delay.value==='0'?'Uit':delay.value+' '+(delay.value==='1'?'seconde':'seconden'))+')';}
+  function updateSummaries(){countSummary.textContent='('+count.value+' vragen)';delaySummary.textContent=disable.checked?'(Uit)': '('+(delay.value==='0'?'Uit':delay.value+' '+(delay.value==='1'?'seconde':'seconden'))+')';delay.disabled=disable.checked;}
   updateSummaries();
   count.addEventListener('confirmed-setting',()=>{const v=clampInput(count,1,100,10);try{localStorage.setItem('spaans-v63-question-count',String(v));}catch(_){}updateSummaries();});
   delay.addEventListener('confirmed-setting',()=>{const v=clampInput(delay,0,10,2);try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}updateSummaries();if(session&&answerReady&&!paused){if(timer&&timer!=='saving')clearTimeout(timer);timer=null;scheduleNext();}});
 })();
-function scheduleNext(){if(!session||paused||!answerReady||!Number.isFinite(Number($('autoAdvanceSeconds').value))||Number($('autoAdvanceSeconds').value)<=0)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=setTimeout(()=>{timer=null;if(session&&!paused&&answerReady){try{next();}catch(e){console.error(e);stop();status('Volgende vraag mislukt: '+e.message);}}},Math.max(0,Math.min(10,Math.round(Number($('autoAdvanceSeconds').value)||0)))*1000);}
+function scheduleNext(){if($('disableAutoAdvance').checked)return;if(!session||paused||!answerReady||!Number.isFinite(Number($('autoAdvanceSeconds').value))||Number($('autoAdvanceSeconds').value)<=0)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=setTimeout(()=>{timer=null;if(session&&!paused&&answerReady){try{next();}catch(e){console.error(e);stop();status('Volgende vraag mislukt: '+e.message);}}},Math.max(0,Math.min(10,Math.round(Number($('autoAdvanceSeconds').value)||0)))*1000);}
 $('pauseQuestion').addEventListener('click',()=>{if(!session)return;paused=!paused;$('pauseQuestion').textContent=paused?'▶ Hervatten':'⏸ Pauze';$('nextQuestion').disabled=!answerReady;if(paused){if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}$('feedback').textContent += ' · Gepauzeerd';}else{if(answerReady)scheduleNext();else $('feedback').textContent='';}});
 
 let dailyStartTimer=null;

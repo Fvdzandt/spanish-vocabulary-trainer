@@ -15,7 +15,7 @@ async function loadUsername(){
 }
 onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
- $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;$('setup').hidden=!u;$('join').hidden=!u;
+ $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;$('setup').hidden=!u;$('join').hidden=true;
  if(u){await loadUsername();void loadDirectory();void loadMyChallenges();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub)challengeUnsub();challengeUnsub=onSnapshot(query(collection(db,'competitions'),where('participantUids','array-contains',u.uid)),()=>{void loadMyChallenges();void loadLeaderboard();});}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
 });
 const norm=s=>String(s||'').trim().toLowerCase();
@@ -62,6 +62,7 @@ $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').va
  }catch(e){msg('Aanmaken mislukt: '+e.message);}finally{button.disabled=false;}
 };
 async function openGame(){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;
+ $('join').hidden=false;
  $('details').textContent=game.title+' · '+game.questions.length+' vragen · '+(finished?'gesloten':'open tot '+new Date(game.expires).toLocaleString('nl-NL'));
  const results=await getDocs(collection(db,'competitions',id,'results'));const entries=results.docs.map(x=>x.data()).sort((a,b)=>b.good-a.good||a.completedAt-b.completedAt);
  $('rank').replaceChildren();$('rank').hidden=true;$('showRanking').hidden=false;$('showRanking').textContent='🏆 Bekijk ranglijst';const heading=document.createElement('h3');heading.textContent='Ranglijst';$('rank').append(heading);if(!entries.length){const empty=document.createElement('p');empty.textContent='Er zijn nog geen resultaten voor deze uitdaging.';$('rank').append(empty);}entries.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+game.questions.length+' goed';$('rank').append(line)});
@@ -144,3 +145,8 @@ $('loadAllScores').addEventListener('click',async()=>{
  }
  $('refreshLeaderboard').addEventListener('click',loadLeaderboard);
 $('refreshMyChallenges').addEventListener('click',loadMyChallenges);
+// Zelfde actie als klikken op Vernieuwen, zodra de pagina zichtbaar is.
+function refreshOnOpen(){if(!user)return;const button=$('refreshMyChallenges');if(button&&!button.disabled)button.click();}
+window.addEventListener('pageshow',refreshOnOpen);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOnOpen();});
+window.addEventListener('focus',refreshOnOpen);
