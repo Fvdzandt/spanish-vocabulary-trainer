@@ -1,4 +1,4 @@
-// v7.85: home-overzicht van ontvangen en verstuurde openstaande uitdagingen.
+// v7.86: home-overzicht van ontvangen en verstuurde openstaande uitdagingen.
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,query,where,onSnapshot,doc,getDoc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';

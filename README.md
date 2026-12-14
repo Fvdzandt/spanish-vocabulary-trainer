@@ -1,32 +1,35 @@
-#### Versie 7.85
+#### Versie 7.86
+- Na het afronden van een oefensessie wordt het oefenpaneel verborgen. Na het sluiten van het felicitatievenster blijft het hoofdmenu zichtbaar zonder oude sessiekaart.
+
+#### Versie 7.86
 - Bij Geselecteerde uitdaging wordt alleen Start mijn test getoond. Oude deelknoppen, informatie en de aparte ranglijstknop zijn verborgen.
 
-#### Versie 7.85
+#### Versie 7.86
 - Uitdagingen worden bij openen eenmalig direct vanaf Firestore-server geladen. Geen tussentijdse lijst uit de lokale cache.
 - De lijst wordt pas getoond als alle statuscontroles klaar zijn; oude resultaten kunnen niet over de nieuwe lijst heen schrijven.
 - Handmatig vernieuwen blijft beschikbaar.
 
-#### Versie 7.85
+#### Versie 7.86
 - Vernieuwen bij openen: wacht op aanmelding en herhaalt een gemiste verversing zodra de huidige ophaalactie klaar is.
 - Een ontoegankelijke oude uitdaging blokkeert nieuwe uitdagingen niet.
 
-#### Versie 7.85
+#### Versie 7.86
 - Instelling Nooit automatisch doorgaan onder Automatisch doorgaan; bewaart keuze lokaal en voorkomt automatische overgang na antwoorden.
 
-#### Versie 7.85
+#### Versie 7.86
 - Geselecteerde uitdaging blijft verborgen tot een uitdaging daadwerkelijk wordt geopend.
 
-#### Versie 7.85
+#### Versie 7.86
 - Vernieuwen wordt bij openen, terugkeren en focus van de uitdagingenpagina automatisch geactiveerd. Cacheversie en scriptverwijzingen zijn bijgewerkt.
 
-### Nieuw in versie 7.85
+### Nieuw in versie 7.86
 - Wedstrijdcode-invoer verwijderd; uitdagingen openen vanuit Mijn uitdagingen.
 - Ranglijst zichtbaar onder Mijn uitdagingen, met uitslagen van volledig gespeelde duels.
 - Gespeelde uitdagingen verborgen zonder scores te verwijderen.
 
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.85  
+**Huidige versie:** 7.86  
 **Bijgewerkt:** 13 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
 
@@ -593,5 +596,5 @@ Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse 
 - Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
 - Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
 
-### Versie 7.85
+### Versie 7.86
 - Verstuurknop hernoemd en bevestigingsvenster na succesvolle verzending.
