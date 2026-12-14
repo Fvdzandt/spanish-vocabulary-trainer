@@ -5,20 +5,22 @@ import {getFirestore,collection,query,where,onSnapshot,doc,getDoc} from 'https:/
 import {firebaseConfig} from './firebase-config.js';
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const badge=document.getElementById('newChallengeBadge'),link=document.getElementById('homeCompetitionLink');
+const activeCount=document.getElementById('activeChallengeCount');
 const panel=document.getElementById('challengeHomeSummary'),incoming=document.getElementById('incomingChallengeSummary'),outgoing=document.getElementById('outgoingChallengeSummary'),errorBox=document.getElementById('challengeSummaryError');
 let unsubscribe=null,generation=0,sequence=0,lastSnapshot=null,lastUid=null;
 function label(names){return names.length?names.join(', '):'geen';}
-function render(received,sent){
+function render(received,sent,active){
+ if(activeCount)activeCount.textContent=`${active} actieve uitdaging${active===1?'':'en'}`;
  if(panel)panel.hidden=false;
  if(incoming)incoming.textContent=`📩 ${received.length} nieuwe uitdaging${received.length===1?'':'en'} van: ${label(received)}`;
  if(outgoing)outgoing.textContent=`⏳ ${sent.length} verstuurde uitdaging${sent.length===1?'':'en'} nog niet geaccepteerd door: ${label(sent)}`;
- if(badge){const total=received.length+sent.length;badge.hidden=!total;badge.textContent=total?`${total} openstaand`:'';}
+ if(badge){const total=received.length+sent.length;badge.hidden=!total;badge.textContent=total?`${total} openstaand`:'';badge.classList.toggle('has-open-challenges',total>0);}
  if(link)link.setAttribute('aria-label',`Uitdaging met medegebruikers: ${received.length} ontvangen en ${sent.length} verzonden openstaande uitdagingen`);
  if(errorBox)errorBox.textContent='';
 }
-function reset(){if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';}}
+function reset(){if(activeCount)activeCount.textContent='Uitdagingen laden…';if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';}}
 async function update(snapshot,uid){
- const seq=++sequence,token=generation,now=Date.now(),received=[],sent=[];
+ const seq=++sequence,token=generation,now=Date.now(),received=[],sent=[];let active=0;
  try{
   await Promise.all(snapshot.docs.map(async item=>{
    const d=item.data();if(d.schemaVersion!==2||!Array.isArray(d.participantUids)||d.participantUids.length!==2||!d.participantUids.includes(uid)||Number(d.expires)<=now)return;
@@ -26,14 +28,15 @@ async function update(snapshot,uid){
    const name=String(d.participantNames?.[owner?otherIndex:0]||'Onbekende speler');
    const invitedUid=d.participantUids.find(id=>id!==d.ownerUid);
    if(!invitedUid)return;
+   active++;
    const response=await getDoc(doc(db,'competitions',item.id,'responses',invitedUid));
    if(response.exists())return;
    if(owner){sent.push(name);return;}
    const result=await getDoc(doc(db,'competitions',item.id,'results',uid));
    if(!result.exists())received.push(name);
   }));
-  if(token===generation&&seq===sequence)render(received,sent);
- }catch(e){if(token===generation&&seq===sequence){if(errorBox){panel.hidden=false;errorBox.textContent='Uitdagingstatus tijdelijk niet beschikbaar.';}console.warn('Uitdagingstatus:',e);}}
+  if(token===generation&&seq===sequence)render(received,sent,active);
+ }catch(e){if(token===generation&&seq===sequence){if(panel)panel.hidden=false;if(activeCount)activeCount.textContent='Status niet beschikbaar';if(errorBox)errorBox.textContent='Uitdagingstatus tijdelijk niet beschikbaar.';console.warn('Uitdagingstatus:',e);}}
 }
 onAuthStateChanged(auth,user=>{
  generation++;sequence++;if(unsubscribe){unsubscribe();unsubscribe=null;}reset();lastSnapshot=null;lastUid=user?.uid||null;if(!user)return;
