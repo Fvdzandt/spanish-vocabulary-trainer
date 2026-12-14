@@ -1,0 +1,7 @@
+VERSIE 7.71 - INSTALLATIE EN TEST
+1. Maak een back-up van de bestaande GitHub Pages-bestanden en Firestore-regels.
+2. Publiceer de inhoud van fire2_v7.71.txt onder Firebase > Firestore Database > Rules.
+3. Upload de appbestanden naar GitHub Pages (fire2_v7.71.txt en firestore.rules niet als webpagina nodig).
+4. Vernieuw de app en controleer eerst met twee testaccounts: gebruikersdropdown, uitnodiging, accepteren, beide scores, ranglijst.
+5. Controleer de Firebase-regels in de emulator of Rules Playground voordat je ze publiceert.
+LET OP: de Firestore-integratie is hier niet live getest.

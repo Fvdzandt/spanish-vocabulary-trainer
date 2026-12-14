@@ -44,3 +44,7 @@ Buiten een oefensessie kun je een Nederlands of Spaans woord of een zin invoeren
 - Controleer je internetverbinding als woorden of resultaten niet laden.
 - Controleer je geluid en microfoontoestemming als luisteren of spreken niet werkt.
 - Gebruik bij voorkeur een recente browser op je telefoon, tablet of computer.
+
+
+## Uitdagingen met medegebruikers (v7.71)
+Kies in Uitdaging met medegebruikers een tegenstander uit de lijst, selecteer 10, 20 of 50 vragen en klik op Uitdagen. De ander ziet de uitnodiging in Mijn uitdagingen en kiest Accepteren of Weigeren. Na acceptatie start de test met Open uitdaging. De ranglijst telt alleen duels waarvoor beide scores beschikbaar zijn.

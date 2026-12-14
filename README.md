@@ -1,8 +1,14 @@
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.70  
+**Huidige versie:** 7.71  
 **Bijgewerkt:** 13 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
+
+## Nieuw in versie 7.71
+
+- Tegenstander kiezen uit gebruikersnamen; uitnodiging ontvangen in de app.
+- Accepteren of weigeren; eenvoudige ranglijst voor afgeronde duels.
+- Nieuwe Firestore-regels nodig.
 
 ## Nieuw in versie 7.70
 

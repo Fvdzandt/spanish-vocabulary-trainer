@@ -1,8 +1,8 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,collection,getDocs,runTransaction,query,where} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,collection,getDocs,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,answered=false,username='';
+const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,answered=false,username='',directory=new Map(),challengeUnsub=null;
 const msg=t=>$('status').textContent=t;
 $('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg(e.message));
 const cleanName=v=>String(v||'').trim().toLowerCase();
@@ -16,24 +16,36 @@ async function loadUsername(){
 onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
  $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;$('setup').hidden=!u;$('join').hidden=!u;
- if(u){await loadUsername();void loadMyChallenges();}else{username='';$('myChallengesList').replaceChildren();}
+ if(u){await loadUsername();void loadDirectory();void loadMyChallenges();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub)challengeUnsub();challengeUnsub=onSnapshot(query(collection(db,'competitions'),where('participantUids','array-contains',u.uid)),()=>{void loadMyChallenges();void loadLeaderboard();});}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
 });
 const norm=s=>String(s||'').trim().toLowerCase();
 const shuffle=a=>a.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.x);
-$('create').onclick=async()=>{if(!user)return;try{
- const emails=[...new Set($('invitees').value.split(',').map(norm).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))];if(!emails.length)throw Error('Vul minimaal één geldig e-mailadres in.');if(emails.length>10)throw Error('Maximaal tien deelnemers.');
- const ids=(await getDocs(collection(db,'vocabulary'))).docs.map(x=>({id:x.id,...x.data()})).filter(w=>w.nl&&w.es);
- if(ids.length<50)throw Error('Er zijn te weinig woorden beschikbaar.');
- const count=Number($('count').value),chosen=shuffle(ids).slice(0,count),questions=chosen.map(w=>{const others=shuffle(ids.filter(x=>x.cat===w.cat&&norm(x.es)!==norm(w.es))).slice(0,3);return {q:w.nl,options:shuffle([w.es,...others.map(x=>x.es)]),correct:w.es};});
- const ref=doc(collection(db,'competitions'));gameId=ref.id;const expires=Date.now()+48*3600*1000;
- await setDoc(ref,{title:$('title').value.trim().slice(0,60)||'Spaanse uitdaging',ownerUid:user.uid,ownerEmail:norm(user.email),emails:[norm(user.email),...emails],createdAt:Date.now(),expires,questions});
- $('code').value=gameId;msg('Uitdaging aangemaakt. Deel de code via Kopieer uitnodiging.');await openGame();
- }catch(e){msg('Aanmaken mislukt: '+e.message)}};
+async function loadDirectory(){
+ const select=$('opponent');select.replaceChildren(new Option('Kies een gebruiker',''));
+ if(!user)return;
+ try{const snap=await getDocs(collection(db,'usernames'));directory=new Map();
+ for(const item of snap.docs){const uid=item.data().uid;if(!uid||uid===user.uid)continue;
+ const name=item.id;directory.set(uid,name);select.add(new Option(name,uid));}
+ if(!directory.size)msg('Er zijn nog geen andere geregistreerde gebruikers.');
+ }catch(e){msg('Gebruikers ophalen mislukt: '+e.message);}
+}
+$('reloadUsers').onclick=loadDirectory;
+$('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').value;
+ if(!opponentUid||opponentUid===user.uid){msg('Kies eerst een andere gebruiker.');return;}
+ const button=$('create');button.disabled=true;
+ try{const ids=(await getDocs(collection(db,'vocabulary'))).docs.map(x=>({id:x.id,...x.data()})).filter(w=>w.nl&&w.es);
+ const count=Number($('count').value);if(ids.length<count)throw Error('Te weinig woorden beschikbaar.');
+ const chosen=shuffle(ids).slice(0,count),questions=chosen.map(w=>{const others=shuffle(ids.filter(x=>x.cat===w.cat&&norm(x.es)!==norm(w.es))).slice(0,3);return {q:w.nl,options:shuffle([w.es,...others.map(x=>x.es)]),correct:w.es};});
+ const ref=doc(collection(db,'competitions'));const now=Date.now();
+ await setDoc(ref,{schemaVersion:2,title:$('title').value.trim().slice(0,60)||'Spaanse uitdaging',ownerUid:user.uid,participantUids:[user.uid,opponentUid],participantNames:[username||'Speler',directory.get(opponentUid)||'Speler'],createdAt:now,expires:now+48*3600*1000,questions});
+ $('code').value=ref.id;msg('Uitdaging verzonden binnen de app.');await openGame();await loadMyChallenges();
+ }catch(e){msg('Aanmaken mislukt: '+e.message);}finally{button.disabled=false;}
+};
 async function openGame(){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;
  $('details').textContent=game.title+' · '+game.questions.length+' vragen · '+(finished?'gesloten':'open tot '+new Date(game.expires).toLocaleString('nl-NL'));
  const results=await getDocs(collection(db,'competitions',id,'results'));const entries=results.docs.map(x=>x.data()).sort((a,b)=>b.good-a.good||a.completedAt-b.completedAt);
  $('rank').replaceChildren();$('rank').hidden=true;$('showRanking').hidden=false;$('showRanking').textContent='🏆 Bekijk ranglijst';const heading=document.createElement('h3');heading.textContent='Ranglijst';$('rank').append(heading);if(!entries.length){const empty=document.createElement('p');empty.textContent='Er zijn nog geen resultaten voor deze uitdaging.';$('rank').append(empty);}entries.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+game.questions.length+' goed';$('rank').append(line)});
- $('play').hidden=finished||results.docs.some(x=>x.id===user.uid);$('copy').hidden=false;$('shareWhatsapp').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
+ let accepted=true;if(game.schemaVersion===2&&game.ownerUid!==user.uid){const reply=await getDoc(doc(db,'competitions',id,'responses',user.uid));accepted=reply.data()?.status==='accepted';} $('play').hidden=finished||!accepted||results.docs.some(x=>x.id===user.uid);$('copy').hidden=false;$('shareWhatsapp').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
 $('load').onclick=openGame;
 $('showRanking').onclick=()=>{if(!game||!gameId){msg('Open eerst een uitdaging met de wedstrijdcode.');return;}const el=$('rank');el.hidden=!el.hidden;$('showRanking').textContent=el.hidden?'🏆 Bekijk ranglijst':'🏆 Verberg ranglijst';};
 const invitationText=()=> 'Doe mee aan mijn Spaanse uitdaging! Open '+new URL('competition.html',location.href).href+' en vul wedstrijdcode '+gameId+' in. Log in met het uitgenodigde Google-account.';
@@ -70,41 +82,42 @@ $('loadAllScores').addEventListener('click',async()=>{
 });
 
 
-async function loadMyChallenges(){
- const current=user,button=$('refreshMyChallenges'),box=$('myChallengesList'),status=$('myChallengesStatus');
- if(!current)return;
- button.disabled=true;box.replaceChildren();status.textContent='Uitdagingen ophalen...';
- try{
-  // Firestore Rules require an array-contains query, not an unrestricted list.
-  const games=await getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(current.email))));
-  if(user?.uid!==current.uid)return;
-  const items=games.docs.sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
-  if(!items.length){status.textContent='Je hebt nog geen uitdagingen gemaakt of ontvangen.';return;}
-  let count=0;
-  for(const item of items){
-   const data=item.data(),rows=await getDocs(collection(db,'competitions',item.id,'results'));
-   if(user?.uid!==current.uid)return;
-   const mine=rows.docs.some(x=>x.id===current.uid),owner=data.ownerUid===current.uid;
-   const ownerDone=rows.docs.some(x=>x.id===data.ownerUid),expired=Date.now()>data.expires;
-   const total=Array.isArray(data.emails)?data.emails.length:0;
-   const done=rows.size;
-   let state;
-   if(expired)state='Gesloten'+(mine?' · Jij hebt gespeeld':' · Niet gespeeld');
-   else if(done>=total&&total>0)state='Klaar · Alle deelnemers hebben gespeeld';
-   else if(!mine)state='Open voor mij · Jij kunt nog spelen';
-   else if(owner&&!ownerDone)state='Open voor uitdager';
-   else state='Door jou afgerond · Wacht op '+(total-done)+' deelnemer(s)';
-   const card=document.createElement('div');card.className='challenge-row';
-   const title=document.createElement('strong');title.textContent=data.title||'Spaanse uitdaging';card.append(title);
-   const meta=document.createElement('p');meta.textContent=(owner?'Door jou gemaakt':'Uitgenodigd')+' · '+(data.questions?.length||0)+' vragen · '+done+'/'+total+' gespeeld';card.append(meta);
-   const badge=document.createElement('p');badge.className='challenge-state';badge.textContent=state;card.append(badge);
-   const until=document.createElement('small');until.textContent='Sluit: '+new Date(data.expires).toLocaleString('nl-NL');card.append(until);
-   const open=document.createElement('button');open.type='button';open.textContent='Open uitdaging';
-   open.addEventListener('click',()=>{$('code').value=item.id;void openGame();$('join').scrollIntoView({behavior:'smooth',block:'start'});});
-   card.append(document.createElement('br'),open);box.append(card);count++;
-  }
-  status.textContent=count+' uitdagingen gevonden.';
- }catch(e){status.textContent='Ophalen mislukt: '+e.message+' Controleer de Firestore-listregels.';}
+  async function loadMyChallenges(){
+ const current=user,button=$('refreshMyChallenges'),box=$('myChallengesList'),status=$('myChallengesStatus');if(!current)return;
+ button.disabled=true;box.replaceChildren();status.textContent='Uitdagingen ophalen…';
+ try{const [modern,legacy]=await Promise.all([
+ getDocs(query(collection(db,'competitions'),where('participantUids','array-contains',current.uid))),
+ getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(current.email))))]);
+ if(user?.uid!==current.uid)return;
+ const map=new Map([...legacy.docs,...modern.docs].map(x=>[x.id,x]));
+ const items=[...map.values()].sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
+ if(!items.length){status.textContent='Nog geen uitdagingen.';return;}
+ for(const item of items){const data=item.data(),modernGame=data.schemaVersion===2,owner=data.ownerUid===current.uid;
+ const results=await getDocs(collection(db,'competitions',item.id,'results'));
+ let reply='accepted';if(modernGame&&!owner){const docSnap=await getDoc(doc(db,'competitions',item.id,'responses',current.uid));reply=docSnap.data()?.status||'pending';}
+ const expired=Date.now()>data.expires,card=document.createElement('div');card.className='challenge-row';
+ const heading=document.createElement('strong');heading.textContent=data.title||'Spaanse uitdaging';card.append(heading);
+ const meta=document.createElement('p');meta.textContent=(owner?'Door jou gemaakt':'Uitgenodigd')+' · '+(data.questions?.length||0)+' vragen';card.append(meta);
+ const state=document.createElement('p');state.className='challenge-state';state.textContent=expired?'Gesloten':reply==='pending'?'Nieuwe uitnodiging':reply==='declined'?'Geweigerd':results.docs.some(x=>x.id===current.uid)?'Gespeeld':'Klaar om te spelen';card.append(state);
+ if(modernGame&&!owner&&reply==='pending'&&!expired){for(const [label,value] of [['Accepteren','accepted'],['Weigeren','declined']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.addEventListener('click',async()=>{try{await setDoc(doc(db,'competitions',item.id,'responses',current.uid),{uid:current.uid,status:value,respondedAt:Date.now()});await loadMyChallenges();}catch(e){status.textContent='Reactie mislukt: '+e.message;}});card.append(btn);}}
+ if(reply==='accepted'&&!expired||owner){const open=document.createElement('button');open.type='button';open.textContent='Open uitdaging';open.addEventListener('click',()=>{$('code').value=item.id;void openGame();$('join').scrollIntoView({behavior:'smooth',block:'start'});});card.append(open);}
+ box.append(card);
+ }
+ status.textContent=items.length+' uitdagingen.';
+ }catch(e){status.textContent='Uitdagingen ophalen mislukt: '+e.message;}
  finally{button.disabled=false;}
-}
+ }
+ async function loadLeaderboard(){const box=$('leaderboardRows');box.replaceChildren();if(!user)return;
+ try{const [modern,legacy]=await Promise.all([getDocs(query(collection(db,'competitions'),where('participantUids','array-contains',user.uid))),getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(user.email))))]);
+ const games=new Map([...legacy.docs,...modern.docs].map(x=>[x.id,x]));const totals=new Map();
+ for(const item of games.values()){const data=item.data(),rows=await getDocs(collection(db,'competitions',item.id,'results'));const members=data.schemaVersion===2?data.participantUids:null;
+ if(members&&members.length===2){const a=rows.docs.find(x=>x.id===members[0]),b=rows.docs.find(x=>x.id===members[1]);if(!a||!b)continue;
+ for(const [self,other,idx] of [[a,b,0],[b,a,1]]){const id=self.id,name=data.participantNames?.[idx]||self.data().username||'Speler';const score=totals.get(id)||{name,w:0,d:0,l:0};if(self.data().good>other.data().good)score.w++;else if(self.data().good===other.data().good)score.d++;else score.l++;totals.set(id,score);}}
+ }
+ if(!totals.size){box.textContent='Nog geen volledig gespeelde uitdagingen.';return;}
+ const table=document.createElement('table'),thead=document.createElement('thead'),head=document.createElement('tr');for(const name of ['Gebruiker','Gewonnen','Gelijk','Verloren']){const th=document.createElement('th');th.textContent=name;head.append(th);}thead.append(head);table.append(thead);const tbody=document.createElement('tbody');
+ for(const score of [...totals.values()].sort((a,b)=>b.w-a.w||b.d-a.d)){const tr=document.createElement('tr');for(const value of [score.name,score.w,score.d,score.l]){const td=document.createElement('td');td.textContent=value;tr.append(td);}tbody.append(tr);}table.append(tbody);box.append(table);
+ }catch(e){box.textContent='Ranglijst ophalen mislukt: '+e.message;}
+ }
+ $('refreshLeaderboard').addEventListener('click',loadLeaderboard);
 $('refreshMyChallenges').addEventListener('click',loadMyChallenges);
