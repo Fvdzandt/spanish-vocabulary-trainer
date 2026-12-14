@@ -115,6 +115,8 @@ $('loadAllScores').addEventListener('click',async()=>{
  let visibleCount=0;
  for(const item of items){const data=item.data(),modernGame=data.schemaVersion===2,owner=data.ownerUid===current.uid;
  const results=await getDocs(collection(db,'competitions',item.id,'results'));
+ // Alleen uitdagingen tonen waarvoor de huidige gebruiker nog geen resultaat heeft.
+ if(results.docs.some(result=>result.id===current.uid))continue;
  let reply='accepted';if(modernGame&&!owner){const docSnap=await getDoc(doc(db,'competitions',item.id,'responses',current.uid));reply=docSnap.data()?.status||'pending';}
  const expired=Date.now()>data.expires,card=document.createElement('div');card.className='challenge-row';
  const heading=document.createElement('strong');heading.textContent=data.title||'Spaanse uitdaging';card.append(heading);
