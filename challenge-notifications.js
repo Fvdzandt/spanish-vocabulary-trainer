@@ -1,4 +1,4 @@
-// v7.86: home-overzicht van ontvangen en verstuurde openstaande uitdagingen.
+// v7.88: home-overzicht van ontvangen en verstuurde openstaande uitdagingen.
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,query,where,onSnapshot,doc,getDoc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
@@ -12,8 +12,8 @@ function render(received,sent){
  if(panel)panel.hidden=false;
  if(incoming)incoming.textContent=`📩 ${received.length} nieuwe uitdaging${received.length===1?'':'en'} van: ${label(received)}`;
  if(outgoing)outgoing.textContent=`⏳ ${sent.length} verstuurde uitdaging${sent.length===1?'':'en'} nog niet geaccepteerd door: ${label(sent)}`;
- if(badge){badge.hidden=!received.length;badge.textContent=received.length?`${received.length} nieuw${received.length===1?'':'e'}`:'';}
- if(link)link.setAttribute('aria-label',`Uitdaging met medegebruikers, ${received.length} nieuwe uitnodigingen`);
+ if(badge){const total=received.length+sent.length;badge.hidden=!total;badge.textContent=total?`${total} openstaand`:'';}
+ if(link)link.setAttribute('aria-label',`Uitdaging met medegebruikers: ${received.length} ontvangen en ${sent.length} verzonden openstaande uitdagingen`);
  if(errorBox)errorBox.textContent='';
 }
 function reset(){if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';}}
