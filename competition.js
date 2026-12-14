@@ -16,7 +16,7 @@ async function loadUsername(){
 onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
  $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;$('setup').hidden=!u;$('join').hidden=true;
- if(u){await loadUsername();void loadDirectory();void loadMyChallenges();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub)challengeUnsub();challengeUnsub=onSnapshot(query(collection(db,'competitions'),where('participantUids','array-contains',u.uid)),()=>{void loadMyChallenges();void loadLeaderboard();});}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
+ if(u){await loadUsername();void loadDirectory();refreshOnOpen();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub)challengeUnsub();challengeUnsub=onSnapshot(query(collection(db,'competitions'),where('participantUids','array-contains',u.uid)),()=>{void loadMyChallenges();void loadLeaderboard();});}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
 });
 const norm=s=>String(s||'').trim().toLowerCase();
 const shuffle=a=>a.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.x);
@@ -59,7 +59,7 @@ $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').va
   msg('Uitdaging verzonden binnen de app.');
   showChallengeSentConfirmation(directory.get(opponentUid)||'je tegenstander',count);
   try{await openGame();await loadMyChallenges();}catch(refreshError){console.warn('Uitdaging verzonden, maar vernieuwen mislukt:',refreshError);}
- }catch(e){msg('Aanmaken mislukt: '+e.message);}finally{button.disabled=false;}
+ }catch(e){msg('Aanmaken mislukt: '+e.message);}finally{button.disabled=false;if(refreshPending){refreshPending=false;queueMicrotask(refreshOnOpen);}}
 };
 async function openGame(){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;
  $('join').hidden=false;
@@ -99,7 +99,7 @@ $('loadAllScores').addEventListener('click',async()=>{
   }
   status.textContent=items.length+' uitdagingen, '+total+' resultaten.';
  }catch(e){status.textContent='Ophalen mislukt: '+e.message;}
- finally{button.disabled=false;}
+ finally{button.disabled=false;if(refreshPending){refreshPending=false;queueMicrotask(refreshOnOpen);}}
 });
 
 
@@ -108,7 +108,7 @@ $('loadAllScores').addEventListener('click',async()=>{
  button.disabled=true;box.replaceChildren();status.textContent='Uitdagingen ophalen…';
  try{const [modern,legacy]=await Promise.all([
  getDocs(query(collection(db,'competitions'),where('participantUids','array-contains',current.uid))),
- getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(current.email))))]);
+ getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(current.email)))).catch(e=>{console.warn('Oude uitdagingen niet beschikbaar:',e);return {docs:[]};})]);
  if(user?.uid!==current.uid)return;
  const map=new Map([...legacy.docs,...modern.docs].map(x=>[x.id,x]));
  const items=[...map.values()].sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
@@ -129,7 +129,7 @@ $('loadAllScores').addEventListener('click',async()=>{
  }
  status.textContent=visibleCount?visibleCount+' openstaande uitdagingen.':'Geen openstaande uitdagingen.';
  }catch(e){status.textContent='Uitdagingen ophalen mislukt: '+e.message;}
- finally{button.disabled=false;}
+ finally{button.disabled=false;if(refreshPending){refreshPending=false;queueMicrotask(refreshOnOpen);}}
  }
  async function loadLeaderboard(){const box=$('leaderboardRows');box.replaceChildren();if(!user)return;
  try{const [modern,legacy]=await Promise.all([getDocs(query(collection(db,'competitions'),where('participantUids','array-contains',user.uid))),getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(user.email))))]);
@@ -146,7 +146,8 @@ $('loadAllScores').addEventListener('click',async()=>{
  $('refreshLeaderboard').addEventListener('click',loadLeaderboard);
 $('refreshMyChallenges').addEventListener('click',loadMyChallenges);
 // Zelfde actie als klikken op Vernieuwen, zodra de pagina zichtbaar is.
-function refreshOnOpen(){if(!user)return;const button=$('refreshMyChallenges');if(button&&!button.disabled)button.click();}
+function refreshOnOpen(){if(!user)return; if($('refreshMyChallenges').disabled){refreshPending=true;return;} $('refreshMyChallenges').click();}
+let refreshPending=false;
 window.addEventListener('pageshow',refreshOnOpen);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOnOpen();});
 window.addEventListener('focus',refreshOnOpen);
