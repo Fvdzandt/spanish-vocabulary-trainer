@@ -1,6 +1,6 @@
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.71  
+**Huidige versie:** 7.72  
 **Bijgewerkt:** 13 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
 
@@ -44,7 +44,7 @@
 - **Leerniveau:** alle niveaus, nieuw, oefenen, beheerst en vandaag herhalen.
 - **Dagelijkse uitdaging:** tien vragen, met een korte startvertraging.
 - **Oefen mijn fouten:** herhaal eerder fout beantwoorde woorden.
-- **Uitdagingen met anderen:** uitnodigingen, wedstrijdcodes, resultaten en ranglijsten.
+- **Uitdagingen met anderen:** kies een tegenstander uit de gebruikerslijst, verstuur een uitdaging, ontvang een bevestiging en bekijk uitnodigingen en de ranglijst in de app.
 - **Mijn statistieken:** bekijk voortgang en persoonlijke leerresultaten vanuit de startpagina of Instellingen.
 - **Instellingen:** oefenopties, gebruikersnaam, thema, taal, uitspraak en onderhoud.
 - **Meertaligheid:** Nederlandse, Engelse en Spaanse interface, handleiding en informatie over de app. De Spaanse leerinhoud blijft ongewijzigd.
@@ -566,3 +566,6 @@ Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse 
 - Uitspraak oefenen na een antwoord via browser-spraakherkenning (microfoontoestemming vereist; niet alle browsers ondersteunen dit). De herkenning beoordeelt woorden, niet uitspraakkwaliteit.
 - Voorbeeldzinnen voor 30 geselecteerde A1-woorden met vertaling en afspeelknop. Geen zin bij andere woorden, zodat geen onjuiste automatisch gegenereerde voorbeelden worden getoond.
 - Geen wijzigingen aan Firestore-regels of Google Sheets vereist boven op versie 6.21.
+
+### Versie 7.72
+- Verstuurknop hernoemd en bevestigingsvenster na succesvolle verzending.

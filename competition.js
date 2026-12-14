@@ -30,6 +30,23 @@ async function loadDirectory(){
  }catch(e){msg('Gebruikers ophalen mislukt: '+e.message);}
 }
 $('reloadUsers').onclick=loadDirectory;
+
+const sentDialog=$('challengeSentDialog');
+$('challengeSentClose').addEventListener('click',()=>{if(sentDialog.open)sentDialog.close();});
+function showChallengeSentConfirmation(opponentName,questionCount){
+ const lang=localStorage.getItem('spaans-a1-ui-language')||'nl';
+ const labels={
+ nl:{title:'Uitdaging verstuurd!',message:`Je hebt ${opponentName} uitgedaagd voor ${questionCount} Spaanse vragen. De uitnodiging staat nu bij Mijn uitdagingen en kan worden geaccepteerd of geweigerd.`,close:'OK'},
+ en:{title:'Challenge sent!',message:`You challenged ${opponentName} to ${questionCount} Spanish questions. The invitation is now available in My challenges, where it can be accepted or declined.`,close:'OK'},
+ es:{title:'¡Desafío enviado!',message:`Has desafiado a ${opponentName} a responder ${questionCount} preguntas de español. La invitación está disponible en Mis desafíos y puede aceptarse o rechazarse.`,close:'Aceptar'}
+ };
+ const text=labels[lang]||labels.nl;
+ $('challengeSentTitle').textContent=text.title;
+ $('challengeSentMessage').textContent=text.message;
+ $('challengeSentClose').textContent=text.close;
+ if(!sentDialog.open)sentDialog.showModal();
+}
+
 $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').value;
  if(!opponentUid||opponentUid===user.uid){msg('Kies eerst een andere gebruiker.');return;}
  const button=$('create');button.disabled=true;
@@ -38,7 +55,10 @@ $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').va
  const chosen=shuffle(ids).slice(0,count),questions=chosen.map(w=>{const others=shuffle(ids.filter(x=>x.cat===w.cat&&norm(x.es)!==norm(w.es))).slice(0,3);return {q:w.nl,options:shuffle([w.es,...others.map(x=>x.es)]),correct:w.es};});
  const ref=doc(collection(db,'competitions'));const now=Date.now();
  await setDoc(ref,{schemaVersion:2,title:$('title').value.trim().slice(0,60)||'Spaanse uitdaging',ownerUid:user.uid,participantUids:[user.uid,opponentUid],participantNames:[username||'Speler',directory.get(opponentUid)||'Speler'],createdAt:now,expires:now+48*3600*1000,questions});
- $('code').value=ref.id;msg('Uitdaging verzonden binnen de app.');await openGame();await loadMyChallenges();
+ $('code').value=ref.id;
+  msg('Uitdaging verzonden binnen de app.');
+  showChallengeSentConfirmation(directory.get(opponentUid)||'je tegenstander',count);
+  try{await openGame();await loadMyChallenges();}catch(refreshError){console.warn('Uitdaging verzonden, maar vernieuwen mislukt:',refreshError);}
  }catch(e){msg('Aanmaken mislukt: '+e.message);}finally{button.disabled=false;}
 };
 async function openGame(){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;

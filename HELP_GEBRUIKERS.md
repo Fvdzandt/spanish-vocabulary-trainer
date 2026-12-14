@@ -3,7 +3,7 @@
 ## 1. Beginnen
 1. Log in met je Google-account waarvoor je toegang hebt.
 2. Kies een oefenmodus op de hoofdpagina.
-3. Druk op **Start oefensessie**.
+3. Druk op **Oefenen**.
 4. Lees de vraag en geef je antwoord. Je ziet meteen of het goed is.
 
 ## 2. Oefenmodi
@@ -48,3 +48,14 @@ Buiten een oefensessie kun je een Nederlands of Spaans woord of een zin invoeren
 
 ## Uitdagingen met medegebruikers (v7.71)
 Kies in Uitdaging met medegebruikers een tegenstander uit de lijst, selecteer 10, 20 of 50 vragen en klik op Uitdagen. De ander ziet de uitnodiging in Mijn uitdagingen en kiest Accepteren of Weigeren. Na acceptatie start de test met Open uitdaging. De ranglijst telt alleen duels waarvoor beide scores beschikbaar zijn.
+### Uitdagingen met medegebruikers (v7.72)
+
+1. Open **Uitdaging met medegebruikers**.
+2. Kies een geregistreerde tegenstander uit de lijst.
+3. Kies **10, 20 of 50 vragen** en druk op **🏆 Verstuur uitdaging**.
+4. Na een succesvolle verzending verschijnt een bevestigingsvenster met beker, naam van de tegenstander en aantal vragen. Bij een fout verschijnt geen succesmelding.
+5. De uitgenodigde gebruiker ziet de uitnodiging bij **Mijn uitdagingen** en kan **Accepteren** of **Weigeren**.
+6. Na acceptatie opent de gebruiker de uitdaging en speelt dezelfde vragen.
+7. De ranglijst telt alleen volledig gespeelde duels en toont **Gewonnen, Gelijk en Verloren** per gebruiker.
+
+De uitnodiging wordt binnen de app afgeleverd. Handmatig e-mailadressen invoeren of wedstrijdcodes delen is niet nodig voor nieuwe uitdagingen.
