@@ -209,7 +209,7 @@ service cloud.firestore {
       // Voorkom dat de volledige lijst
       // met gebruikersnamen wordt opgehaald.
 
-      allow list: if false;
+      allow list: if active();
 
       // Nieuwe gebruikersnaam reserveren.
 
@@ -368,6 +368,29 @@ service cloud.firestore {
 
         && request.resource.data.expires
           <= request.time.toMillis() + 173100000) || (active() && signed() && request.resource.data.keys().hasOnly(['schemaVersion','title','ownerUid','participantUids','participantNames','createdAt','expires','questions']) && request.resource.data.keys().hasAll(['schemaVersion','title','ownerUid','participantUids','participantNames','createdAt','expires','questions']) && request.resource.data.schemaVersion == 2 && request.resource.data.ownerUid == request.auth.uid && request.resource.data.participantUids is list && request.resource.data.participantUids.size() == 2 && request.resource.data.participantUids[0] == request.auth.uid && request.resource.data.participantUids[1] is string && request.resource.data.participantUids[1] != request.auth.uid && request.resource.data.participantNames is list && request.resource.data.participantNames.size() == 2 && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 60 && request.resource.data.questions is list && request.resource.data.questions.size() in [10,20,50] && request.resource.data.createdAt is int && request.resource.data.createdAt >= request.time.toMillis()-300000 && request.resource.data.createdAt <= request.time.toMillis()+300000 && request.resource.data.expires is int && request.resource.data.expires > request.time.toMillis() && request.resource.data.expires <= request.time.toMillis()+173100000);
+      // Antwoorden op uitnodigingen (schema v2).
+      match /responses/{uid} {
+        function v2Member() {
+          return active() && competitionExists()
+            && competitionData().get('schemaVersion', 0) == 2
+            && request.auth.uid in competitionData().participantUids;
+        }
+        allow get: if owner() || v2Member();
+        allow list: if false;
+        allow create: if v2Member()
+          && request.auth.uid == uid
+          && competitionData().ownerUid != uid
+          && request.time.toMillis() <= competitionData().expires
+          && request.resource.data.keys().hasOnly(['uid','status','respondedAt'])
+          && request.resource.data.keys().hasAll(['uid','status','respondedAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.status in ['accepted','declined']
+          && request.resource.data.respondedAt is int
+          && request.resource.data.respondedAt >= request.time.toMillis() - 300000
+          && request.resource.data.respondedAt <= request.time.toMillis() + 300000;
+        allow update, delete: if false;
+      }
+
       // ========================================
       // WEDSTRIJDRESULTATEN EN RANGLIJSTEN
       // ========================================
@@ -387,7 +410,11 @@ service cloud.firestore {
         // Iedere deelnemer mag zijn eigen
         // resultaat eenmaal opslaan.
 
-        allow create: if participant()
+        allow create: if (participant() ||
+          (active() && competitionExists()
+           && competitionData().get('schemaVersion',0) == 2
+           && request.auth.uid == uid
+           && uid in competitionData().participantUids))
 
           && request.time.toMillis()
             <= competitionData().expires
