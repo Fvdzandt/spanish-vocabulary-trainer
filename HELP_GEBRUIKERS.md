@@ -48,7 +48,7 @@ Buiten een oefensessie kun je een Nederlands of Spaans woord of een zin invoeren
 
 ## Uitdagingen met medegebruikers (v7.71)
 Kies in Uitdaging met medegebruikers een tegenstander uit de lijst, selecteer 10, 20 of 50 vragen en klik op Uitdagen. De ander ziet de uitnodiging in Mijn uitdagingen en kiest Accepteren of Weigeren. Na acceptatie start de test met Open uitdaging. De ranglijst telt alleen duels waarvoor beide scores beschikbaar zijn.
-### Uitdagingen met medegebruikers (v7.72)
+### Uitdagingen met medegebruikers (v7.74)
 
 1. Open **Uitdaging met medegebruikers**.
 2. Kies een geregistreerde tegenstander uit de lijst.
@@ -59,3 +59,6 @@ Kies in Uitdaging met medegebruikers een tegenstander uit de lijst, selecteer 10
 7. De ranglijst telt alleen volledig gespeelde duels en toont **Gewonnen, Gelijk en Verloren** per gebruiker.
 
 De uitnodiging wordt binnen de app afgeleverd. Handmatig e-mailadressen invoeren of wedstrijdcodes delen is niet nodig voor nieuwe uitdagingen.
+
+### Uitdagingen (v7.74)
+Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De ranglijst staat op de uitdagingenpagina en telt alleen volledig gespeelde duels.

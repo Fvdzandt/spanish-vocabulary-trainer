@@ -112,6 +112,7 @@ $('loadAllScores').addEventListener('click',async()=>{
  const map=new Map([...legacy.docs,...modern.docs].map(x=>[x.id,x]));
  const items=[...map.values()].sort((a,b)=>(b.data().createdAt||0)-(a.data().createdAt||0));
  if(!items.length){status.textContent='Nog geen uitdagingen.';return;}
+ let visibleCount=0;
  for(const item of items){const data=item.data(),modernGame=data.schemaVersion===2,owner=data.ownerUid===current.uid;
  const results=await getDocs(collection(db,'competitions',item.id,'results'));
  let reply='accepted';if(modernGame&&!owner){const docSnap=await getDoc(doc(db,'competitions',item.id,'responses',current.uid));reply=docSnap.data()?.status||'pending';}
@@ -120,10 +121,10 @@ $('loadAllScores').addEventListener('click',async()=>{
  const meta=document.createElement('p');meta.textContent=(owner?'Door jou gemaakt':'Uitgenodigd')+' · '+(data.questions?.length||0)+' vragen';card.append(meta);
  const state=document.createElement('p');state.className='challenge-state';state.textContent=expired?'Gesloten':reply==='pending'?'Nieuwe uitnodiging':reply==='declined'?'Geweigerd':results.docs.some(x=>x.id===current.uid)?'Gespeeld':'Klaar om te spelen';card.append(state);
  if(modernGame&&!owner&&reply==='pending'&&!expired){for(const [label,value] of [['Accepteren','accepted'],['Weigeren','declined']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.addEventListener('click',async()=>{try{await setDoc(doc(db,'competitions',item.id,'responses',current.uid),{uid:current.uid,status:value,respondedAt:Date.now()});await loadMyChallenges();}catch(e){status.textContent='Reactie mislukt: '+e.message;}});card.append(btn);}}
- if(reply==='accepted'&&!expired||owner){const open=document.createElement('button');open.type='button';open.textContent='Open uitdaging';open.addEventListener('click',()=>{$('code').value=item.id;void openGame();$('join').scrollIntoView({behavior:'smooth',block:'start'});});card.append(open);}
- box.append(card);
+ if(reply==='accepted'&&!expired||owner){const open=document.createElement('button');open.type='button';open.textContent='Open uitdaging';open.addEventListener('click',()=>{$('code').value=item.id;void openGame();$('join').hidden=false;$('join').scrollIntoView({behavior:'smooth',block:'start'});});card.append(open);}
+ box.append(card);visibleCount++;
  }
- status.textContent=items.length+' uitdagingen.';
+ status.textContent=visibleCount?visibleCount+' openstaande uitdagingen.':'Geen openstaande uitdagingen.';
  }catch(e){status.textContent='Uitdagingen ophalen mislukt: '+e.message;}
  finally{button.disabled=false;}
  }
