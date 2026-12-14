@@ -16,7 +16,7 @@ async function loadUsername(){
 onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
  $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;$('setup').hidden=!u;$('join').hidden=!u;
- if(u){await loadUsername();void loadDirectory();void loadMyChallenges();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub)challengeUnsub();challengeUnsub=onSnapshot(query(collection(db,'competitions'),where('participantUids','array-contains',u.uid)),()=>{void loadMyChallenges();void loadLeaderboard();},e=>console.warn('Live uitdagingen niet beschikbaar:',e));}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
+ if(u){await loadUsername();void loadDirectory();void loadMyChallenges();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub)challengeUnsub();challengeUnsub=onSnapshot(query(collection(db,'competitions'),where('participantUids','array-contains',u.uid)),()=>{void loadMyChallenges();void loadLeaderboard();});}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
 });
 const norm=s=>String(s||'').trim().toLowerCase();
 const shuffle=a=>a.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.x);
