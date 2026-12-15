@@ -67,3 +67,11 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - **Kloktijden:** oefen alle 288 tijden in stappen van vijf minuten.
 - **Jaardagen:** oefen alle 366 kalenderdatums, inclusief 29 februari.
 - De beheerder importeert deze via de gelijknamige tabbladen in het gekoppelde Google Sheets-document.
+
+#### Niveautoetsen A1 en A2 (v7.95)
+- Open op de hoofdpagina **🎓 Niveautoetsen A1 · A2**.
+- Kies **Start A1** of **Start A2**. Elke toets heeft 60 meerkeuzevragen; bij een vraag met twee onderdelen moeten beide antwoorden juist zijn.
+- Met **Opslaan en terug** bewaar je je voortgang en ga je later verder, ook op een ander apparaat zodra je bent ingelogd.
+- Na afloop zie je je score in procenten en de uitslag (geslaagd bij 60% of hoger), plus je eerdere resultaten.
+- Met **Fouten oefenen** herhaal je alleen de vragen die fout waren.
+

@@ -45,8 +45,14 @@
 # Spaanse A1-woordentrainer
 
 **Huidige versie:** 7.95  
-**Bijgewerkt:** 13 december 2026  
+**Bijgewerkt:** 15 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
+
+## Nieuw in versie 7.95
+
+- Niveautoetsen A1 en A2 (tests.html, tests.js, tests-data.json): 60 meerkeuzevragen per niveau met scorepercentage, uitslag (geslaagd vanaf 60%) en Fouten oefenen.
+- Knop **Niveautoetsen A1 · A2** op de hoofdpagina; bestanden toegevoegd aan de PWA-cache.
+- Voortgang per gebruiker in Firestore: users/{uid}/levelTests/progress (zie FIRESTORE_INSTALLATIE_v7.95.md; regels in firestore_level_tests.rules.txt).
 
 ## Nieuw in versie 7.71
 
