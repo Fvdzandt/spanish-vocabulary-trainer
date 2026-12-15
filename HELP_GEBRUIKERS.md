@@ -111,3 +111,11 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - **Groen:** er zijn uitdagingen en alles is geaccepteerd; er staat niets open.
 - Staat er zowel rood als oranje open, dan is de knop rood. Zonder actieve uitdagingen blijft de knop blauw.
 
+#### Maximum aantal openstaande uitdagingen (v8.03)
+- De beheerder stelt in hoeveel uitdagingen je tegelijk open mag hebben (0 t/m 100).
+- Alleen uitdagingen die je zelf hebt verstuurd tellen mee. Afgesloten uitdagingen (door beiden gespeeld, geweigerd of verlopen) tellen niet mee.
+- Heb je het maximum bereikt, dan staat er een melding onder **Verstuur uitdaging** en is de knop uitgegrijsd. Zodra een uitdaging is afgesloten kun je weer een nieuwe versturen.
+- Bij 0 is het versturen van uitdagingen uitgeschakeld.
+
+**Beheerder:** open Beheer en vul onder **🏆 Uitdagingen** het maximum in; klik op **Opslaan**. Zonder instelling geldt 10.
+

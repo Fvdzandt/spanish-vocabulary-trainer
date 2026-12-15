@@ -117,7 +117,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.02';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.03';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
@@ -224,7 +224,18 @@ $('dailyStreak').onclick=()=>{if($('settingsDialog').open)$('settingsDialog').cl
 $('resetBtn').onclick=async()=>{if(!allowed||!confirm('Jouw persoonlijke statistieken wissen?'))return;try{let s=await getDocs(collection(db,'users',me.uid,'scores'));for(let i=0;i<s.docs.length;i+=400){let b=writeBatch(db);for(let x of s.docs.slice(i,i+400))b.delete(x.ref);await b.commit();}status('Statistieken gereset.');}catch(e){status('Reset mislukt: '+e.message);}};
 $('aboutBtn').onclick=()=>$('about').showModal();$('aboutClose').onclick=()=>$('about').close();$('statsClose').onclick=()=>$('statsDialog').close();
 const adminOnly=()=>me&&allowed&&me.email.toLowerCase()===OWNER;
-$('adminBtn').onclick=()=>{if(!adminOnly())return;$('adminDialog').showModal();refreshAdmin();};$('adminClose').onclick=()=>$('adminDialog').close();$('refreshAdmin').onclick=refreshAdmin;
+$('adminBtn').onclick=()=>{if(!adminOnly())return;$('adminDialog').showModal();refreshAdmin();void loadMaxChallenges();};
+// Instelling: maximaal aantal openstaande (niet-afgesloten) uitdagingen per gebruiker, 0 t/m 100. Opslag: settings/challenges.
+const MAX_CHALLENGES_DEFAULT=10;
+async function loadMaxChallenges(){if(!adminOnly())return;const input=$('maxChallengesInput'),out=$('maxChallengesStatus');if(!input)return;
+ try{const snap=await getDoc(doc(db,'settings','challenges'));const v=snap.exists()?snap.data().maxChallenges:null;input.value=Number.isInteger(v)&&v>=0&&v<=100?v:MAX_CHALLENGES_DEFAULT;out.textContent=snap.exists()?'':'Nog niet ingesteld: standaardwaarde '+MAX_CHALLENGES_DEFAULT+' is actief.';}
+ catch(e){input.value=MAX_CHALLENGES_DEFAULT;out.textContent='Instelling lezen mislukt: '+e.message;}}
+$('maxChallengesSave')?.addEventListener('click',async()=>{if(!adminOnly())return;const input=$('maxChallengesInput'),out=$('maxChallengesStatus');
+ const raw=String(input.value).trim(),n=Number(raw);
+ if(raw===''||!Number.isInteger(n)||n<0||n>100){out.textContent='Vul een geheel getal in van 0 tot en met 100.';return;}
+ try{await setDoc(doc(db,'settings','challenges'),{maxChallenges:n,updatedAt:Date.now()});out.textContent='Opgeslagen: maximaal '+n+' openstaande '+(n===1?'uitdaging':'uitdagingen')+' per gebruiker.';}
+ catch(e){out.textContent='Opslaan mislukt: '+e.message;}});
+$('adminClose').onclick=()=>$('adminDialog').close();$('refreshAdmin').onclick=refreshAdmin;
 async function refreshAdmin(){if(!adminOnly())return;try{let us=await getDocs(collection(db,'users')),inv=await getDocs(collection(db,'invites'));$('userList').replaceChildren();$('inviteList').replaceChildren();for(let d of us.docs){let u=d.data(),row=document.createElement('div');row.className='user';let text=document.createElement('div');text.textContent=u.email+' | '+u.status+' | '+(u.lastSeen?.toDate?.().toLocaleString('nl-NL')||'geen activiteit');row.append(text);if(d.id!==me.uid)for(let [label,value] of [['Ban','banned'],['Deblokkeer','active'],['Verwijder toegang','removed']]){let b=document.createElement('button');b.textContent=label;b.onclick=async()=>{if(!confirm(label+' voor '+u.email+'?'))return;try{await updateDoc(d.ref,{status:value});if(value==='removed')await setDoc(doc(db,'invites',u.email),{status:'removed'});await refreshAdmin();}catch(e){adminStatus(e.message);}};row.append(b);}$('userList').append(row);}for(let d of inv.docs){let p=document.createElement('p');p.textContent=d.id+' | '+d.data().status;$('inviteList').append(p);}adminStatus('Gebruikers bijgewerkt.');}catch(e){adminStatus('Fout: '+e.message);}}
 $('inviteForm').onsubmit=async e=>{e.preventDefault();if(!adminOnly())return;let email=$('inviteEmail').value.trim().toLowerCase();try{await setDoc(doc(db,'invites',email),{status:'invited',invitedAt:serverTimestamp()});$('mailInvite').dataset.recipient=email;$('mailInvite').disabled=false;$('inviteText').value=`Hola! Je bent uitgenodigd voor de Spaanse Woordentrainer A1 van Frank van der Zandt.\nOpen https://fvdzandt.github.io/spanish-vocabulary-trainer/ en log in met ${email}. Kies categorieën en het aantal vragen. Oefen met vier Spaanse antwoorden, uitspraak en persoonlijke statistieken. Op Android kun je de app toevoegen aan je startscherm.\n¡Mucho éxito aprendiendo español!\nVragen: frank.van.der.zandt@gmail.com`;await refreshAdmin();}catch(err){adminStatus(err.message);}};
 
