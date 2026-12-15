@@ -119,3 +119,9 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 
 **Beheerder:** open Beheer en vul onder **🏆 Uitdagingen** het maximum in; klik op **Opslaan**. Zonder instelling geldt 10.
 
+#### Kleur van de knop Uitdaging met medegebruikers (v8.04)
+- **Rood:** je hebt een uitnodiging die jij nog moet accepteren (of weigeren).
+- **Oranje:** je hebt iemand uitgedaagd en die heeft nog niet geaccepteerd.
+- **Groen:** er zijn uitdagingen, alles is geaccepteerd en er staat niets open.
+- **Blauw:** geen actieve uitdagingen. Bij rood en oranje tegelijk is de knop rood.
+
