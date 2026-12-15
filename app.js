@@ -117,7 +117,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=7.99';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.00';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
@@ -274,6 +274,14 @@ function syncModeChoices(){
  for(const radio of modeChoices)radio.checked=radio.value===select.value;
  const summary=$('exerciseModeSummary');
  const chosen=modeChoices.find(r=>r.checked);
+ // Groene knop: 'Start Oefenen: <gekozen oefenmodus>' (inclusief vlaggen).
+ const startBtn=$('start');
+ if(startBtn){
+  const frag=document.createDocumentFragment();
+  frag.appendChild(document.createTextNode('Start Oefenen: '));
+  if(chosen){const label=chosen.closest('label');for(const node of label.childNodes){if(node===chosen)continue;frag.appendChild(node.cloneNode(true));}}
+  startBtn.replaceChildren(frag);
+ }
  if(!summary)return;
  // Clone the actual visible option, including flag images, instead of a stale text label.
  if(chosen){

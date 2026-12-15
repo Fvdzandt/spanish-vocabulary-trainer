@@ -95,3 +95,7 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Niveautoetsen, het statusoverzicht, de exacte uitdagingstatussen en de knoppen bij Spaanse uitdagingen zijn nu ook in het Engels en Spaans beschikbaar.
 - De handleiding in de app is in alle drie de talen bijgewerkt.
 
+#### Startknop toont de gekozen modus (v8.00)
+- De groene knop heet nu **Start Oefenen: …**; achter de dubbele punt staat de oefenmodus die je hebt gekozen, bijvoorbeeld "Start Oefenen: Niveautoetsen A1 · A2".
+- Wijzig je de keuze bij **Oefenmodus**, dan past de knoptekst meteen aan.
+
