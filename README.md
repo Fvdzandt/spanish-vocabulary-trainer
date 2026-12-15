@@ -44,7 +44,7 @@
 
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.90  
+**Huidige versie:** 7.95  
 **Bijgewerkt:** 13 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
 
