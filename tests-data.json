@@ -1,0 +1,1018 @@
+{
+  "A1": [
+    {
+      "id": 1,
+      "topic": "En un viaje.",
+      "text": "●   Hola, ¿cómo ______?\n●   Ernesto, ¿y tú?\n\na)  se llama\nb)  te llamas\nc) me llamo",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "En la clase de español.",
+      "text": "●  ¿Qué ______ “hasta pronto”?\n●   Tot snel.\n\na)  habla\nb)  significa\nc)  se pronuncia",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "En clase.",
+      "text": "●  La c de once se pronuncia como...\n●  Como la ______.\n\na)  z en diez\nb)  c en cuatro\nc)  c en cadena",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 4,
+      "topic": "En un hotel.",
+      "text": "●   Perdón, ¿ustedes ______ francés?\n●   No, sólo inglés.\n\na)  habláis\nb)  habla\nc)  hablan",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 5,
+      "topic": "En la cafetería de la universidad.",
+      "text": "●   ¿Por qué estudias español?\n●  Para ______ a Cuba, ¿y tú?\n\na)  viajar\nb)  comprar\nc)  pasar",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 6,
+      "topic": "En un congreso.",
+      "text": "●  Buenos días. Soy Alfonso López.\n●  ______. Me llamo Adriana Monente.\n\na)  Encantada\nb) Mucho gusta\nc)  Encantado",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 7,
+      "topic": "En un bar.",
+      "text": "●   ¡Hola Enrique! ¿Cómo ______?\n●   Bien, gracias, ¿y tú?\n\na)  está\nb)  estás\nc)  están",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 8,
+      "topic": "En una fiesta.",
+      "text": "●  ¿__(1)__ son, señores Gómez?\n●  __(2)__ de Sevilla, ¿y usted?\n\n1.   a) Dónde               2.  a)  Son\nb) Qué                  b) Somos\nc)  De dónde               c)  Sois",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 9,
+      "topic": "En una oficina.",
+      "text": "●   ¿Cuál es ______ número de móvil, Sr. Hurtado\n●  Es el 8-4-5-6-7-2-3.\n\na)  tú\nb)  tu\nc)  su",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 10,
+      "topic": "Unas personas hablan de su trabajo.",
+      "text": "●  ¿Qué __(1)__ vosotros?\n●  Somos empleados de banco, ¿y tú?\n●  __(2)__ en una empresa de transportes.\n\n1.   a)  trabajas             2.  a)  Trabajo\nb)  tenéis                b)  Soy\nc)  hacéis                   c)  Trabajas",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 11,
+      "topic": "En la recepción de un hotel.",
+      "text": "●  Su nombre ¿______ con acento?\n●    Sí, con acento en la e.\n\na)  se escribe\nb)  se pronuncia\nc)  se llama",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 12,
+      "topic": "En la cafetería de la escuela.",
+      "text": "●   Alejandro, tú hablas inglés, ¿verdad?\n●   No, yo ______. Mi hermana Paula estudia\ninglés.\n\na)  hablo no\nb) no\nc)  hablo",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 13,
+      "topic": "Hablamos de la familia.",
+      "text": "●   El hijo de la hermana de mi madre es ______.\n\na)  mi tío\nb) mi primo\nc)  mi sobrino",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 14,
+      "topic": "Un compañero comenta una foto de su familia.",
+      "text": "●   Ella es mi ______ y estos son mis dos hijos.\n●  ¡Qué familia bonita tienes!\n\na)  marida\nb)  mujer\nc)  secretaria",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 15,
+      "topic": "Una chica habla de sus hermanos.",
+      "text": "●  Mis hermanos son __(1)__.\n●  ¿Cuántos años __(2)__?\n\n1.   a)  alto y gordito           2.  a)  tienen\nb)  altos y gorditos           b)  son\nc)  delgados y gorditos        c)  están",
+      "answers": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "id": 16,
+      "topic": "Dos amigos hablan de sus gustos.",
+      "text": "●   ¿Te __(1)__ las fiestas familiares?\n●  Pues sí, __(2)__.\n\n1.   a)  gustas               2.  a)  un poco de\nb)  gustan               b) nada\nc)  gusta                    c)  bastante",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 17,
+      "topic": "Una chica habla de su hermano.",
+      "text": "●  Es un chico muy __(1)__ e inteligente.\n●  Y ¿__(2)__ hace?\n\n1.   a)  bien                 2.  a)  cuál\nb)  antipática            b) qué\nc)  comunicativo           c)  quién",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 18,
+      "topic": "Dos amigos.",
+      "text": "●  ¿Dónde están tu prima Marilú y ____ padres\nahora?\n●  En Colombia.\n\na)  tu\nb)  su\nc)  sus",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 19,
+      "topic": "Dos compañeros de trabajo.",
+      "text": "●   Iván, ¿cuándo __(1)__ tu cumpleaños?\n●  __(2)__\n\n1.   a)  está                  2.  a)  En 3 mayo.\nb)  tienes                b)  El 3 de mayo.\nc)  es                       c)  En el 3 mayo.",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 20,
+      "topic": "Dos chicas hablan de las vacaciones.",
+      "text": "●   ¿Por qué no ______ viajar en avión?\n●  No sé.\n\na)  gustas\nb)  te gustas\nc)  te gusta",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 21,
+      "topic": "En una frutería.",
+      "text": "●   ¿Tiene manzanas?\n●    Sí, ¿______ quiere verdes o rojas?\n\na)  los\nb)  ellas\nc)  las",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 22,
+      "topic": "En una tienda.",
+      "text": "●  Buenos días. __(1)__ aceite de oliva.\n●   ¿Lo quiere __(2)__?\n\n1.   a)  Quiere          2.  a)  en lata o en botella\nb)  Quería            b) una botella\nc)  Tengo               c)  lata o botella",
+      "answers": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "id": 23,
+      "topic": "En un bar.",
+      "text": "●  ¿Qué quieren?\n●  Para mí, un bocadillo de jamón.\n■  Yo ______ las albóndigas.\n\na)  quiero pruebo\nb)  quieren probar\nc)  quiero probar",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 24,
+      "topic": "Unos amigos en el bar.",
+      "text": "●   ¡Ya __(1)__ las doce! Bueno, hoy invito yo.\n●  ¡Que no, Carlos!\n●    Sí, sí. ¡Camarero! __(2)__\n\n1.   a)  son              2.  a)  ¿Cuánto cuestan?\nb)  es                b)  ¿Cuánto es?\nc)  están               c)  ¿Cuánto está todo?",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 25,
+      "topic": "Comentario de un español.",
+      "text": "●  En España ______ tapas por la noche o como\naperitivo.\n\na)  se puede\nb)  se comen\nc)  se tomas",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 26,
+      "topic": "En un bar.",
+      "text": "●  ¿Qué tal si pedimos unas gambas al ajillo?\n●  ¿______ mayonesa? Es que no puedo comer\nmayonesa.\n\na)  Es\nb)  Llevan\nc) Deme",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 27,
+      "topic": "Una pregunta en la calle.",
+      "text": "●   Perdón, ¿__(1)__ hora es?\n●  __(2)__ la una menos veinte.\n\n1.   a)  qué                  2.  a)  Es\nb)  cuánta                b)  Está\nc)  cuál                     c)  Son",
+      "answers": [
+        "a",
+        "a"
+      ]
+    },
+    {
+      "id": 28,
+      "topic": "Un turista en la calle.",
+      "text": "●  ¿Dónde __(1)__ un banco?\n●   Al final de la calle __(2)__ el Banco Santander.\n\n1.   a)  hay                  2.  a)  es\nb)  es                    b)  está\nc)  está                     c)  hay",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 29,
+      "topic": "Dos amigos.",
+      "text": "●  Dime, ¿cómo vas a Tarifa?\n●  Voy ______ porque es más barato.\n\na)  con autobús\nb) en autobús\nc)  el autobús",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 30,
+      "topic": "Un turista en el centro histórico.",
+      "text": "●   Perdón, ¿el museo de Bellas Artes?\n●   Pues, __(1)__ seguir esta calle hasta la catedral\ny luego __(2)__ a la derecha.\n\n1.   a)  tiene que           2.  a)  girar\nb)  hay                   b)  tomar\nc)  tiene                    c)  cruzar",
+      "answers": [
+        "a",
+        "a"
+      ]
+    },
+    {
+      "id": 31,
+      "topic": "Dos amigos miran el plano de Sevilla.",
+      "text": "●  ¿Dónde está la catedral?\n●   Mira, aquí está, ______ Museo de Arte.\n\na)  del lado del\nb)  al lado del\nc)  al lado de",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 32,
+      "topic": "En el metro.",
+      "text": "●   Señora, ¿esta línea __(1)__ al Museo del Oro?\n●   No, tiene que __(2)__ en Portal del Sur y toma\nla línea G.\n\n1.   a) vamos               2.  a)  viajar\nb)   ir                     b)  tomar\nc)  va                       c)  bajar",
+      "answers": [
+        "c",
+        "c"
+      ]
+    },
+    {
+      "id": 33,
+      "topic": "Una pregunta en la calle.",
+      "text": "●   Señor, ¿__(1)__ lejos la estación de trenes?\n●   No, no. Está cerca, son unos cinco minutos\n__(2)__ pie.\n\n1.   a)  son                  2.  a)  en\nb)  es                    b)  a\nc)  está                     c)  de",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 34,
+      "topic": "En la oficina de turismo.",
+      "text": "●  ¿Qué día cierra el museo?\n●  Solamente ______ está cerrado.\n\na)  lunes\nb) en lunes\nc)  los lunes",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 35,
+      "topic": "En la estación de trenes.",
+      "text": "●   Quería un ______ para el tren a Alicante.\n●   ¿Para cuándo?\n\na)  entrada\nb)  carta\nc)  billete",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 36,
+      "topic": "Dos amigas hablan de las vacaciones.",
+      "text": "●  No me gustan las playas con mucha gente.\n●  A mí ______.\n\na)  también\nb) tampoco\nc)  no",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 37,
+      "topic": "En el restaurante.",
+      "text": "●  Camarero, me falta el tenedor.\n●   ¡Oh! Disculpe. Aquí tiene.\n●  ______\n\na) De nada.\nb) No pasa nada.\nc)  No hace nada.",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 38,
+      "topic": "Al teléfono.",
+      "text": "●   ¡Esteban, no estás __(1)__ en casa!\n●  Es que trabajo mucho y por la noche __(2)__\ncon mis amigos.\n\n1.   a)  de veces            2.  a)  sale\nb) una vez               b)  salo\nc)  nunca                   c)  salgo",
+      "answers": [
+        "c",
+        "c"
+      ]
+    },
+    {
+      "id": 39,
+      "topic": "Unos amigos en las vacaciones.",
+      "text": "●   Chicos, ¿__(1)__ la excursión a la montaña esta\nsemana?\n●   Sí y nos __(2)__ mucho.\n\n1.   a)  habéis hecho       2.  a) hemos gustado\nb) ha hecho             b) ha gustado\nc)  habéis viajado         c)  he gustado",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 40,
+      "topic": "Una opinión sobre los viajes.",
+      "text": "●  Nos gusta __(1)__ viajar, pero es __(2)__ caro\nporque somos una familia grande.\n\n1.   a) muy                 2.  a) muy\nb) mucho               b) mucho\nc)  muchos                 c)  poco",
+      "answers": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "id": 41,
+      "topic": "En casa de una amiga.",
+      "text": "●  ¡Qué calor ______!\n●    Sí, es verdad. ¿Qué tal una limonada?\n\na)  hay\nb)  hace\nc)  es",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 42,
+      "topic": "Dos personas hablan del Camino de Santiago.",
+      "text": "●   El Camino del Norte es __(1)__ bonito como el\nCamino Francés, ¿verdad?\n●  No sé, es que __(2)__ sólo el Camino Francés.\n\n1.   a)  tan                   2.  a)  conoce\nb)  tanto                 b)  conozo\nc)  más                     c)  conozco",
+      "answers": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": 43,
+      "topic": "Dos amigas miran un catálogo.",
+      "text": "●  ¿Qué te parecen estas camisetas __(1)__?\n●  A mí me gustan más __(2)__.\n\n1.   a)  rojos                 2.  a)  las blancas\nb)  gris                   b)  blancas\nc)  grises                   c)  blanco",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 44,
+      "topic": "En una escuela de idiomas.",
+      "text": "●   ¿Ya conoces __(1)__ profesor de inglés?\n●   No, todavía no __(2)__ he visto.\n\n1.   a)  a el                  2.  a)  lo\nb)  el                    b)  el\nc)  al                        c)  yo",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 45,
+      "topic": "Informaciones sobre una excursión.",
+      "text": "●   ¿Es difícil hacer la excursión a pie por las sierra\nde Cádiz?\n●   No, pero tienes que ______ muy temprano.\n\na)  te levantar\nb)  levantarse\nc)  levantarte",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 46,
+      "topic": "Una llamada de teléfono.",
+      "text": "●   Mario, me llamas en un mal momento, es que\njusto ahora ______.\n\na)  estamos comido\nb) hemos comiendo\nc)  estamos comiendo",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 47,
+      "topic": "En el restaurante.",
+      "text": "●  Camarero, ¿nos trae ______ salsa?\n●   Claro, enseguida.\n\na)  una otra de\nb) un poco más de\nc)  más de",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 48,
+      "topic": "Dos amigas de compras.",
+      "text": "●   Mira, esta es la tienda ______ mi madre\ncompra toda su ropa.\n●   ¡Uy, qué cara! ¡Tienen sólo ropa de marca!\n\na)  que\nb)  la que\nc)  donde",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 49,
+      "topic": "En el bar.",
+      "text": "●  ¿Qué __(1)__ el gazpacho?\n●  __(2)__ muy bueno. ¿Quieres probarlo?\n\n1.   a)  tal                    2.  a)  Es\nb)  está                  b)  Está\nc)  gusta                    c)  Lo es",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 50,
+      "topic": "En casa de amigos.",
+      "text": "●  ¿Qué tal si jugamos al póker?\n●   No, es que no ______, nunca lo he aprendido.\n\na)  puedo\nb)  sé\nc)  conozco",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 51,
+      "topic": "Hablando sobre la comida en España.",
+      "text": "●  La paella y el gazpacho son dos especialidades\n______.\n\na)  español\nb)  españoles\nc)  españolas",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 52,
+      "topic": "Dos amigos hablan de una fiesta.",
+      "text": "●   ¿Vienes __(1)__ a la fiesta de Javier mañana?\n●   Claro. ¿A qué hora __(2)__?\n\n1.   a)  con mí              2.  a)  venimos\nb) conmigo             b)  encontramos\nc)  con yo                  c)  quedamos",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 53,
+      "topic": "Haciendo planes para el fin de semana.",
+      "text": "●  ¿Qué __(1)__ el domingo? ¿Tienes ganas de ir\nal cine?\n●  Pues __(2)__, es que tengo que trabajar.\n\n1.   a)  tienes hacer        2.  a)  gracias\nb)  vas a hacer          b) pena\nc)  vas hacer              c)  lo siento",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 54,
+      "topic": "Un nuevo piso.",
+      "text": "●  Tenemos que comprar __(1)__ para la cocina.\n●  ¿Qué tal si la __(2)__ el sábado?\n\n1.   a)  un escritorio       2.  a) vamos a comprar\nb) una cama            b) compré\nc)  una mesa              c)  vamos de compra",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 55,
+      "topic": "Una visita al nuevo piso.",
+      "text": "●   ¡Chicos, qué piso más grande tenéis!\n●  ______ No tiene tantos metros.\n\na)  ¿Tú crees?\nb)  ¿Nos parece?\nc)  Gracias.",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 56,
+      "topic": "Completando un formulario.",
+      "text": "●  Me dice por favor, ¿en qué año ______?\n●  En 1972.\n\na)  naciste\nb)  nace\nc)  nació",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 57,
+      "topic": "En una fiesta.",
+      "text": "●   ¿Ya conoces a Miriam, la hermana de mi novia?\n●   ¡Por supuesto! La ______ el verano pasado en\ntu casa.\n\na)  conoció\nb)  conocí\nc)  conozco",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 58,
+      "topic": "En casa de amigos.",
+      "text": "●   El año pasado __(1)__ a La Habana.\n¿Y vosotros?\n●  Nosotros __(2)__ a Cancún.\n\n1.   a) hemos viajado     2.  a)  fueron\nb)  habéis viajado        b)  fuimos\nc)  viajamos                c)  fuisteis",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 59,
+      "topic": "Informaciones sobre los alquileres.",
+      "text": "●  En España muy ______ jóvenes alquilan un\npiso.\n\na) muchos\nb)  pocos\nc)  algunos",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 60,
+      "topic": "Datos biográficos de Picasso.",
+      "text": "●   El pintor __(1)__ en 1881 en Málaga. En 1937\n__(2)__ el Guernica, su cuadro más conocido.\n\n1.   a)  nací                  2.  a)  pintó\nb)  nació                 b)  pinto\nc)  ha nacido               c)  pinté",
+      "answers": [
+        "b",
+        "a"
+      ]
+    }
+  ],
+  "A2": [
+    {
+      "id": 1,
+      "topic": "En la clase de español.",
+      "text": "●   Pablo, ¿cuándo ______ a estudiar español?\n●  En 2008, ¿y tú?\n\na)  empezabas\nb)  empezaste\nc)  empiece",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "En la escuela.",
+      "text": "●  ¿Me dejas ______ para cortar esta foto?\n●    Sí, claro.\n\na)  la goma de borrar\nb)  las carpetas\nc)  las tijeras",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "En un bar.",
+      "text": "●   Víctor, ¿qué tal tu fin de semana?\n●  ¡Muy bien! ______ en Salamanca con toda\nla familia.\n\na)  Fui\nb)  Visité\nc)  Estuve",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 4,
+      "topic": "En una empresa.",
+      "text": "●  Señora González, ¿desde cuándo está en\nel Departamento de Ventas?\n●  ______ seis meses solamente.\n\na)  Desde hace\nb)  Por\nc)  Desde",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 5,
+      "topic": "En la cafetería de la universidad.",
+      "text": "●   ¿Y qué tal las clases de economía?\n●   ¡Fatal! Es ______ me aburre este año.\n\na)  lo que menos\nb)  lo que más\nc)  lo más",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 6,
+      "topic": "Hablando sobre una amiga.",
+      "text": "●   Carla es muy simpática, ¿verdad?\n●  Es cierto, pero es demasiado ______,\nno piensa antes de hablar.\n\na)  paciente\nb)  creativa\nc)  impulsiva",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 7,
+      "topic": "En la oficina.",
+      "text": "●  ¡Qué desorden tiene Pablo en su escritorio!\n●    Sí, es verdad que es un chico __(1)__, pero\ntiene muy buenas ideas, es muy __(2)__.\n\n1.   a)  trabajador     2.  a)  comunicativo\nb)  desordenado     b)  sistemático\nc)  reservado          c)  creativo",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 8,
+      "topic": "Nuevos planes.",
+      "text": "●  Ayer le ______ a mi madre que me voy\na Málaga.\n●   ¿Y cómo reaccionó?\n\na)  dice\nb) he dicho\nc)  dije",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 9,
+      "topic": "Hablando sobre el fin de semana.",
+      "text": "●   ¿Ya has visto la última película de\nPenélope Cruz?\n●   No, es que voy ______ al cine.\n\na)  raramente\nb)  realmente\nc)  frecuentemente",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 10,
+      "topic": "En la consulta del médico.",
+      "text": "●  ¿Qué le __(1)__, señora Ginés?\n●   Estoy fatal, me duelen mucho las __(2)__.\n\n1.   a)  tiene            2.  a)  narices\nb)  necesita          b)  piernas\nc)  pasa                c)  dientes",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 11,
+      "topic": "En la farmacia.",
+      "text": "●   Necesito algo para la tos. ¿Qué me recomienda\n●  Aquí tiene ______, que puede tomar dos vece\nal día.\n\na)  este jarabe\nb)  esta tintura de yodo\nc)  este colirio",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 12,
+      "topic": "Sobre la salud.",
+      "text": "●   Alejandra, tú llevas una vida sana, ¿verdad?\n●  No sé, ______, pero eso es todo.\n\na)  paseo bastante\nb) duermo poco\nc)  no hago deporte",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 13,
+      "topic": "La abuela comenta.",
+      "text": "●  Siempre ______ mucho de las aguas termales\nde este balneario, pero hoy está siempre muy\nlleno.\n\na) me gustaba\nb)  descansaba\nc)  disfrutaba",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 14,
+      "topic": "Una foto de la familia.",
+      "text": "●   Esta es mi tía Rosa cuando __(1)__ 18 años.\n●  ¡Qué guapa __(2)__!\n\n1.   a)  tenía            2.  a)  era\nb)  había             b)  estuvo\nc)  tuvo                c)  fui",
+      "answers": [
+        "a",
+        "a"
+      ]
+    },
+    {
+      "id": 15,
+      "topic": "Sobre la infancia.",
+      "text": "●  De pequeño __(1)__ mucho a la playa con\nmis padres.\n●  Yo también, era lo que más __(2)__ del verano.\n\n1.   a)  había           2.  a) me interesó\nb)  pasaba           b)  hacía\nc)  iba                  c) me gustaba",
+      "answers": [
+        "c",
+        "c"
+      ]
+    },
+    {
+      "id": 16,
+      "topic": "En casa de un amigo.",
+      "text": "●  ¿Qué vas a tomar? ¿Un ______?\n\na)  cafito\nb)  cafecito\nc)  cafécito",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 17,
+      "topic": "Sobre amigos.",
+      "text": "●   Pablo, ¿cuándo __(1)__ Cristina y tú?\n●  En 1989, en esa época __(2)__ juntos en\nel Banco Santander.\n\n1.   a)  conocieron     2.  a)  trabajábamos\nb)  se conocen       b)  trabajaban\nc)  os conocisteis     c)  estaban",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 18,
+      "topic": "En un bar.",
+      "text": "●   El fin de semana __(1)__ a unos amigos en\nGranada.\n●   ¿Y qué tal Granada?\n●   ¡Fantástico! Desde el hotel __(2)__ la Alhambra\ny las montañas.\n\n1.   a)  vayamos       2.  a)  se veían\nb)  íbamos           b)  visteis\nc)  visitamos           c)  se vieron",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 19,
+      "topic": "Sobre viajes.",
+      "text": "●   ¿Por qué no viajas nunca en avión?\n●  Antes __(1)__ sin problemas, pero una vez\n__(2)__ una mala experiencia y dejé de viajar.\n\n1.   a)  fui               2.  a)  tuve\nb)  viajaba           b)  hizo\nc)  viajé                c)  tenía",
+      "answers": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "id": 20,
+      "topic": "Después de las vacaciones.",
+      "text": "●   Adriana, ¿al final __(1)__ en Madrid en las\nvacaciones?\n●    Sí, es que tengo algunos problemas. Pero no\nquiero hablar de eso porque __(2)__ triste.\n\n1.   a)  quedaste       2.  a) me pone\nb)  saliste            b) pone\nc)  te quedaste        c)  pongo",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 21,
+      "topic": "En la calle.",
+      "text": "●   ¡Hola, Ingo! ¿Vives otra vez aquí, en Cádiz?\n●   No, no, sigo en Málaga. ¿Por qué no ______\ny hablamos tranquilos?\n\na)  nos quedamos\nb) quedamos\nc)  encontramos",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 22,
+      "topic": "Una sorpresa.",
+      "text": "●   Olga, ¿sabes que ayer vi a Graciela?\n●   ¿Sí? ¿Dónde?\n●  Yo __(1)__ en la parada del autobús\ncuando ella __(2)__.\n\n1.   a)  era              2.  a)  bajé\nb)  estuve            b)  bajaba\nc)  estaba              c)  bajó",
+      "answers": [
+        "c",
+        "c"
+      ]
+    },
+    {
+      "id": 23,
+      "topic": "En una tienda.",
+      "text": "●   Perdone, ¿tiene esta chaqueta en una talla más\nEsta me queda muy __(1)__.\n●  A ver… Sí, ya __(2)__ traigo, señora.\n\n1.   a)  estrecha        2.  a)  le\nb)  ancha            b)  se la\nc)  estrecho            c)  le la",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 24,
+      "topic": "En el mercadillo.",
+      "text": "●  ¿Me muestra por favor el reloj negro?\n●  ¿______ de los tres, señora?\n●   El que está al lado del sombrero azul.\n\na) Qué\nb)  Cuáles",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 25,
+      "topic": "Cambios en la vida.",
+      "text": "●  ¿Sabes que Adriana __(1)__ de trabajar en\nHispafonic hace dos meses?\n●    Sí, y además __(2)__ a estudiar Informática.\n\n1.   a)  siguió           2.  a)  ha dejado\nb)  dejó              b) ha seguido\nc)  deja                 c)  ha empezado",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 26,
+      "topic": "De visita en casa de amigos.",
+      "text": "●   Carlos, ¿quieres algo de beber?\n●   No, gracias, por ahora no quiero ______.\n\na)  nadie\nb) nada\nc)  algo",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 27,
+      "topic": "En el bar.",
+      "text": "●  Pamela, ¡qué bonitos pantalones llevas!\n●  ______ ha regalado mi hermana.\n\na) Me los\nb) Se los\nc)  Te les",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 28,
+      "topic": "En una tienda.",
+      "text": "●  ¿Puedo ayudarle en algo?\n●  ______\n\na) No quiero comprar nada aquí.\nb)  Gracias, sólo quería mirar.\nc)  ¿Qué número calza?",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 29,
+      "topic": "En la oficina.",
+      "text": "●  Señora Rodríguez, ¿puede enviar estos fax\nal señor Moreno?\n●  Enseguida ______ envío.\n\na)  se lo\n?     b)  le los\nc)  se los",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 30,
+      "topic": "Una buena noticia.",
+      "text": "●   Fernando, ¿sabes que empiezo a trabajar en\nla agencia de viajes? ¡Me llamaron ayer!\n●  ¡Hombre, qué bien! ______\n\na)  ¡Que te mejores!\nb)  ¡Enhorabuena!\nc)  ¡Reciba mi cordial felicitación!",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 31,
+      "topic": "En la oficina.",
+      "text": "●  Mabel, ¿te importa si cierro la ventana?\nEs que tengo frío.\n●   No, no, ______, por supuesto.\n\na)  ábrela\nb)  la cierras\nc)  ciérrala",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 32,
+      "topic": "Un regalo.",
+      "text": "●  Toma, te he traído una cosita.\n●  ¡Muchas gracias, Cristina! ______\n\na)  ¿Por qué te has molestado?\nb)  ¡Pero si hacía falta!\nc)  ¡Te tenías que molestar!",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 33,
+      "topic": "Recuerdos de la escuela.",
+      "text": "●   Luisa, ¿qué tal fue la época de la escuela\npara ti?\n●   Pues, tengo buenos recuerdos, sólo las clases\nde biología eran ______.\n\na)  aburridos\nb)  divertidas\nc)  aburridísimas",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 34,
+      "topic": "Preparando una fiesta.",
+      "text": "●  ¿Puedo ayudarte en algo, Marcela?\n●   Gracias, si quieres, ______ la mesa.\n\na)  ponga\nb) pon\nc)  haz",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 35,
+      "topic": "Una invitación telefónica.",
+      "text": "●   Mario, mañana es mi cumpleaños y hago\nuna pequeña fiesta en mi casa. ¿__(1)__?\n●    Sí, claro que voy. ¿Qué __(2)__?\n\n1.   a)  Vas                   2.  a) traigo\nb)  Apeteces venir        b) llevo\nc)  Vienes                  c) llevas",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 36,
+      "topic": "Un regalo para el abuelo.",
+      "text": "●  ¿Qué tal si le regalamos un reloj?\n●  No es __(1)__ idea. El reloj es __(2)__\nregalo para él.\n\n1.   a)  mal             2.  a)  uno grande\nb) mala              b) un grande\nc)  malo                c)  un gran",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 37,
+      "topic": "Una fiesta.",
+      "text": "●  ¿Sabes que Clarisa no puede venir a la fiesta?\nEs que tiene mucho trabajo.\n●  ______\n\na)  ¡Qué bien!\nb)  ¡Qué pena!\nc)  ¡Me hace mucha ilusión!",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 38,
+      "topic": "Por teléfono.",
+      "text": "●  ¿Puedo hablar con Jaime?\n●  ______\n●  Soy Mari, una compañera del instituto.\n\na)  ¿De parte de quién?\nb)  Ahora mismo lo paso.\nc)  ¿Quiere dejar un recado?",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": 39,
+      "topic": "Recomendaciones para una excursión.",
+      "text": "●  Ya sabéis, chicos, __(1)__ fuego por ningún\nmotivo y __(2)__ agua de las fuentes.\n●   Uff sí, mamá, ¡lo has repetido 5 veces!\n\n1.   a)  no encendáis       2.  a) no beban\nb) no enciendan         b) no bebéis\nc)  no encendéis           c) no bebáis",
+      "answers": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": 40,
+      "topic": "Comprando flores.",
+      "text": "●   Quería diez rosas amarillas.\n●   ¿Quiere estas de aquí?\n●   No, ______ de allí, cerca de las rojas.\n\na)  esos\nb)  estas\nc)  aquellas",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 41,
+      "topic": "Entre amigas.",
+      "text": "●    Julia, por favor, no le ______ a Damián que no\nviajo a Lisboa.\n●   ¿Por qué? ¿Es que todavía no se lo has dicho?\n\na)  dices\nb)  digas\nc)  digo",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 42,
+      "topic": "En una agencia de viajes.",
+      "text": "●   ¿Tienen sus pasaportes para pedir el visado?\n●  Aquí tiene __(1)__ pasaporte. Mi marido no\nencuentra __(2)__.\n\n1.   a)  mío             2.  a)  el de su\nb) mi                b)  el suyo\nc)  el mío              c)  suyo",
+      "answers": [
+        "b",
+        "b"
+      ]
+    },
+    {
+      "id": 43,
+      "topic": "Experiencias deportivas.",
+      "text": "●  Los Alpes no son __(1)__ altos como los Andes\npero tienen mejores pistas para esquiar.\n●    Sí, pero en los Andes no hay __(2)__ gente\ncomo en los Alpes.\n\n1.   a)  tan              2.  a)  tanto\nb)  tanto             b) más\nc)  más                 c)  tanta",
+      "answers": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": 44,
+      "topic": "Preguntas a una niña.",
+      "text": "●   Clarita, ¿qué quieres ser de mayor?\n●   Pues, yo __(1)__ una periodista muy buena.\nSiempre __(2)__ la verdad en mis artículos.\n\n1.   a)  trabajaré       2.  a)  dije\nb)  seré              b)  deciré\nc)  era                  c)  diré",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 45,
+      "topic": "En el bar.",
+      "text": "●  Hoy me he encontrado con Mariano.\n¡Qué bien está! ¿Sabes cuántos años tiene?\n●   Pues, ______ unos 50 años, creo.\n\na)  tendría\nb)  tenga\nc)  tendrá",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 46,
+      "topic": "Informaciones sobre una excursión.",
+      "text": "●   ¿Es difícil hacer la excursión a pie por la sierra?\n●  No creo, pero ______ levantarse muy\ntemprano.\n\na)  tienes que\nb)  hay que\nc)  debes",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 47,
+      "topic": "Trabajando como voluntario.",
+      "text": "●  Para trabajar en una ONG tienes que __(1)__\nresponsable y tolerante. Además tienes que\n__(2)__ de trabajar en equipo.\n\n1.   a)  estar            2.  a)  ser capaz\nb)  ser               b)  poder\nc)  ser capaz           c)  estar",
+      "answers": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "id": 48,
+      "topic": "Presentación de un músico.",
+      "text": "●  Soy José Miranda, de Caracas, Venezuela.\nTengo 22 años, toco la trompeta y hoy __(1)__\nmi primer concierto. __(2)__ muy nervioso.\n\n1.   a)  está             2.  a)  Soy\nb)  es                b)  Estoy\nc)  hay                 c)  Siento",
+      "answers": [
+        "b",
+        "b"
+      ]
+    },
+    {
+      "id": 49,
+      "topic": "Planes para quedar.",
+      "text": "●   Aurora, ¿qué día quedamos para ir a la piscina?\n●   Elige tú el día, ______ porque esta semana\ntengo mucho tiempo libre.\n\na)  no es lo mismo\nb)  aquí mismo\nc) me da lo mismo",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 50,
+      "topic": "Hablando de la televisión.",
+      "text": "●  Para mí, la tele es muy importante. Me sirve\n__(1)__ informarme y relajarme. Pero sólo la\nveo __(2)__ la noche.\n\n1.   a)  para             2.  a)  para\nb)  a                 b)  por\nc)  por                  c)  de",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 51,
+      "topic": "En la clase de español.",
+      "text": "●  ¿Qué me recomiendas para aprender\nvocabulario?\n●  Yo en tu lugar, __(1)__ mucho y __(2)__\nmuchos ejercicios.\n\n1.   a)  leía              2.  a)  hacía\nb)  leería             b)  haré\nc)  leerás               c)  haría",
+      "answers": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": 52,
+      "topic": "Usos de internet.",
+      "text": "●  Yo lo uso sobre todo para __(1)__\ninformaciones o para __(2)__ mensajes.\n\n1.   a)  buscar          2.  a)  bajar\nb)  navegar          b)  enviar\nc)  entrar              c)  guardar",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 53,
+      "topic": "Sobre los medios de comunicación.",
+      "text": "●  ¿Cómo se informa usted normalmente?\n●  Generalmente, __(1)__ el periódico y __(2)__\nla tele.\n\n1.   a)  leído            2.  a)  vendo\nb)  leendo            b)  viendo\nc)  leyendo            c)  visto",
+      "answers": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": 54,
+      "topic": "Opiniones sobre la televisión.",
+      "text": "●  La tele ofrece muchos __(1)__ con información\ninteresante.\n●  __(2)__ con la tele también se corta la\ncomunicación familiar.\n\n1.   a)  programas         2.  a) Sí, pero\nb)  programaciones      b) De nada,\nc)  canales                 c) Tienes razón,",
+      "answers": [
+        "a",
+        "a"
+      ]
+    },
+    {
+      "id": 55,
+      "topic": "Una oferta de trabajo.",
+      "text": "●   El nuevo asistente tiene que ser __(1)__ inglés\ny tener __(2)__ de informática.\n●    Sí. Aquí tiene mis certificados.\n\n1.   a)  diplomado en      2.  a) ganas\nb)  responsable          b) conocimientos\nc)  organizado en         c) reconocimiento",
+      "answers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 56,
+      "topic": "En una agencia inmobiliaria.",
+      "text": "●  Aquí tienen un plano de la casa. Este piso ya\n__(1)__ construido. ¿Les interesa?\n●  Por supuesto, pero ¿hay pisos que ya __(2)__\nreservados?\n\n1.   a)  ha               2.  a)  son\nb)  es                b) han\nc)  está                 c)  están",
+      "answers": [
+        "c",
+        "c"
+      ]
+    },
+    {
+      "id": 57,
+      "topic": "Hablando del trabajo.",
+      "text": "●  ¿Cuándo te fuiste a Perú?\n●  En 2007 me fui porque allí me ______\nun trabajo excelente.\n\na)  han ofrecido\nb)  habían ofrecido\nc)  están ofreciendo",
+      "answers": [
+        "b"
+      ]
+    },
+    {
+      "id": 58,
+      "topic": "Una carta de solicitud.",
+      "text": "Estimados señores:\nPor la presente __(1)__ para __(2)__ el puesto\nque anuncian en el periódico local.\n\n1.   a) me dirigo a usted      2. a)  solicitar\nb)  dirijo a ustedes         b)  ofrecer\nc) me dirijo a ustedes       c)  pedir",
+      "answers": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": 59,
+      "topic": "En la oficina.",
+      "text": "●   Paula, ¿qué te parece tu nuevo compañero?\n●   Pues, muy preparado. Es que antes de termi-\nnar sus estudios ya ______ prácticas en una\nempresa similar a la nuestra en México.\n\na)  había trabajado\nb) ha hecho\nc)  había hecho",
+      "answers": [
+        "c"
+      ]
+    },
+    {
+      "id": 60,
+      "topic": "Aclarando estadísticas.",
+      "text": "●  En España, el 67 % de los empleados desearía\nun sueldo mejor, es decir, ______.\n\na)  aproximadamente dos tercios\nb) más de tres cuartos\nc)  casi la mitad",
+      "answers": [
+        "a"
+      ]
+    }
+  ]
+}
