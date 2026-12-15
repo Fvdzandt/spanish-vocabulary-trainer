@@ -91,3 +91,7 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Uitdagingen die je al hebt gespeeld, die geweigerd zijn of verlopen, tellen niet mee.
 - De teller ververst automatisch, ook wanneer je terugkeert naar de hoofdpagina.
 
+#### Vertalingen aangevuld (v7.99)
+- Niveautoetsen, het statusoverzicht, de exacte uitdagingstatussen en de knoppen bij Spaanse uitdagingen zijn nu ook in het Engels en Spaans beschikbaar.
+- De handleiding in de app is in alle drie de talen bijgewerkt.
+
