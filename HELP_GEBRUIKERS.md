@@ -75,3 +75,9 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Na afloop zie je je score in procenten en de uitslag (geslaagd bij 60% of hoger), plus je eerdere resultaten.
 - Met **Fouten oefenen** herhaal je alleen de vragen die fout waren.
 
+#### Status van uitdagingen (v7.96)
+- Bovenaan **Spaanse uitdagingen** zie je per status hoeveel uitdagingen er zijn en met wie: nieuwe uitnodigingen, verstuurd (nog niet geaccepteerd), geaccepteerd, geweigerd en gesloten. De som komt overeen met je lijst Mijn uitdagingen.
+- Bij elke uitdaging staat de exacte status, bijvoorbeeld "Geaccepteerd door Jim · klaar om te spelen".
+- Uitdagingen die jij al hebt gespeeld terwijl de tegenstander nog moet spelen, staan apart onder het overzicht.
+- De naam van een nieuwe uitdaging is standaard **Uitdaging_DDMMYYYY_HHMMSS**; je kunt de naam zelf aanpassen.
+
