@@ -86,3 +86,8 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Druk na je keuze op **Oefenen** om te starten. De losse knoppen op de hoofdpagina zijn verwijderd.
 - **Oefen mijn fouten** gebruikt de laatst gekozen gewone oefenmodus (meerkeuze, typen, luisteren of uitspraak).
 
+#### Rode teller bij uitdagingen (v7.98)
+- De rode teller bij **Uitdaging met medegebruikers** telt nieuwe uitnodigingen en door jou verstuurde uitdagingen die nog niet zijn geaccepteerd.
+- Uitdagingen die je al hebt gespeeld, die geweigerd zijn of verlopen, tellen niet mee.
+- De teller ververst automatisch, ook wanneer je terugkeert naar de hoofdpagina.
+
