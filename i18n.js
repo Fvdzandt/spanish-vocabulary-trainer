@@ -29,6 +29,8 @@ for(const lang of ['en','es']){const w=W[lang],en=lang==='en',nm=x=>x==='geen'?w
   [/^Nieuwe uitnodiging van (.+) · nog niet beantwoord$/,(m,x)=>`${w.newInv} ${x} · ${w.notAns}`],
   [/^Geweigerd door (.+)$/,(m,x)=>`${w.decBy} ${x}`],
   [/^(Door jou gemaakt|Uitgenodigd) · (\d+) vragen$/,(m,who,n)=>`${who==='Uitgenodigd'?w.invited:w.mine} · ${n} ${w.q}`],
+  [/^(\d+) uitdaging(?:en)?$/,(m,n)=>`${n} ${pl(n,w.ch)}`],
+  [/^Uitdaging met medegebruikers: (\d+) uitdaging(?:en)?, (nog te beantwoorden|wacht op acceptatie|alles geaccepteerd)$/,(m,n,st)=>{const t={'nog te beantwoorden':en?'to be answered':'por responder','wacht op acceptatie':en?'waiting for acceptance':'esperando aceptación','alles geaccepteerd':en?'all accepted':'todo aceptado'}[st];return (en?'Challenge with other learners: ':'Desafío con otros estudiantes: ')+n+' '+pl(n,w.ch)+', '+t;}],
   [/^(\d+) openstaande uitdagingen\.$/,(m,n)=>`${n} ${w.openN}`],
   [/^(\d+) actieve uitdaging(?:en)?$/,(m,n)=>`${n} ${pl(n,w.activeN)}`],
   [/^Uitdaging met medegebruikers: (\d+) ontvangen en (\d+) verzonden openstaande uitdagingen$/,(m,a,b)=>en?`Challenge with other learners: ${a} received and ${b} sent open challenges`:`Desafío con otros estudiantes: ${a} recibidos y ${b} enviados pendientes`],

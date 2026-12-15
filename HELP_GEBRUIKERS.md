@@ -104,3 +104,10 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Onder **Naam van de wedstrijd** staat uitleg over de standaardnaam: Uitdaging_DDMMYYYY_HHMMSS (datum en tijd).
 - **Wie wil je uitdagen?** en **Aantal vragen** staan naast elkaar; daaronder staan de knoppen Gebruikers vernieuwen en Verstuur uitdaging.
 
+#### Kleur en aantal op de knop Uitdaging met medegebruikers (v8.02)
+- De knop toont het aantal actieve uitdagingen, bijvoorbeeld "4 uitdagingen".
+- **Rood:** je hebt een uitnodiging die je nog moet beantwoorden.
+- **Oranje:** je hebt iemand uitgedaagd en die heeft nog niet geaccepteerd.
+- **Groen:** er zijn uitdagingen en alles is geaccepteerd; er staat niets open.
+- Staat er zowel rood als oranje open, dan is de knop rood. Zonder actieve uitdagingen blijft de knop blauw.
+

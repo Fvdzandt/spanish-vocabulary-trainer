@@ -1,3 +1,4 @@
+// v8.02: knop toont aantal uitdagingen; kleur rood (te beantwoorden), oranje (wacht op acceptatie), groen (alles geaccepteerd).
 // v8.01: telling gelijk aan Mijn uitdagingen (gespeeld, geweigerd en verlopen tellen niet mee) en periodiek verversen.
 // v7.88: home-overzicht van ontvangen en verstuurde openstaande uitdagingen.
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
@@ -15,11 +16,16 @@ function render(received,sent,active){
  if(panel)panel.hidden=false;
  if(incoming)incoming.textContent=`📩 ${received.length} nieuwe uitdaging${received.length===1?'':'en'} van: ${label(received)}`;
  if(outgoing)outgoing.textContent=`⏳ ${sent.length} verstuurde uitdaging${sent.length===1?'':'en'} nog niet geaccepteerd door: ${label(sent)}`;
- if(badge){const total=received.length+sent.length;badge.hidden=!total;badge.textContent=total?`${total} openstaand`:'';badge.classList.toggle('has-open-challenges',total>0);}
- if(link)link.setAttribute('aria-label',`Uitdaging met medegebruikers: ${received.length} ontvangen en ${sent.length} verzonden openstaande uitdagingen`);
+ // Kleur van de knop: rood = nog een uitnodiging die jij moet beantwoorden, oranje = verstuurd en nog niet
+ // geaccepteerd, groen = alles geaccepteerd en verder niets open. Zonder actieve uitdagingen blijft de knop blauw.
+ const state=received.length?'red':sent.length?'orange':active>0?'green':'none';
+ const phrase={red:'nog te beantwoorden',orange:'wacht op acceptatie',green:'alles geaccepteerd',none:'geen uitdagingen'}[state];
+ if(link){if(state==='none')link.removeAttribute('data-challenge-state');else link.setAttribute('data-challenge-state',state);}
+ if(badge){badge.hidden=!active;badge.textContent=active?`${active} uitdaging${active===1?'':'en'}`:'';badge.classList.toggle('has-open-challenges',active>0);}
+ if(link)link.setAttribute('aria-label',active?`Uitdaging met medegebruikers: ${active} uitdaging${active===1?'':'en'}, ${phrase}`:'Uitdaging met medegebruikers');
  if(errorBox)errorBox.textContent='';
 }
-function reset(){if(activeCount)activeCount.textContent='Uitdagingen laden…';if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';}}
+function reset(){if(activeCount)activeCount.textContent='Uitdagingen laden…';if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';}if(link){link.removeAttribute('data-challenge-state');link.setAttribute('aria-label','Uitdaging met medegebruikers');}}
 async function update(snapshot,uid){
  const seq=++sequence,token=generation,now=Date.now(),received=[],sent=[];let active=0;
  try{
