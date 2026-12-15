@@ -44,9 +44,16 @@
 
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 7.96  
+**Huidige versie:** 7.97  
 **Bijgewerkt:** 15 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
+
+## Nieuw in versie 7.97
+
+- Niveautoetsen A1 · A2, Dagelijkse uitdaging en Oefen mijn fouten zijn verplaatst naar de keuzelijst **Oefenmodus**. Kies de modus en druk op **Oefenen** (index.html, app.js).
+- De losse knop Niveautoetsen is verwijderd; de knoppen Dagelijkse uitdaging en Oefen mijn fouten zijn verborgen maar blijven in de code bestaan, zodat de bestaande logica ongewijzigd werkt.
+- Oefen mijn fouten gebruikt de laatst gekozen gewone oefenmodus (meerkeuze, typen, luisteren of uitspraak), anders meerkeuze.
+- Versienummers bijgewerkt naar 7.97; FIRESTORE_INSTALLATIE_v7.97.md (regels ongewijzigd).
 
 ## Nieuw in versie 7.96
 
@@ -54,13 +61,13 @@
 - Elke uitdaging toont de exacte status, inclusief of de tegenstander al heeft geaccepteerd (gelezen uit responses).
 - Standaardnaam van een uitdaging: Uitdaging_DDMMYYYY_HHMMSS.
 - Het oude overzichtsblok uit challenge-notifications.js is verborgen; de rode teller op de hoofdpagina is ongewijzigd.
-- Versienummers bijgewerkt naar 7.96; bestand FIRESTORE_INSTALLATIE_v7.96.md (regels ongewijzigd).
+- Versienummers bijgewerkt naar 7.96; bestand FIRESTORE_INSTALLATIE_v7.97.md (regels ongewijzigd).
 
 ## Nieuw in versie 7.95
 
 - Niveautoetsen A1 en A2 (tests.html, tests.js, tests-data.json): 60 meerkeuzevragen per niveau met scorepercentage, uitslag (geslaagd vanaf 60%) en Fouten oefenen.
 - Knop **Niveautoetsen A1 · A2** op de hoofdpagina; bestanden toegevoegd aan de PWA-cache.
-- Voortgang per gebruiker in Firestore: users/{uid}/levelTests/progress (zie FIRESTORE_INSTALLATIE_v7.96.md; regels in firestore_level_tests.rules.txt).
+- Voortgang per gebruiker in Firestore: users/{uid}/levelTests/progress (zie FIRESTORE_INSTALLATIE_v7.97.md; regels in firestore_level_tests.rules.txt).
 
 ## Nieuw in versie 7.71
 

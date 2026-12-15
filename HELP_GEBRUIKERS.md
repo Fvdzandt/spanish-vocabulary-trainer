@@ -81,3 +81,8 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Uitdagingen die jij al hebt gespeeld terwijl de tegenstander nog moet spelen, staan apart onder het overzicht.
 - De naam van een nieuwe uitdaging is standaard **Uitdaging_DDMMYYYY_HHMMSS**; je kunt de naam zelf aanpassen.
 
+#### Oefenmodus uitgebreid (v7.97)
+- Bij **Oefenmodus** kies je nu ook **🎓 Niveautoetsen A1 · A2**, **🎮 Dagelijkse uitdaging · 10 vragen** en **🎯 Oefen mijn fouten**.
+- Druk na je keuze op **Oefenen** om te starten. De losse knoppen op de hoofdpagina zijn verwijderd.
+- **Oefen mijn fouten** gebruikt de laatst gekozen gewone oefenmodus (meerkeuze, typen, luisteren of uitspraak).
+
