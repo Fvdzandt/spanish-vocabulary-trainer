@@ -99,3 +99,8 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - De groene knop heet nu **Start Oefenen: …**; achter de dubbele punt staat de oefenmodus die je hebt gekozen, bijvoorbeeld "Start Oefenen: Niveautoetsen A1 · A2".
 - Wijzig je de keuze bij **Oefenmodus**, dan past de knoptekst meteen aan.
 
+#### Uitdaging maken en statusoverzicht (v8.01)
+- Het statusoverzicht toont alleen regels waar een aantal boven 0 staat; de totaalregel is vervallen.
+- Onder **Naam van de wedstrijd** staat uitleg over de standaardnaam: Uitdaging_DDMMYYYY_HHMMSS (datum en tijd).
+- **Wie wil je uitdagen?** en **Aantal vragen** staan naast elkaar; daaronder staan de knoppen Gebruikers vernieuwen en Verstuur uitdaging.
+

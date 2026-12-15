@@ -1,4 +1,4 @@
-// v8.00: telling gelijk aan Mijn uitdagingen (gespeeld, geweigerd en verlopen tellen niet mee) en periodiek verversen.
+// v8.01: telling gelijk aan Mijn uitdagingen (gespeeld, geweigerd en verlopen tellen niet mee) en periodiek verversen.
 // v7.88: home-overzicht van ontvangen en verstuurde openstaande uitdagingen.
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';

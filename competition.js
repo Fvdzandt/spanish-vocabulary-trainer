@@ -112,16 +112,17 @@ $('loadAllScores').addEventListener('click',async()=>{
   function renderChallengeSummary(c){
  const box=$('challengeStatusSummary');if(!box)return;box.replaceChildren();
  const add=(text,strong)=>{const line=document.createElement(strong?'strong':'div');line.textContent=text;box.append(line);};
- const list=a=>a.length?a.join(', '):'geen';
+ const list=a=>a.join(', ');
+ // Alleen regels tonen waarvan het aantal groter is dan 0; geen totaalregel.
  add('\uD83C\uDFC6 Openstaande uitdagingen',true);
- add(c.total+' '+plural(c.total,'uitdaging','uitdagingen')+' in je lijst');
- add('\uD83D\uDCE9 '+c.incoming.length+' '+plural(c.incoming.length,'nieuwe uitnodiging','nieuwe uitnodigingen')+' van: '+list(c.incoming));
- add('\u23F3 '+c.outgoing.length+' '+plural(c.outgoing.length,'verstuurde uitdaging','verstuurde uitdagingen')+' nog niet geaccepteerd door: '+list(c.outgoing));
- add('\u2705 '+c.accepted.length+' '+plural(c.accepted.length,'geaccepteerde uitdaging','geaccepteerde uitdagingen')+', klaar om te spelen, met: '+list(c.accepted));
- add('\uD83D\uDEAB '+c.declined.length+' '+plural(c.declined.length,'geweigerde uitdaging','geweigerde uitdagingen')+': '+list(c.declined));
- add('\uD83D\uDD12 '+c.closed.length+' '+plural(c.closed.length,'gesloten uitdaging','gesloten uitdagingen')+' (verlopen): '+list(c.closed));
- add('Totaal: '+c.incoming.length+' + '+c.outgoing.length+' + '+c.accepted.length+' + '+c.declined.length+' + '+c.closed.length+' = '+c.total);
- add('\uD83C\uDFC1 Daarnaast door jou gespeeld, wacht op tegenstander (niet in de lijst): '+list(c.waiting));
+ if(c.total>0)add(c.total+' '+plural(c.total,'uitdaging','uitdagingen')+' in je lijst');
+ if(c.incoming.length)add('\uD83D\uDCE9 '+c.incoming.length+' '+plural(c.incoming.length,'nieuwe uitnodiging','nieuwe uitnodigingen')+' van: '+list(c.incoming));
+ if(c.outgoing.length)add('\u23F3 '+c.outgoing.length+' '+plural(c.outgoing.length,'verstuurde uitdaging','verstuurde uitdagingen')+' nog niet geaccepteerd door: '+list(c.outgoing));
+ if(c.accepted.length)add('\u2705 '+c.accepted.length+' '+plural(c.accepted.length,'geaccepteerde uitdaging','geaccepteerde uitdagingen')+', klaar om te spelen, met: '+list(c.accepted));
+ if(c.declined.length)add('\uD83D\uDEAB '+c.declined.length+' '+plural(c.declined.length,'geweigerde uitdaging','geweigerde uitdagingen')+': '+list(c.declined));
+ if(c.closed.length)add('\uD83D\uDD12 '+c.closed.length+' '+plural(c.closed.length,'gesloten uitdaging','gesloten uitdagingen')+' (verlopen): '+list(c.closed));
+ if(c.waiting.length)add('\uD83C\uDFC1 Daarnaast door jou gespeeld, wacht op tegenstander (niet in de lijst): '+list(c.waiting));
+ if(!c.total&&!c.waiting.length)add('Geen openstaande uitdagingen.');
 }
   async function loadMyChallenges(){
  const current=user,button=$('refreshMyChallenges'),box=$('myChallengesList'),status=$('myChallengesStatus');if(!current)return;
