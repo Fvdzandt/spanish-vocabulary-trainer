@@ -37,7 +37,7 @@ https://fvdzandt.github.io/spanish-vocabulary-trainer/
 Zo werkt het:
 1. Open de link op je computer of Android-telefoon.
 2. Klik op Inloggen met Google en gebruik het Google-account ${email} waarmee je bent uitgenodigd.
-3. Kies één of meerdere categorieën: woorden, werkwoorden, onregelmatige werkwoorden en de twee categorieën met vervoegingen.
+3. Kies één of meerdere categorieën: woorden, werkwoorden, onregelmatige werkwoorden en de twee categorieën met vervoegingen, getallen, kloktijden en jaardagen.
 4. Kies het aantal vragen en start een oefensessie.
 5. Selecteer steeds één van de vier Spaanse antwoorden. Je ziet het juiste antwoord en kunt de Spaanse uitspraak beluisteren.
 6. De app onthoudt je leerresultaten en oefent moeilijke woorden vaker. Je kunt je eigen statistieken bekijken en resetten.

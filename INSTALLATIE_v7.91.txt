@@ -1,0 +1,10 @@
+Spaanse woordentrainer v7.91 - acht categorieen
+
+1. Maak eerst een back-up van de bestaande app en Google Sheet.
+2. Kopieer de tabbladen Kloktijden en Jaardagen (A:H) uit het bijgewerkte Excel-bestand naar het Google Sheets-document dat de app al gebruikt. Houd tabbladnamen exact gelijk. De app leest GEEN lokale .xlsx rechtstreeks.
+3. Vervang in de bestaande GitHub Pages repository uitsluitend de zes bestanden uit deze ZIP: app.js, index.html, sw.js, admin.js, help.html en HELP_GEBRUIKERS.md. Laat alle overige bestanden staan.
+4. Publiceer de site en laad de app opnieuw. Controleer de weergegeven versie.
+5. Log in als beheerder, ga naar Settings > Account en beheer > Admin > Importeer woorden uit Google Sheets. Verleen toestemming en controleer de melding.
+6. Test Woorden, Kloktijden, Jaardagen, persoonlijke scores en de bestaande uitdagingen.
+
+Let op: bestaande document-IDs worden niet veranderd. De import schrijft wel woorden naar Firestore; voer deze pas uit nadat de back-up gemaakt is. Firebase-regels en live werking zijn hier niet getest. De A1-examenpool bevat nu ook de twee nieuwe categorieen.

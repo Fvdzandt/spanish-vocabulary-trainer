@@ -62,3 +62,8 @@ De uitnodiging wordt binnen de app afgeleverd. Handmatig e-mailadressen invoeren
 
 ### Uitdagingen (v7.75)
 Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De ranglijst staat op de uitdagingenpagina en telt alleen volledig gespeelde duels.
+
+### Nieuwe oefencategorieën (v7.91)
+- **Kloktijden:** oefen alle 288 tijden in stappen van vijf minuten.
+- **Jaardagen:** oefen alle 366 kalenderdatums, inclusief 29 februari.
+- De beheerder importeert deze via de gelijknamige tabbladen in het gekoppelde Google Sheets-document.
