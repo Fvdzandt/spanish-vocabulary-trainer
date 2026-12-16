@@ -82,7 +82,9 @@ function scheduleNext(){if(timer&&timer!=='saving'){clearTimeout(timer);timer=nu
 $('pauseQuestion').addEventListener('click',()=>{if(!session)return;paused=!paused;$('pauseQuestion').textContent=translateStatus(paused?'▶ Hervatten':'⏸ Pauze');$('nextQuestion').disabled=!answerReady;if(paused){if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}setStatusText('feedback',($('feedback').dataset.statusSource||'')+' · Gepauzeerd');}else{if(answerReady)scheduleNext();else setStatusText('feedback','');}});
 
 let dailyStartTimer=null;
-function cancelDailyStart(){if(dailyStartTimer!==null){clearTimeout(dailyStartTimer);dailyStartTimer=null;practiceVariant=null;}}
+const dailyCountdownTexts=['De uitdaging begint over 1 seconde…','De uitdaging begint over 1 seconde…','Challenge starts in 1 second…','El desafío empieza en 1 segundo…'];
+function clearDailyCountdown(){const el=$('status');if(el&&dailyCountdownTexts.includes(el.dataset.statusSource||el.textContent)){status('');}}
+function cancelDailyStart(){if(dailyStartTimer!==null){clearTimeout(dailyStartTimer);dailyStartTimer=null;practiceVariant=null;clearDailyCountdown();}}
 function startSpecial(variant){
  cancelDailyStart();
  if(!allowed){status('Log eerst in om te oefenen.');return;}
@@ -92,8 +94,8 @@ function startSpecial(variant){
   if(variant==='daily'&&pool().length<1){status('Geen woorden beschikbaar voor de daguitdaging.');practiceVariant=null;return;}
   if(variant==='daily'){
    const lang=localStorage.getItem('spaans-a1-ui-language')||'nl';
-   status(lang==='es'?'El desafío empieza en 1 segundo…':lang==='en'?'Challenge starts in 1 second…':'De uitdaging begint over 3 seconden…');
-   dailyStartTimer=setTimeout(()=>{dailyStartTimer=null;if(!allowed||practiceVariant!=='daily')return;try{start(false);}catch(e){practiceVariant=null;status('Oefening starten mislukt: '+e.message);}},1000);
+   status(lang==='es'?'El desafío empieza en 1 segundo…':lang==='en'?'Challenge starts in 1 second…':'De uitdaging begint over 1 seconde…');
+   dailyStartTimer=setTimeout(()=>{dailyStartTimer=null;clearDailyCountdown();if(!allowed||practiceVariant!=='daily')return;try{start(false);}catch(e){practiceVariant=null;status('Oefening starten mislukt: '+e.message);}},1000);
   }else start(false);
  }catch(e){practiceVariant=null;status('Oefening starten mislukt: '+e.message);}
 }

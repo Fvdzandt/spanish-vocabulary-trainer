@@ -1,28 +1,8 @@
-## Correctie versieaanduiding 8.29
-- Hoofdscherm, metadata, instellingsschermen en actuele versieteksten gelijkgetrokken naar 8.29.
-- Assetverwijzingen gebruiken v=8.29 om browsercache te verversen.
-- Historische wijzigingsinformatie van v8.26 behouden.
-- Serviceworker sw.js niet inbegrepen; voor een volledige cache-release moet de huidige sw.js worden bijgewerkt.
-
-## Aanvulling versie 8.29: uitlijning beheerheader
-- Vorig scherm en Sluiten (×) staan nu binnen de blauwe header van Beheer, met gelijke marges en mobiele opmaak.
-- De bestaande knoppen en eventhandlers zijn behouden.
-- De versietekst in de beheerheader is gecorrigeerd naar 8.29.
-
-## Versie 8.29: Settings-menu en documentatie
-- Mijn gebruikersnaam verplaatst naar Onderhoud en informatie.
-- Contact met beheerder is een zelfstandige knop direct boven Admin.
-- Admin staat als eigen categorie onderaan en blijft alleen voor beheerders zichtbaar.
-- De lege categorie Account en beheer is verwijderd.
-- Geïntegreerde en losse handleidingen in NL, EN en ES bijgewerkt.
-- Geen wijzigingen in Firebase-regels, rechten of berichtenopslag.
-
-## Nieuw in versie 8.29
-- Berichten van gebruikers is een eigen uitklapmenu onder Admin, boven Uitdagingenbeheer.
-- Nieuwe berichten worden geteld; Firestore-regels Fire6_v8.29.txt zijn nodig voor de berichtenfunctie.
-
-## Nieuw in versie 8.27
-- Contact met beheerder, Mijn berichten, beantwoorden en fout melden vanuit een oefenvraag.
+## Correctie v8.29: Dagelijkse uitdaging aftelling
+- Nederlandse melding gecorrigeerd van 3 seconden naar 1 seconde, gelijk aan de daadwerkelijke timer van 1000 ms.
+- De aftelmelding wordt verwijderd bij het starten of annuleren van de dagelijkse uitdaging.
+- Geen wijzigingen aan Firebase, wedstrijd-uitdagingen of overige oefenmodi.
+- JavaScript-syntaxis gecontroleerd; browser- en PWA-test nog niet uitgevoerd.
 
 #### Versie 7.90
 - Het uitdagingenoverzicht is verplaatst van de blauwe startpaginaheader naar het witte welkomstvak op de pagina Spaanse uitdagingen. De rode teller op de startknop blijft behouden.

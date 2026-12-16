@@ -1,0 +1,1 @@
+Vervang app.js in de bestaande v8.29 repository. README.md bevat de aanvullende wijzigingsnotitie. Laat index.html en alle overige bestanden ongewijzigd. Vernieuw de PWA-cache als de oude JavaScript-versie nog zichtbaar is.
