@@ -1,6 +1,6 @@
 # Entrenador de vocabulario español A1
 
-Version 8.15 / Versie 8.15 / Versión 8.15
+Version 8.16 / Versie 8.16 / Versión 8.16
 
 
 ## 1. Primeros pasos
@@ -134,3 +134,7 @@ Una aplicación web no puede garantizar que se cierre por completo en Android, i
 
 Si no ves los cambios, recarga la página o reinicia la PWA y verifica que todos los archivos correspondan a la misma versión.
 
+
+
+### v8.16
+La ayuda de cada pregunta y el estado del avance automático utilizan el idioma seleccionado en Configuración.

@@ -1,6 +1,6 @@
 # Spanish Vocabulary Trainer A1
 
-Version 8.15 / Versie 8.15 / Versión 8.15
+Version 8.16 / Versie 8.16 / Versión 8.16
 
 
 ## 1. Getting started
@@ -134,3 +134,7 @@ Unexpected automatic next question? Check Never advance automatically, confirm s
 
 For stale content, reload the page or restart the PWA and make sure all files belong to the same release.
 
+
+
+### v8.16
+Question help and the automatic progression status both follow the language selected in Settings.

@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.15 / Versie 8.15 / Versión 8.15
+Version 8.16 / Versie 8.16 / Versión 8.16
 
 
 ## 1. Beginnen
@@ -134,3 +134,7 @@ Gaat een vraag toch automatisch verder? Controleer Nooit automatisch doorgaan, d
 
 Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en controleer of alle bestanden van dezelfde appversie zijn geplaatst.
 
+
+
+### v8.16
+De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.

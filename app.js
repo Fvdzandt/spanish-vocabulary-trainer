@@ -61,8 +61,10 @@ async function answer(ok,button){if(!session||!current||timer)return;timer='savi
   clampInput(count,1,100,10);clampInput(delay,0,10,2);
   try{disable.checked=localStorage.getItem('spaans-v813-disable-auto-advance')==='true';}catch(_){}
   const countSummary=$('questionCountSummary'),delaySummary=$('autoAdvanceSummary');
-  function updateSummaries(){countSummary.textContent='('+count.value+' vragen)';delaySummary.textContent='('+(disable.checked?'Nooit automatisch doorgaan':delay.value==='0'?'Uit':delay.value+' '+(delay.value==='1'?'seconde':'seconden'))+')';}
+  function updateSummaries(){countSummary.textContent='('+count.value+' vragen)';const lang=['nl','en','es'].includes(localStorage.getItem('spaans-a1-ui-language'))?localStorage.getItem('spaans-a1-ui-language'):'nl';const labels={nl:{never:'Nooit automatisch doorgaan',off:'Uit',second:'seconde',seconds:'seconden'},en:{never:'Never advance automatically',off:'Off',second:'second',seconds:'seconds'},es:{never:'No avanzar nunca automáticamente',off:'Desactivado',second:'segundo',seconds:'segundos'}}[lang];delaySummary.textContent='('+(disable.checked?labels.never:delay.value==='0'?labels.off:delay.value+' '+(delay.value==='1'?labels.second:labels.seconds))+')';}
   updateSummaries();
+  window.addEventListener('storage',e=>{if(e.key==='spaans-a1-ui-language')updateSummaries();});
+  $('uiLanguageChoice')?.addEventListener('change',()=>setTimeout(updateSummaries,0));
   count.addEventListener('confirmed-setting',()=>{const v=clampInput(count,1,100,10);try{localStorage.setItem('spaans-v63-question-count',String(v));}catch(_){}updateSummaries();});
   disable.addEventListener('change',()=>{try{localStorage.setItem('spaans-v813-disable-auto-advance',String(disable.checked));}catch(_){}updateSummaries();if(timer&&timer!=='saving')clearTimeout(timer);timer=null;if(session&&answerReady&&!paused)scheduleNext();});
   delay.addEventListener('confirmed-setting',()=>{const v=clampInput(delay,0,10,2);try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}updateSummaries();if(session&&answerReady&&!paused){if(timer&&timer!=='saving')clearTimeout(timer);timer=null;scheduleNext();}});
@@ -120,7 +122,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.15';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.16';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
