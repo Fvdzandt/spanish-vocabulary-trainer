@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.23 / Versie 8.23 / Versión 8.23
+Version 8.24 / Versie 8.24 / Versión 8.24
 
 
 ## 1. Beginnen
@@ -136,13 +136,13 @@ Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en contr
 
 
 
-### v8.23
+### v8.24
 De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.
 
-### v8.23
+### v8.24
 Statussen voor aantal vragen en automatisch doorgaan worden direct vertaald bij taalwissel.
 
-### v8.23
+### v8.24
 Feedback, microfoon-, account-, leerreeks- en beheermeldingen volgen direct de gekozen taal.
 
 ## 17. Statusmeldingen en taalwissel
@@ -155,11 +155,14 @@ Bij spraakoefeningen kun je Luisteren..., Geen spraak herkend, een melding over 
 
 Bij inloggen, laden, opslaan en beheer verschijnen meldingen zoals Niet ingelogd, Woorden ophalen mislukt, Opslaan mislukt, Gebruikers bijgewerkt en Uitnodiging gekopieerd. Technische foutdetails kunnen onvertaald blijven. Beheeracties zijn alleen beschikbaar voor admins.
 
-### v8.23
+### v8.24
 Het hoofdscherm heeft een vernieuwde titel, duidelijkere oefenknoppen en overzichtelijke kaarten; de werking is gelijk gebleven.
 
-### v8.23
+### v8.24
 Afsluiten opent een apart scherm met uitleg voor browser of PWA. Alleen Terug naar de app keert terug naar het hoofdscherm.
 
-### v8.23
+### v8.24
 Hoofdscherm: vertaalvelden staan onder elkaar. De drie hoofdknoppen en beide selectiepanelen hebben dezelfde breedte.
+
+### v8.24
+Mijn statistieken opent via het grafieksymbool rechtsonder in de header.

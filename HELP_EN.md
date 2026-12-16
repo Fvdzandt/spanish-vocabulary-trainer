@@ -1,6 +1,6 @@
 # Spanish Vocabulary Trainer A1
 
-Version 8.23 / Versie 8.23 / Versión 8.23
+Version 8.24 / Versie 8.24 / Versión 8.24
 
 
 ## 1. Getting started
@@ -136,13 +136,13 @@ For stale content, reload the page or restart the PWA and make sure all files be
 
 
 
-### v8.23
+### v8.24
 Question help and the automatic progression status both follow the language selected in Settings.
 
-### v8.23
+### v8.24
 Question count and automatic progression statuses update immediately when the language changes.
 
-### v8.23
+### v8.24
 Feedback, microphone, account, streak and administration messages update when the language changes.
 
 ## 17. Status messages and language switching
@@ -155,11 +155,14 @@ Speaking practice may display Listening..., No speech detected, an unsupported s
 
 Sign-in, loading, saving and administration may show Not signed in, Could not load words, Could not save, Users updated or Invitation copied. Technical error details may remain untranslated. Administration actions are available only to admins.
 
-### v8.23
+### v8.24
 The home screen has a clearer header, practice buttons and translator cards; functionality remains unchanged.
 
-### v8.23
+### v8.24
 Exit shows a dedicated screen with instructions to close the browser tab or leave the installed PWA. Return to app is the only control that returns to the home screen.
 
-### v8.23
+### v8.24
 Home screen: translation fields are stacked. The three main buttons and both selection panels have equal width.
+
+### v8.24
+Open My statistics using the chart icon at the bottom right of the header.
