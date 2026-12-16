@@ -1,3 +1,9 @@
+## Correctie versieaanduiding 8.29
+- Hoofdscherm, metadata, instellingsschermen en actuele versieteksten gelijkgetrokken naar 8.29.
+- Assetverwijzingen gebruiken v=8.29 om browsercache te verversen.
+- Historische wijzigingsinformatie van v8.26 behouden.
+- Serviceworker sw.js niet inbegrepen; voor een volledige cache-release moet de huidige sw.js worden bijgewerkt.
+
 ## Aanvulling versie 8.29: uitlijning beheerheader
 - Vorig scherm en Sluiten (×) staan nu binnen de blauwe header van Beheer, met gelijke marges en mobiele opmaak.
 - De bestaande knoppen en eventhandlers zijn behouden.
