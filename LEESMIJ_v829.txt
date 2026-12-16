@@ -1,0 +1,22 @@
+Spaanse A1-app - Settings menu wijziging v8.29
+
+Nieuwe indeling:
+- Oefenen
+- Weergave en geluid
+- Onderhoud en informatie (met Mijn gebruikersnaam)
+- Contact met beheerder
+- Admin (alleen voor admins, onderaan)
+
+Account en beheer vervalt.
+
+Omdat het volledige originele versie-8.28-bestand niet beschikbaar was, bevat dit ZIP-bestand een patch voor de actuele GitHub-map, geen vervangende index.html. Hierdoor blijven alle overige functies behouden.
+
+Installatie op Windows met GitHub Desktop:
+1. Maak een back-up of commit van je huidige repository.
+2. Pak dit ZIP-bestand uit.
+3. Open een terminal in de uitgepakte map.
+4. Voer uit: python patch_settings_v829.py "C:\pad\naar\spanish-vocabulary-trainer"
+5. Controleer de wijzigingen in GitHub Desktop en publiceer met Commit en Push.
+
+De scriptwijziging verplaatst bestaande DOM-elementen. Ze wijzigt geen Firebase-rechten en maakt geen nieuwe admin-knop.
+Nog niet getest in een echte browser met de actuele v8.28-code.

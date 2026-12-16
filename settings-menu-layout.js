@@ -1,0 +1,58 @@
+/* Spaanse A1 v8.29: Settings menu reorganization. Moves existing DOM nodes, preserving IDs/listeners. */
+(()=>{
+'use strict';
+const settings=document.getElementById('settingsDialog');
+if(!settings)return;
+const list=settings.querySelector('.settings-items.modern-settings');
+const account=document.getElementById('settingsCategory2');
+const maintenance=document.getElementById('settingsCategory4');
+const username=document.getElementById('usernameSettings');
+const admin=document.getElementById('adminBtn');
+if(!list||!account||!maintenance||!username||!admin)return;
+if(document.getElementById('settingsAdminTopLevel'))return;
+const maintenanceBody=maintenance.querySelector('.settings-category-body');
+if(!maintenanceBody)return;
+// Keep the original username details and all its event handlers.
+maintenanceBody.prepend(username);
+// New independent top-level admin category. The original admin button is moved, not recreated.
+const adminCategory=document.createElement('details');
+adminCategory.id='settingsAdminTopLevel';
+adminCategory.className='settings-category';
+const summary=document.createElement('summary');summary.textContent='🔐 Admin';
+const adminBody=document.createElement('div');adminBody.className='settings-category-body';
+adminBody.append(admin);adminCategory.append(summary,adminBody);
+list.append(adminCategory);
+// Admin is visible only when the existing app has authorized and unhidden adminBtn.
+function updateAdmin(){adminCategory.hidden=admin.hidden;}
+new MutationObserver(updateAdmin).observe(admin,{attributes:true,attributeFilter:['hidden','style','class']});
+updateAdmin();
+// Contact is inserted by admin-messages.js asynchronously. Move its existing node once available.
+function moveContact(){const contact=document.getElementById('messageContactOpen');if(!contact)return false;
+ contact.classList.add('settings-contact-top-level');
+ list.insertBefore(contact,adminCategory);
+ if(typeof updateLanguage==='function')updateLanguage();
+ return true;}
+if(!moveContact()){
+ const observer=new MutationObserver(()=>{if(moveContact())observer.disconnect();});
+ observer.observe(settings,{childList:true,subtree:true});
+}
+// Remove the now-empty Account and administration category.
+account.remove();
+const languageLabels={nl:{admin:'🔐 Admin',contact:'✉ Contact met beheerder'},en:{admin:'🔐 Admin',contact:'✉ Contact administrator'},es:{admin:'🔐 Administración',contact:'✉ Contactar con administración'}};
+function updateLanguage(){const lang=localStorage.getItem('spaans-a1-ui-language')||'nl';const labels=languageLabels[lang]||languageLabels.nl;summary.textContent=labels.admin;const contact=document.getElementById('messageContactOpen');if(contact)contact.textContent=labels.contact;}
+window.addEventListener('spanishLanguageChanged',updateLanguage);
+const langSelect=document.getElementById('uiLanguageChoice');langSelect?.addEventListener('change',()=>setTimeout(updateLanguage,0));
+updateLanguage();
+const style=document.createElement('style');style.id='settings-menu-layout-v829';
+style.textContent=`
+#settingsDialog .settings-contact-top-level{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:64px!important;margin:16px 0!important;padding:14px 22px!important;text-align:left!important;border:1px solid #c5d7e9!important;border-radius:15px!important;background:#eaf2fb!important;color:#163e65!important;font-size:1rem!important;font-weight:750!important;box-shadow:0 3px 8px #163e6512!important}
+#settingsDialog .settings-contact-top-level:hover{background:#dceafb!important}
+#settingsDialog .settings-contact-top-level:focus-visible{outline:3px solid #f2be49!important;outline-offset:2px!important}
+#settingsDialog #settingsAdminTopLevel{width:100%!important;box-sizing:border-box!important;margin-top:16px!important}
+#settingsDialog #settingsAdminTopLevel>.settings-category-body{padding:14px!important}
+#settingsDialog #settingsAdminTopLevel #adminBtn{display:block!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important}
+#settingsDialog #settingsAdminTopLevel #adminBtn[hidden],#settingsDialog #settingsAdminTopLevel[hidden]{display:none!important}
+#settingsDialog #settingsCategory4 #usernameSettings{margin:10px 0 14px!important;width:100%!important;box-sizing:border-box!important}
+:root[data-theme="dark"] #settingsDialog .settings-contact-top-level{background:#213b55!important;color:#f3f8ff!important;border-color:#476781!important}
+`;document.head.append(style);
+})();
