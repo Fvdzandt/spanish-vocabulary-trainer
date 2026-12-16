@@ -125,3 +125,8 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - **Groen:** er zijn uitdagingen, alles is geaccepteerd en er staat niets open.
 - **Blauw:** geen actieve uitdagingen. Bij rood en oranje tegelijk is de knop rood.
 
+
+##### Adminbeheer (v8.05)
+- Open **Settings → Account en beheer → Admin**.
+- De beheerfuncties zijn gegroepeerd in gebruikers/uitnodigingen, woordenlijst, uitdagingen, onderhoud en adminuitleg.
+- Alleen de beheerder krijgt toegang. Reset van wedstrijdresultaten vraagt extra bevestiging.
