@@ -1,6 +1,6 @@
 # Spanish Vocabulary Trainer A1
 
-Version 8.19 / Versie 8.19 / Versión 8.19
+Version 8.20 / Versie 8.20 / Versión 8.20
 
 
 ## 1. Getting started
@@ -121,7 +121,7 @@ Close the admin window using × at the top right. Regular users do not have acce
 
 Use a current browser or install the PWA on Android or iPhone. On iPhone, open the site in Safari, choose Share → Add to Home Screen and enable opening as a web app if offered.
 
-Exit app attempts to close the window. Browsers and installed PWAs often prevent this, so a brief explanation appears instead. Close the browser tab manually, or use the phone home screen or recent apps.
+Exit app shows a brief, non-blocking instruction to close the browser tab manually. An installed PWA attempts to close and shows an instruction if this is blocked. Close the browser tab manually, or use the phone home screen or recent apps.
 
 A browser-based app cannot guarantee that it can close itself on Android, iPhone or desktop.
 
@@ -136,13 +136,13 @@ For stale content, reload the page or restart the PWA and make sure all files be
 
 
 
-### v8.19
+### v8.20
 Question help and the automatic progression status both follow the language selected in Settings.
 
-### v8.19
+### v8.20
 Question count and automatic progression statuses update immediately when the language changes.
 
-### v8.19
+### v8.20
 Feedback, microphone, account, streak and administration messages update when the language changes.
 
 ## 17. Status messages and language switching

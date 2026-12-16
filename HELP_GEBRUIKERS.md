@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.19 / Versie 8.19 / Versión 8.19
+Version 8.20 / Versie 8.20 / Versión 8.20
 
 
 ## 1. Beginnen
@@ -121,7 +121,7 @@ Het adminvenster heeft rechtsboven een × om te sluiten. Deze functies zijn niet
 
 Gebruik de app in een moderne browser of installeer de PWA op Android of iPhone. Op iPhone: open de website in Safari, kies Delen → Zet op beginscherm en open als webapp als die optie wordt aangeboden.
 
-Bij App afsluiten probeert de app het venster te sluiten. Browsers en geïnstalleerde webapps staan dat vaak niet toe; dan verschijnt een korte melding. Sluit in dat geval het browsertabblad of gebruik het startscherm of recente apps van je telefoon.
+Bij App afsluiten toont de webversie een korte, niet-blokkerende melding om het tabblad handmatig te sluiten. Een geïnstalleerde PWA probeert af te sluiten en toont een instructie als dit niet mogelijk is. Sluit in dat geval het browsertabblad of gebruik het startscherm of recente apps van je telefoon.
 
 De app kan zichzelf niet gegarandeerd volledig afsluiten op Android, iPhone of in een browser.
 
@@ -136,13 +136,13 @@ Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en contr
 
 
 
-### v8.19
+### v8.20
 De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.
 
-### v8.19
+### v8.20
 Statussen voor aantal vragen en automatisch doorgaan worden direct vertaald bij taalwissel.
 
-### v8.19
+### v8.20
 Feedback, microfoon-, account-, leerreeks- en beheermeldingen volgen direct de gekozen taal.
 
 ## 17. Statusmeldingen en taalwissel

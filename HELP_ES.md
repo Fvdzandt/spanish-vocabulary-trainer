@@ -1,6 +1,6 @@
 # Entrenador de vocabulario español A1
 
-Version 8.19 / Versie 8.19 / Versión 8.19
+Version 8.20 / Versie 8.20 / Versión 8.20
 
 
 ## 1. Primeros pasos
@@ -121,7 +121,7 @@ Cierra la ventana con × arriba a la derecha. Los usuarios normales no tienen ac
 
 Usa un navegador actualizado o instala la PWA en Android o iPhone. En iPhone, abre la web en Safari, pulsa Compartir → Añadir a pantalla de inicio y activa la opción de abrir como aplicación web si aparece.
 
-Salir de la aplicación intenta cerrar la ventana. Los navegadores y las PWA instaladas a menudo lo impiden; entonces aparece un aviso breve. Cierra la pestaña manualmente o usa la pantalla de inicio o las aplicaciones recientes del teléfono.
+Salir muestra un aviso breve, no bloqueante, para cerrar la pestaña manualmente. Una PWA instalada intenta cerrarse y muestra instrucciones si el sistema lo impide. Cierra la pestaña manualmente o usa la pantalla de inicio o las aplicaciones recientes del teléfono.
 
 Una aplicación web no puede garantizar que se cierre por completo en Android, iPhone o un navegador de escritorio.
 
@@ -136,13 +136,13 @@ Si no ves los cambios, recarga la página o reinicia la PWA y verifica que todos
 
 
 
-### v8.19
+### v8.20
 La ayuda de cada pregunta y el estado del avance automático utilizan el idioma seleccionado en Configuración.
 
-### v8.19
+### v8.20
 Los estados del número de preguntas y del avance automático se traducen inmediatamente al cambiar el idioma.
 
-### v8.19
+### v8.20
 Los mensajes de respuestas, micrófono, cuenta, racha y administración cambian al seleccionar otro idioma.
 
 ## 17. Mensajes de estado y cambio de idioma
