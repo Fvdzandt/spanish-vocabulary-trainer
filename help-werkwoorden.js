@@ -1,0 +1,1 @@
+window.SpanishHelpPages=window.SpanishHelpPages||{};window.SpanishHelpPages["Werkwoorden"]={"category": "Werkwoorden", "labels": {"nl": "Werkwoorden", "en": "Verbs", "es": "Verbos"}, "placeholder": {"nl": "Deze hulp wordt later verder uitgebreid.", "en": "This help section will be expanded later.", "es": "Esta sección de ayuda se ampliará más adelante."}};

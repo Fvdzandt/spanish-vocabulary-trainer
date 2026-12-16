@@ -1,0 +1,1 @@
+window.SpanishHelpPages=window.SpanishHelpPages||{};window.SpanishHelpPages["Jaardagen"]={"category": "Jaardagen", "labels": {"nl": "Jaardagen", "en": "Calendar days", "es": "Días del año"}, "placeholder": {"nl": "Deze hulp wordt later verder uitgebreid.", "en": "This help section will be expanded later.", "es": "Esta sección de ayuda se ampliará más adelante."}};

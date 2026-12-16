@@ -1,0 +1,1 @@
+window.SpanishHelpPages=window.SpanishHelpPages||{};window.SpanishHelpPages["Getallen"]={"category": "Getallen", "labels": {"nl": "Getallen", "en": "Numbers", "es": "Números"}, "placeholder": {"nl": "Deze hulp wordt later verder uitgebreid.", "en": "This help section will be expanded later.", "es": "Esta sección de ayuda se ampliará más adelante."}};

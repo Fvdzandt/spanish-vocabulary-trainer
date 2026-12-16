@@ -1,29 +1,18 @@
-(()=>{
-'use strict';
-const start=document.getElementById('start'),active=document.getElementById('activeExercise');
-if(!start||!active)return;
-const button=document.createElement('button');button.id='verbHelpOpen';button.type='button';button.textContent='?';button.title='Ayuda: verbos regulares';button.setAttribute('aria-label','Ayuda sobre la conjugación de verbos regulares');button.hidden=true;
-active.insertBefore(button,active.firstChild);
-const dialog=document.createElement('dialog');dialog.id='verbHelpDialog';dialog.setAttribute('aria-labelledby','verbHelpTitle');
-dialog.innerHTML=`<div class="verb-help-head"><h2 id="verbHelpTitle">¿Cómo se conjugan los verbos regulares?</h2><button type="button" id="verbHelpClose" aria-label="Cerrar ayuda">×</button></div>
-<p>En español, los verbos regulares terminan en <strong>-ar</strong>, <strong>-er</strong> o <strong>-ir</strong>. Para conjugarlos en <strong>presente de indicativo</strong>, quitamos la terminación del infinitivo y añadimos la terminación correspondiente a la persona.</p>
-<div class="verb-help-scroll"><table><caption>Presente de indicativo: tres modelos</caption><thead><tr><th scope="col">Pronombre personal</th><th scope="col">hablar (-ar)</th><th scope="col">comer (-er)</th><th scope="col">vivir (-ir)</th></tr></thead><tbody>
-<tr><th scope="row">yo</th><td>habl<strong>o</strong></td><td>com<strong>o</strong></td><td>viv<strong>o</strong></td></tr>
-<tr><th scope="row">tú</th><td>habl<strong>as</strong></td><td>com<strong>es</strong></td><td>viv<strong>es</strong></td></tr>
-<tr><th scope="row">él / ella / usted</th><td>habl<strong>a</strong></td><td>com<strong>e</strong></td><td>viv<strong>e</strong></td></tr>
-<tr><th scope="row">nosotros / nosotras</th><td>habl<strong>amos</strong></td><td>com<strong>emos</strong></td><td>viv<strong>imos</strong></td></tr>
-<tr><th scope="row">vosotros / vosotras</th><td>habl<strong>áis</strong></td><td>com<strong>éis</strong></td><td>viv<strong>ís</strong></td></tr>
-<tr><th scope="row">ellos / ellas / ustedes</th><td>habl<strong>an</strong></td><td>com<strong>en</strong></td><td>viv<strong>en</strong></td></tr></tbody></table></div>
-<h3>Ejemplos</h3><ul><li><strong>Yo hablo</strong> español.</li><li><strong>Tú comes</strong> una manzana.</li><li><strong>Nosotros vivimos</strong> en los Países Bajos.</li></ul>
-<p><strong>Recuerda:</strong> el pronombre personal puede omitirse: «Hablo español» significa «Yo hablo español». «Usted» y «ustedes» usan las terminaciones de tercera persona. Esta tabla muestra los verbos <em>regulares</em> en presente, no los verbos irregulares ni otros tiempos.</p><button type="button" id="verbHelpDone">Volver al ejercicio</button>`;
-document.body.append(dialog);
-const close=()=>dialog.close();dialog.querySelector('#verbHelpClose').addEventListener('click',close);dialog.querySelector('#verbHelpDone').addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
-button.addEventListener('click',()=>dialog.showModal());
-let regularStarted=false;
-start.addEventListener('click',()=>{regularStarted=true;queueMicrotask(update);});
-for(const id of ['dailyChallenge','practiceMistakes','stop','dailyHeaderBack']){const el=document.getElementById(id);if(el)el.addEventListener('click',()=>{regularStarted=false;update();});}
-function update(){button.hidden=!(regularStarted&&!active.hidden&&!document.getElementById('practice').hidden);if(button.hidden&&dialog.open)dialog.close();}
-new MutationObserver(update).observe(active,{attributes:true,attributeFilter:['hidden','style','class']});
-new MutationObserver(update).observe(document.getElementById('practice'),{attributes:true,attributeFilter:['hidden','style','class']});
-update();
+(()=>{'use strict';
+const active=document.getElementById('activeExercise');if(!active)return;
+const pages=window.SpanishHelpPages||{};
+const btn=document.createElement('button');btn.id='verbHelpOpen';btn.type='button';btn.textContent='?';btn.hidden=true;active.prepend(btn);
+const dialog=document.createElement('dialog');dialog.id='verbHelpDialog';dialog.innerHTML='<div class="verb-help-head"><h2 id="verbHelpTitle"></h2><button id="verbHelpClose" type="button" aria-label="Close">×</button></div><div id="helpPageBody"></div><button id="verbHelpDone" type="button"></button>';document.body.append(dialog);
+const title=dialog.querySelector('#verbHelpTitle'),body=dialog.querySelector('#helpPageBody'),done=dialog.querySelector('#verbHelpDone');
+let category=null;
+const texts={nl:{help:'Hulp',close:'Terug naar oefening',selection:'Woordselectie in deze vraag',pronoun:'Persoonsvorm'},en:{help:'Help',close:'Back to exercise',selection:'Word selection in this question',pronoun:'Subject pronoun'},es:{help:'Ayuda',close:'Volver al ejercicio',selection:'Selección de palabras de esta pregunta',pronoun:'Pronombre personal'}};
+function lang(){const v=document.getElementById('uiLanguageChoice')?.value||localStorage.getItem('uiLanguage')||document.documentElement.lang||'nl';return ['nl','en','es'].includes(v)?v:'nl';}
+function update(){btn.hidden=!category||active.hidden;const l=lang();btn.title=texts[l].help;btn.setAttribute('aria-label',texts[l].help);if(btn.hidden&&dialog.open)dialog.close();}
+function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function render(){const l=lang(),t=texts[l],page=pages[category];if(!page)return;title.textContent=t.help+' · '+page.labels[l];done.textContent=t.close;body.replaceChildren();body.append(node('p',t.selection+': '+page.labels[l]));if(page.forms){body.append(node('p',page.intro[l]));const wrap=node('div','');wrap.className='verb-help-scroll';const table=document.createElement('table');const caption=node('caption',page.labels[l]);table.append(caption);const tr=document.createElement('tr');tr.append(node('th',t.pronoun));Object.keys(page.forms).forEach(k=>tr.append(node('th',k)));const head=document.createElement('thead');head.append(tr);table.append(head);const tbody=document.createElement('tbody');page.pronouns.forEach((pronoun,i)=>{const row=document.createElement('tr');row.append(node('th',pronoun));Object.values(page.forms).forEach(forms=>row.append(node('td',forms[i])));tbody.append(row);});table.append(tbody);wrap.append(table);body.append(wrap,node('p',page.note[l]));}else body.append(node('p',page.placeholder[l]));}
+btn.addEventListener('click',()=>{render();dialog.showModal();});const close=()=>dialog.close();dialog.querySelector('#verbHelpClose').addEventListener('click',close);done.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
+window.addEventListener('spanishQuestionChanged',e=>{category=pages[e.detail?.category]?e.detail.category:null;update();if(dialog.open)render();});
+window.addEventListener('spanishQuestionStopped',()=>{category=null;update();});
+document.getElementById('uiLanguageChoice')?.addEventListener('change',()=>{update();if(dialog.open)render();});
+new MutationObserver(update).observe(active,{attributes:true,attributeFilter:['hidden']});update();
 })();
