@@ -1,0 +1,7 @@
+Installatie v8.27
+1. Maak een back-up van de bestaande app en Firestore-regels.
+2. Upload alle gewijzigde bestanden behalve Fire6_v8.27.txt naar dezelfde map in GitHub Pages. Behoud overige appbestanden.
+3. Firebase Console > Firestore Database > Rules: vervang de regels door de VOLLEDIGE inhoud van Fire6_v8.27.txt en klik Publish.
+4. Test met een gewone gebruiker en de beheerder. Controleer vooral dat een gebruiker geen berichten van anderen kan lezen en geen antwoord/status kan aanpassen.
+5. Controleer na publicatie de versie 8.27, en herlaad de PWA indien nodig.
+LET OP: Firestore-regels en gebruikersrechten zijn nog niet live getest. De berichtlimiet is client-side en geen harde beveiligingslimiet.

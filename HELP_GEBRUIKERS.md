@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.26 / Versie 8.26 / Versión 8.26
+Version 8.27 / Versie 8.27 / Versión 8.27
 
 
 ## 1. Beginnen
@@ -136,13 +136,13 @@ Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en contr
 
 
 
-### v8.26
+### v8.27
 De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.
 
-### v8.26
+### v8.27
 Statussen voor aantal vragen en automatisch doorgaan worden direct vertaald bij taalwissel.
 
-### v8.26
+### v8.27
 Feedback, microfoon-, account-, leerreeks- en beheermeldingen volgen direct de gekozen taal.
 
 ## 17. Statusmeldingen en taalwissel
@@ -155,20 +155,24 @@ Bij spraakoefeningen kun je Luisteren..., Geen spraak herkend, een melding over 
 
 Bij inloggen, laden, opslaan en beheer verschijnen meldingen zoals Niet ingelogd, Woorden ophalen mislukt, Opslaan mislukt, Gebruikers bijgewerkt en Uitnodiging gekopieerd. Technische foutdetails kunnen onvertaald blijven. Beheeracties zijn alleen beschikbaar voor admins.
 
-### v8.26
+### v8.27
 Het hoofdscherm heeft een vernieuwde titel, duidelijkere oefenknoppen en overzichtelijke kaarten; de werking is gelijk gebleven.
 
-### v8.26
+### v8.27
 Afsluiten opent een apart scherm met uitleg voor browser of PWA. Alleen Terug naar de app keert terug naar het hoofdscherm.
 
-### v8.26
+### v8.27
 Hoofdscherm: vertaalvelden staan onder elkaar. De drie hoofdknoppen en beide selectiepanelen hebben dezelfde breedte.
 
-### v8.26
+### v8.27
 Mijn statistieken opent via het grafieksymbool rechtsonder in de header.
 
-### v8.26
+### v8.27
 Snel vertalen staat onderaan het hoofdscherm. Open de uitklapbare sectie om te vertalen.
 
-### v8.26
+### v8.27
 Statistieken: de knoppen Vorig scherm en sluiten staan binnen de blauwe header.
+
+## 18. Berichten naar de beheerder
+
+Onder Settings → Account en beheer staat Contact met beheerder. Kies een type, onderwerp en bericht (maximaal 1.000 tekens) en druk op Verzenden. Onder Mijn berichten kun je de status en antwoorden bekijken. Tijdens een oefening kun je een fout melden bij de huidige vraag; de categorie en vraag worden meegestuurd. De administrator kan berichten beantwoorden, de status wijzigen, archiveren en verwijderen.

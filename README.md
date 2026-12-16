@@ -1,3 +1,11 @@
+## Nieuw in versie 8.27
+- Contact met beheerder en Mijn berichten voor gebruikers.
+- Berichteninbox voor administrator met antwoorden, statussen, archiveren en verwijderen.
+- Fout melden vanuit de actuele oefenvraag.
+- Firestore-regels in Fire6_v8.27.txt moeten afzonderlijk gepubliceerd worden.
+- Anti-spam in de client: maximaal één bericht per minuut per browsersessie, geen harde serverlimiet.
+- Live Firebase en browsergedrag nog niet getest.
+
 #### Versie 7.90
 - Het uitdagingenoverzicht is verplaatst van de blauwe startpaginaheader naar het witte welkomstvak op de pagina Spaanse uitdagingen. De rode teller op de startknop blijft behouden.
 
@@ -44,7 +52,7 @@
 
 # Spaanse A1-woordentrainer
 
-**Huidige versie:** 8.26  
+**Huidige versie:** 8.19  
 **Bijgewerkt:** 15 december 2026  
 **Type:** mobielvriendelijke webapp (PWA) voor Spaanse woordenschat op A1-niveau.
 
