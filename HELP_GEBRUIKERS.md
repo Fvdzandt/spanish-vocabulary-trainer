@@ -1,153 +1,136 @@
 # Spaanse woordentrainer A1
 
+Version 8.15 / Versie 8.15 / Versión 8.15
+
+
 ## 1. Beginnen
-1. Log in met je Google-account waarvoor je toegang hebt.
-2. Kies een oefenmodus op de hoofdpagina.
-3. Druk op **Oefenen**.
-4. Lees de vraag en geef je antwoord. Je ziet meteen of het goed is.
+
+- Log in met je Google-account waarvoor je toegang hebt.
+- Kies een oefenmodus op de hoofdpagina.
+- Druk op de groene knop Start Oefenen: … op de hoofdpagina; achter de dubbele punt staat je gekozen oefenmodus.
+- Lees de vraag en geef je antwoord. Je ziet meteen of het goed is.
 
 ## 2. Oefenmodi
-- **Meerkeuze:** kies de Spaanse vertaling van een Nederlands woord.
-- **Omgekeerd oefenen:** kies de Nederlandse betekenis van een Spaans woord.
-- **Zelf typen:** typ zelf het Spaanse antwoord.
-- **Luisteren:** luister naar het Spaanse woord en kies de betekenis.
-- **Uitspraak oefenen:** spreek het antwoord in via je microfoon. Geef de browser toestemming als daarom wordt gevraagd.
-- **A1-examen:** oefen met 50 vragen en bekijk je resultaat.
-- **Spaanse gesprekjes:** oefen alledaagse situaties met korte dialogen.
 
+- Meerkeuze: kies de Spaanse vertaling van een Nederlands woord.
+- Meerkeuze (Spaans → Nederlands): kies de Nederlandse betekenis van een Spaans woord.
+- Zelf typen: typ zelf het Spaanse antwoord.
+- Luisteren: luister naar het Spaanse woord en kies de betekenis.
+- Uitspraak: spreek het antwoord in via je microfoon. Geef de browser toestemming als daarom wordt gevraagd.
+- A1-examen: oefen met 50 vragen en bekijk je resultaat.
+- Spaanse gesprekjes: oefen alledaagse situaties met korte dialogen.
 Bij meerkeuze en vergelijkbare oefeningen komen de antwoordopties uit dezelfde woordgroep als de vraag.
 
-## 3. Knoppen tijdens het oefenen
-- **Herhaal uitspraak:** luister nogmaals naar de Spaanse uitspraak.
-- **Pauze:** zet automatisch doorgaan tijdelijk stil. Je kunt tijdens pauze gewoon antwoorden.
-- **Stop:** beëindig de oefensessie.
-- **Volgende:** ga na een antwoord meteen naar de volgende vraag.
+Uitspraak (Spaans → Spaans): je ziet alleen een Spaans woord. Tik op Start microfoon en spreek het woord uit. De browser controleert welk woord is herkend, niet hoe goed je accent is.
 
-Als automatisch doorgaan aanstaat, begint de ingestelde wachttijd **pas nadat je antwoord hebt gegeven**.
 
-## 4. Settings
-- **Aantal vragen:** kies 1 tot en met 100 vragen per oefensessie. Het A1-examen gebruikt 50 vragen.
-- **Automatisch doorgaan:** kies 0 tot en met 10 seconden. Bij 0 ga je handmatig verder.
-- **Leerniveau:** kies Alle niveaus, Nieuw, Oefenen, Beheerst of Vandaag herhalen.
-- **Kleurthema:** kies Systeem, Licht of Donker.
-- **Automatische Spaanse uitspraak:** zet het automatisch uitspreken aan of uit.
-- **Uitloggen:** meld je af via de groene knop onderaan Settings.
+## 3. Extra uitdagingen
 
-## 5. Voortgang en leerreeks
-Open **Mijn statistieken** of **Leerreeks** om je oefenresultaten en voortgang te bekijken. Je resultaten zijn gekoppeld aan je ingelogde account. Gebruik **Mijn statistieken resetten** alleen als je bewust opnieuw wilt beginnen.
+- 📊 Status van uitdagingen: bovenaan de pagina Spaanse uitdagingen zie je per status hoeveel uitdagingen er zijn en met wie: nieuwe uitnodigingen, verstuurd (nog niet geaccepteerd), geaccepteerd, geweigerd en gesloten. De som komt overeen met je lijst. Bij elke uitdaging staat de exacte status. De naam van een nieuwe uitdaging is standaard Uitdaging_DDMMYYYY_HHMMSS (datum en tijd). Regels met aantal 0 worden niet getoond. De knop Uitdaging met medegebruikers toont het aantal uitdagingen en is rood als je nog een uitnodiging moet beantwoorden, oranje als een tegenstander jouw uitdaging nog niet heeft geaccepteerd en groen als alles is geaccepteerd en er niets openstaat. De beheerder bepaalt het maximum aantal openstaande uitdagingen per gebruiker (0 t/m 100); bereik je dat maximum, dan staat er een melding onder Verstuur uitdaging en is de knop uitgegrijsd. Afgesloten uitdagingen (door beiden gespeeld, geweigerd of verlopen) tellen niet mee.
+- 🏆 Uitdaging met medegebruikers: kies een tegenstander uit de gebruikerslijst, selecteer 10, 20 of 50 vragen en druk op Verstuur uitdaging. Na succesvol versturen verschijnt een bevestiging. De andere gebruiker kan de uitnodiging in Mijn uitdagingen accepteren of weigeren. Beide spelers krijgen dezelfde vragen binnen 48 uur; de ranglijst toont gewonnen, gelijkgespeelde en verloren duels.
+- 🎓 Niveautoetsen A1 en A2: kies deze optie bij Oefenmodus en druk op Oefenen. Je maakt een meerkeuzetoets van 60 vragen per niveau. Je kunt tussentijds opslaan en later verdergaan, ook op een ander apparaat. Na afloop zie je je score in procenten en of je bent geslaagd (60% of hoger). Met Fouten oefenen herhaal je alleen de foute vragen.
+- 🎮 Dagelijkse uitdaging: oefen 10 vragen met wisselende oefenvormen en bekijk je dagscore.
+- 🎯 Oefen mijn fouten: herhaal woorden die je eerder fout had. Na drie opeenvolgende goede antwoorden verdwijnen ze uit deze selectie.
+Op de hoofdpagina staan Uitdaging met medegebruikers, Oefenen en Mijn statistieken. Niveautoetsen, Dagelijkse uitdaging en Oefen mijn fouten kies je bij Oefenmodus; druk daarna op Oefenen. Je hebt een ingelogd account nodig. Wedstrijden zijn bedoeld als onderlinge oefening; de scores worden niet onafhankelijk gecontroleerd.
 
-## 6. Snel vertalen
-Buiten een oefensessie kun je een Nederlands of Spaans woord of een zin invoeren. Wissel de vertaalrichting met de pijlen en kies **Google Translate openen**. De vertaling opent in een nieuw tabblad. Tijdens oefenen is Snel vertalen verborgen.
 
-## 7. Hulp en praktische tips
-- Tik linksboven op **?** om deze uitleg te openen; sluit met het kruisje.
+## 4. Knoppen tijdens het oefenen
+
+- Herhaal uitspraak: luister nogmaals naar de Spaanse uitspraak.
+- Pauze: zet automatisch doorgaan tijdelijk stil. Je kunt tijdens pauze gewoon antwoorden.
+- Stop: beëindig de oefensessie.
+- Volgende: ga na een antwoord meteen naar de volgende vraag.
+Als automatisch doorgaan aanstaat, begint de ingestelde wachttijd pas nadat je antwoord hebt gegeven .
+
+
+## 5. Settings
+
+- Aantal vragen: kies 1 tot en met 100 vragen per oefensessie. Het A1-examen gebruikt 50 vragen.
+- Automatisch doorgaan: kies 0 tot en met 10 seconden. Bij 0 ga je handmatig verder.
+- Leerniveau: kies Alle niveaus, Nieuw, Oefenen, Beheerst of Vandaag herhalen.
+- Kleurthema: kies Systeem, Licht of Donker.
+- Automatische Spaanse uitspraak: zet het automatisch uitspreken aan of uit.
+- Uitloggen: meld je af via de groene knop onderaan Settings.
+
+## 6. Voortgang en leerreeks
+
+Open Mijn statistieken of Leerreeks om je oefenresultaten en voortgang te bekijken. Je resultaten zijn gekoppeld aan je ingelogde account. Gebruik Mijn statistieken resetten alleen als je bewust opnieuw wilt beginnen.
+
+
+## 7. Snel vertalen
+
+Buiten een oefensessie kun je een Nederlands of Spaans woord of een zin invoeren. Wissel de vertaalrichting met de pijlen en kies Google Translate openen . De vertaling opent in een nieuw tabblad. Tijdens oefenen is Snel vertalen verborgen.
+
+
+## 8. Hulp en praktische tips
+
+- Open Settings → Gebruikershandleiding voor deze uitleg. Sluit het venster met het kruisje.
 - Controleer je internetverbinding als woorden of resultaten niet laden.
 - Controleer je geluid en microfoontoestemming als luisteren of spreken niet werkt.
 - Gebruik bij voorkeur een recente browser op je telefoon, tablet of computer.
 
+## 9. Adminbeheer
 
-## Uitdagingen met medegebruikers (v7.71)
-Kies in Uitdaging met medegebruikers een tegenstander uit de lijst, selecteer 10, 20 of 50 vragen en klik op Uitdagen. De ander ziet de uitnodiging in Mijn uitdagingen en kiest Accepteren of Weigeren. Na acceptatie start de test met Open uitdaging. De ranglijst telt alleen duels waarvoor beide scores beschikbaar zijn.
-### Uitdagingen met medegebruikers (v7.75)
-
-1. Open **Uitdaging met medegebruikers**.
-2. Kies een geregistreerde tegenstander uit de lijst.
-3. Kies **10, 20 of 50 vragen** en druk op **🏆 Verstuur uitdaging**.
-4. Na een succesvolle verzending verschijnt een bevestigingsvenster met beker, naam van de tegenstander en aantal vragen. Bij een fout verschijnt geen succesmelding.
-5. De uitgenodigde gebruiker ziet de uitnodiging bij **Mijn uitdagingen** en kan **Accepteren** of **Weigeren**.
-6. Na acceptatie opent de gebruiker de uitdaging en speelt dezelfde vragen.
-7. De ranglijst telt alleen volledig gespeelde duels en toont **Gewonnen, Gelijk en Verloren** per gebruiker.
-
-De uitnodiging wordt binnen de app afgeleverd. Handmatig e-mailadressen invoeren of wedstrijdcodes delen is niet nodig voor nieuwe uitdagingen.
-
-### Uitdagingen (v7.75)
-Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De ranglijst staat op de uitdagingenpagina en telt alleen volledig gespeelde duels.
-
-### Nieuwe oefencategorieën (v7.91)
-- **Kloktijden:** oefen alle 288 tijden in stappen van vijf minuten.
-- **Jaardagen:** oefen alle 366 kalenderdatums, inclusief 29 februari.
-- De beheerder importeert deze via de gelijknamige tabbladen in het gekoppelde Google Sheets-document.
-
-#### Niveautoetsen A1 en A2 (v7.95)
-- Open op de hoofdpagina **🎓 Niveautoetsen A1 · A2**.
-- Kies **Start A1** of **Start A2**. Elke toets heeft 60 meerkeuzevragen; bij een vraag met twee onderdelen moeten beide antwoorden juist zijn.
-- Met **Opslaan en terug** bewaar je je voortgang en ga je later verder, ook op een ander apparaat zodra je bent ingelogd.
-- Na afloop zie je je score in procenten en de uitslag (geslaagd bij 60% of hoger), plus je eerdere resultaten.
-- Met **Fouten oefenen** herhaal je alleen de vragen die fout waren.
-
-#### Status van uitdagingen (v7.96)
-- Bovenaan **Spaanse uitdagingen** zie je per status hoeveel uitdagingen er zijn en met wie: nieuwe uitnodigingen, verstuurd (nog niet geaccepteerd), geaccepteerd, geweigerd en gesloten. De som komt overeen met je lijst Mijn uitdagingen.
-- Bij elke uitdaging staat de exacte status, bijvoorbeeld "Geaccepteerd door Jim · klaar om te spelen".
-- Uitdagingen die jij al hebt gespeeld terwijl de tegenstander nog moet spelen, staan apart onder het overzicht.
-- De naam van een nieuwe uitdaging is standaard **Uitdaging_DDMMYYYY_HHMMSS**; je kunt de naam zelf aanpassen.
-
-#### Oefenmodus uitgebreid (v7.97)
-- Bij **Oefenmodus** kies je nu ook **🎓 Niveautoetsen A1 · A2**, **🎮 Dagelijkse uitdaging · 10 vragen** en **🎯 Oefen mijn fouten**.
-- Druk na je keuze op **Oefenen** om te starten. De losse knoppen op de hoofdpagina zijn verwijderd.
-- **Oefen mijn fouten** gebruikt de laatst gekozen gewone oefenmodus (meerkeuze, typen, luisteren of uitspraak).
-
-#### Rode teller bij uitdagingen (v7.98)
-- De rode teller bij **Uitdaging met medegebruikers** telt nieuwe uitnodigingen en door jou verstuurde uitdagingen die nog niet zijn geaccepteerd.
-- Uitdagingen die je al hebt gespeeld, die geweigerd zijn of verlopen, tellen niet mee.
-- De teller ververst automatisch, ook wanneer je terugkeert naar de hoofdpagina.
-
-#### Vertalingen aangevuld (v7.99)
-- Niveautoetsen, het statusoverzicht, de exacte uitdagingstatussen en de knoppen bij Spaanse uitdagingen zijn nu ook in het Engels en Spaans beschikbaar.
-- De handleiding in de app is in alle drie de talen bijgewerkt.
-
-#### Startknop toont de gekozen modus (v8.00)
-- De groene knop heet nu **Start Oefenen: …**; achter de dubbele punt staat de oefenmodus die je hebt gekozen, bijvoorbeeld "Start Oefenen: Niveautoetsen A1 · A2".
-- Wijzig je de keuze bij **Oefenmodus**, dan past de knoptekst meteen aan.
-
-#### Uitdaging maken en statusoverzicht (v8.01)
-- Het statusoverzicht toont alleen regels waar een aantal boven 0 staat; de totaalregel is vervallen.
-- Onder **Naam van de wedstrijd** staat uitleg over de standaardnaam: Uitdaging_DDMMYYYY_HHMMSS (datum en tijd).
-- **Wie wil je uitdagen?** en **Aantal vragen** staan naast elkaar; daaronder staan de knoppen Gebruikers vernieuwen en Verstuur uitdaging.
-
-#### Kleur en aantal op de knop Uitdaging met medegebruikers (v8.02)
-- De knop toont het aantal actieve uitdagingen, bijvoorbeeld "4 uitdagingen".
-- **Rood:** je hebt een uitnodiging die je nog moet beantwoorden.
-- **Oranje:** je hebt iemand uitgedaagd en die heeft nog niet geaccepteerd.
-- **Groen:** er zijn uitdagingen en alles is geaccepteerd; er staat niets open.
-- Staat er zowel rood als oranje open, dan is de knop rood. Zonder actieve uitdagingen blijft de knop blauw.
-
-#### Maximum aantal openstaande uitdagingen (v8.03)
-- De beheerder stelt in hoeveel uitdagingen je tegelijk open mag hebben (0 t/m 100).
-- Alleen uitdagingen die je zelf hebt verstuurd tellen mee. Afgesloten uitdagingen (door beiden gespeeld, geweigerd of verlopen) tellen niet mee.
-- Heb je het maximum bereikt, dan staat er een melding onder **Verstuur uitdaging** en is de knop uitgegrijsd. Zodra een uitdaging is afgesloten kun je weer een nieuwe versturen.
-- Bij 0 is het versturen van uitdagingen uitgeschakeld.
-
-**Beheerder:** open Beheer en vul onder **🏆 Uitdagingen** het maximum in; klik op **Opslaan**. Zonder instelling geldt 10.
-
-#### Kleur van de knop Uitdaging met medegebruikers (v8.04)
-- **Rood:** je hebt een uitnodiging die jij nog moet accepteren (of weigeren).
-- **Oranje:** je hebt iemand uitgedaagd en die heeft nog niet geaccepteerd.
-- **Groen:** er zijn uitdagingen, alles is geaccepteerd en er staat niets open.
-- **Blauw:** geen actieve uitdagingen. Bij rood en oranje tegelijk is de knop rood.
+Alle beheerfuncties staan onder Settings → Account en beheer → Admin. Gebruik de uitklapmenu’s voor gebruikers en uitnodigingen, woordenlijstimport, uitdagingenlimiet, wedstrijdresultaten en adminuitleg. Alleen de beheerder heeft toegang.
 
 
-##### Adminbeheer (v8.05)
-- Open **Settings → Account en beheer → Admin**.
-- De beheerfuncties zijn gegroepeerd in gebruikers/uitnodigingen, woordenlijst, uitdagingen, onderhoud en adminuitleg.
-- Alleen de beheerder krijgt toegang. Reset van wedstrijdresultaten vraagt extra bevestiging.
+## 10. Woordselecties en vraaghulp
 
-##### v8.06
-- Adminmenu: alle zes uitklapknoppen gelijk uitgelijnd.
+Selecteer de gewenste woordcategorieën in de oefeninstellingen. De beschikbare selecties zijn Woorden, Werkwoorden, Onregelmatige werkwoorden, Regelmatige vervoegingen, Onregelmatige vervoegingen, Getallen, Kloktijden en Jaardagen. Een oefensessie kan vragen uit meerdere geselecteerde categorieën bevatten.
 
-##### v8.07
-- Sluit het beheerscherm met het kruisje rechtsboven.
+Bij een actieve vraag verschijnt rechtsboven een rond vraagteken (?). Tik erop voor uitleg over de categorie van die specifieke vraag. De hulp volgt de huidige vraag, niet de oefenmodus. Je kunt het scherm sluiten met × of Terug naar oefening; je antwoord en voortgang blijven behouden.
 
-##### v8.08
-- Checkbox Nooit automatisch doorgaan beter zichtbaar in darkmode.
+De uitleg is beschikbaar in Nederlands, Engels of Spaans volgens de gekozen taal in Settings. Regelmatige vervoegingen tonen een tabel in de tegenwoordige tijd met yo, tú, él/ella/usted, nosotros/as, vosotros/as en ellos/ellas/ustedes voor hablar (-ar), comer (-er) en vivir (-ir). Andere categorieën geven basisregels en voorbeelden: lidwoorden en meervoud, infinitieven, onregelmatige vormen, getallen, kloktijden en datums.
 
-##### v8.09
-- App afsluiten: als automatisch sluiten niet wordt toegestaan, volgt een korte melding voor browser of Android-PWA. Geen apart afsluitscherm meer.
 
-##### v8.10
-- Na starten van gewone oefeningen verschijnt rechtsboven een vraagteken. Dit opent Spaanse uitleg over de regelmatige vervoeging van -ar, -er en -ir in de tegenwoordige tijd, inclusief persoonlijke voornaamwoorden.
+## 11. Automatisch doorgaan
 
-##### v8.11
-- Vraagteken volgt de woordcategorie van de huidige vraag (onafhankelijk van oefenmodus) en toont de taal uit Settings. Acht aparte helpbestanden; zeven zijn voorlopig placeholders.
+Open Settings → Oefenen → Automatisch doorgaan. Bij Wachttijd na antwoord kun je 0 tot 10 seconden instellen. De teller begint pas nadat je antwoord hebt gegeven. 0 schakelt de timer uit.
 
-##### v8.12
-- Alle acht categorieen hebben nu contextuele help; de zeven overige categorieen bevatten basisregels, voorbeelden en tips in NL/EN/ES.
+Vink Nooit automatisch doorgaan aan als je iedere volgende vraag zelf wilt starten. De samenvatting bovenaan moet dan Nooit automatisch doorgaan tonen, ongeacht de bewaarde wachttijd. Druk op Bevestigen waar de instelling dat vraagt.
+
+Je kunt altijd op Volgende drukken om handmatig verder te gaan. Pauze onderbreekt het automatische doorgaan tijdens een sessie; Stop beëindigt de sessie.
+
+
+## 12. Knoppen, voorbeeldzin en uitspraak
+
+Tijdens een vraag staan Herhaal uitspraak, Pauze, Stop en Volgende direct boven het paneel Voorbeeldzin. Op een smal telefoonscherm worden de knoppen over meerdere rijen verdeeld.
+
+De voorbeeldzin toont waar beschikbaar Spaanse context en een Nederlandse vertaling. Met Beluister zin hoor je de voorbeeldzin. Herhaal uitspraak herhaalt de uitspraak van de oefenvraag; beide knoppen zijn verschillend.
+
+Na het beantwoorden zie je de beoordeling. Volgende brengt je direct naar de volgende vraag; met Nooit automatisch doorgaan blijft de huidige vraag staan totdat je zelf verdergaat.
+
+
+## 13. Instellingen, weergave en taal
+
+Onder Settings beheer je onder andere oefeninstellingen, taal, thema en account. Kies Nederlands, English of Español voor de interface; de contextuele vraaghulp gebruikt dezelfde taal.
+
+Darkmode ondersteunt ook de optie Nooit automatisch doorgaan met een duidelijk zichtbaar vinkje. Als wijzigingen niet verschijnen, laad de pagina opnieuw of sluit en open de geïnstalleerde app opnieuw.
+
+
+## 14. Beheer voor admins
+
+Alleen een bevoegde beheerder ziet Settings → Account en beheer → Admin. De uitklapbare onderdelen groeperen Gebruikers en uitnodigingen, Woordenlijstbeheer, Uitdagingenbeheer, Onderhoud en wedstrijdresultaten, Installeren en delen en Adminhandleiding.
+
+Via gebruikersbeheer kunnen bevoegde beheerders uitnodigingen en toegang beheren. Woordenlijstbeheer ondersteunt de bestaande Google Sheets-import. Uitdagingenbeheer stelt het maximum openstaande uitdagingen in (0–100). Het resetten van wedstrijdresultaten is een ingrijpende actie; controleer de wedstrijdcode en bevestiging zorgvuldig.
+
+Het adminvenster heeft rechtsboven een × om te sluiten. Deze functies zijn niet bedoeld voor gewone gebruikers.
+
+
+## 15. Installeren en afsluiten
+
+Gebruik de app in een moderne browser of installeer de PWA op Android of iPhone. Op iPhone: open de website in Safari, kies Delen → Zet op beginscherm en open als webapp als die optie wordt aangeboden.
+
+Bij App afsluiten probeert de app het venster te sluiten. Browsers en geïnstalleerde webapps staan dat vaak niet toe; dan verschijnt een korte melding. Sluit in dat geval het browsertabblad of gebruik het startscherm of recente apps van je telefoon.
+
+De app kan zichzelf niet gegarandeerd volledig afsluiten op Android, iPhone of in een browser.
+
+
+## 16. Problemen oplossen
+
+Verschijnt het vraagteken niet? Controleer of een oefenvraag actief is en of de bijbehorende helpbestanden zijn gepubliceerd. Controleer de ingestelde taal in Settings.
+
+Gaat een vraag toch automatisch verder? Controleer Nooit automatisch doorgaan, de bevestiging van instellingen en herstart de oefening. Controleer bij spraakproblemen de microfoon- en geluidsrechten van je browser.
+
+Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en controleer of alle bestanden van dezelfde appversie zijn geplaatst.
+

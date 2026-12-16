@@ -1,0 +1,136 @@
+# Spanish Vocabulary Trainer A1
+
+Version 8.15 / Versie 8.15 / Versión 8.15
+
+
+## 1. Getting started
+
+- Sign in with the Google account that has access.
+- Choose a practice mode on the main page.
+- Press the green Start Practice: … button on the main page; the chosen practice mode appears after the colon.
+- Read the question and submit your answer. You will immediately see whether it is correct.
+
+## 2. Practice modes
+
+- Multiple choice: choose the Spanish translation of a Dutch word.
+- Multiple choice (Spanish → Dutch): choose the Dutch meaning of a Spanish word.
+- Type answer: enter the Spanish answer yourself.
+- Listening: listen to the Spanish word and choose its meaning.
+- Pronunciation: speak your answer into the microphone. Allow microphone access if prompted.
+- A1 exam: practise 50 questions and review your score.
+- Spanish conversations: practise everyday situations through short dialogues.
+For multiple-choice and similar exercises, the answer options come from the same vocabulary group as the question.
+
+Pronunciation (Spanish → Spanish): only a Spanish word is shown. Select Start microphone and say the word. The browser checks which word it recognized, not how good your accent is.
+
+
+## 3. Extra challenges
+
+- 🏆 Challenge with other learners: choose an opponent from the user list, select 10, 20 or 50 questions and press Send challenge. A confirmation appears after successful sending. The other user can accept or decline in My challenges. Both receive the same questions within 48 hours; the leaderboard shows wins, draws and losses.
+- 🎓 Level tests A1 and A2: choose this option under Practice mode and press Practice. You take a multiple-choice test of 60 questions per level. You can save and continue later, also on another device. Afterwards you see your score as a percentage and whether you passed (60% or higher). With Practise mistakes you repeat only the questions you got wrong.
+- 📊 Challenge status: at the top of the challenges page you see how many challenges there are per status and with whom: new invitations, sent (not yet accepted), accepted, declined and closed. The total matches your list. Each challenge shows its exact status. A new challenge is named Uitdaging_DDMMYYYY_HHMMSS by default. The Challenge other users button shows the number of challenges: red if you still have an invitation to answer, orange if an opponent has not yet accepted your challenge and green if everything is accepted and nothing is open. The administrator sets the maximum number of open challenges per user (0 to 100); when you reach it, a message appears below Send challenge and the button is greyed out. Closed challenges (played by both, declined or expired) are not counted.
+- 🎮 Daily challenge: practise 10 questions using different exercise types and view your daily score.
+- 🎯 Practice my mistakes: repeat words you previously answered incorrectly. They disappear from this selection after three consecutive correct answers.
+The main page has Challenge other users, Practise and My statistics. Level tests, Daily challenge and Practise my mistakes are chosen under Practice mode; then press Practise. You must be signed in. Challenges are intended for friendly practice; scores are not independently verified.
+
+
+## 4. Buttons during practice
+
+- Repeat pronunciation: listen to the Spanish pronunciation again.
+- Pause: temporarily stop automatic advancement. You can still answer while paused.
+- Stop: end the practice session.
+- Next: move directly to the next question after answering.
+When auto-advance is enabled, the selected delay starts only after you submit an answer.
+
+
+## 5. Settings
+
+- Number of questions: choose 1 to 100 questions per practice session. The A1 exam uses 50 questions.
+- Auto-advance: choose 0 to 10 seconds. At 0, advance manually.
+- Learning level: choose All levels, New, Practising, Mastered or Review today.
+- Color theme: choose System, Light or Dark.
+- Automatic Spanish pronunciation: enable or disable automatic speech.
+- Sign out: sign out using the green button at the bottom of Settings.
+
+## 6. Progress and learning streak
+
+Open My statistics to review your practice results and progress. Results are linked to your signed-in account. Only use Reset my statistics if you intentionally want to start again.
+
+
+## 7. Quick translation
+
+Outside a practice session, enter a Dutch or Spanish word or sentence. Use the arrows to switch translation direction and select Open Google Translate. The translation opens in a new tab. Quick translation is hidden during practice.
+
+
+## 8. Help and practical tips
+
+- Open Settings → User guide for these instructions. Use Back to return.
+- Check your internet connection if vocabulary or results do not load.
+- Check your sound and microphone permissions if listening or speaking does not work.
+- Prefer an up-to-date browser on your phone, tablet or computer.
+
+## 9. Administration
+
+All admin functions are under Settings → Account and administration → Admin. Expand the sections for users and invitations, vocabulary import, challenge limit, result reset and admin guidance. Access is restricted to the administrator.
+
+
+## 10. Word selections and question help
+
+Choose your word categories in practice settings: Words, Verbs, Irregular verbs, Regular conjugations, Irregular conjugations, Numbers, Clock times and Calendar days. A session may mix questions from several selected categories.
+
+A round question-mark button (?) appears at the top right of an active question. Tap it for guidance about the category of that specific question, regardless of practice mode. Close the guide with × or Back to exercise without losing your answer or progress.
+
+The guide follows the interface language selected in Settings: Dutch, English or Spanish. Regular conjugations show present-tense forms with yo, tú, él/ella/usted, nosotros/as, vosotros/as and ellos/ellas/ustedes for hablar (-ar), comer (-er) and vivir (-ir). The other categories cover basic articles, plurals, infinitives, irregular forms, numbers, time and dates.
+
+
+## 11. Automatic progression
+
+Open Settings → Practice → Automatic progression. Set the delay after answering from 0 to 10 seconds. The countdown starts only after you submit an answer; 0 disables the timer.
+
+Select Never advance automatically to control each next question manually. The section summary should then display Never advance automatically, even if a delay value is stored. Press Confirm where required.
+
+Use Next to continue manually. Pause temporarily suspends automatic progression; Stop ends the practice session.
+
+
+## 12. Controls, example sentences and audio
+
+Repeat pronunciation, Pause, Stop and Next are directly above the Example sentence panel during a question. On narrow phones the controls wrap into multiple rows.
+
+Where available, the example sentence includes Spanish context and a Dutch translation. Listen to sentence plays that sentence; Repeat pronunciation plays the question pronunciation.
+
+After an answer, feedback is displayed. Next continues immediately; Never advance automatically keeps the question visible until you choose to proceed.
+
+
+## 13. Settings, appearance and language
+
+Settings contains practice options, interface language, theme and account controls. Choose Nederlands, English or Español; question-specific help uses the same language.
+
+Dark mode provides a visible checkbox for Never advance automatically. If an update is not visible, reload the browser page or restart the installed app.
+
+
+## 14. Administrator guide
+
+Only authorized admins can access Settings → Account and administration → Admin. Expandable sections group Users and invitations, Vocabulary management, Challenge management, Maintenance and challenge results, Install and share and Admin guide.
+
+Authorized admins can manage invitations and access, import vocabulary from the configured Google Sheet, set the limit of open challenges (0–100), and reset results for a specified challenge. Verify the code and confirmation carefully before a reset.
+
+Close the admin window using × at the top right. Regular users do not have access to these controls.
+
+
+## 15. Installing and exiting
+
+Use a current browser or install the PWA on Android or iPhone. On iPhone, open the site in Safari, choose Share → Add to Home Screen and enable opening as a web app if offered.
+
+Exit app attempts to close the window. Browsers and installed PWAs often prevent this, so a brief explanation appears instead. Close the browser tab manually, or use the phone home screen or recent apps.
+
+A browser-based app cannot guarantee that it can close itself on Android, iPhone or desktop.
+
+
+## 16. Troubleshooting
+
+No question-mark help? Check that a question is active and all category help files were deployed. Verify the language selected in Settings.
+
+Unexpected automatic next question? Check Never advance automatically, confirm settings and restart practice. For microphone or audio issues, check browser permissions.
+
+For stale content, reload the page or restart the PWA and make sure all files belong to the same release.
+
