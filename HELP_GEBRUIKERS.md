@@ -139,3 +139,9 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 
 ##### v8.08
 - Checkbox Nooit automatisch doorgaan beter zichtbaar in darkmode.
+
+##### v8.09
+- App afsluiten: als automatisch sluiten niet wordt toegestaan, volgt een korte melding voor browser of Android-PWA. Geen apart afsluitscherm meer.
+
+##### v8.10
+- Na starten van gewone oefeningen verschijnt rechtsboven een vraagteken. Dit opent Spaanse uitleg over de regelmatige vervoeging van -ar, -er en -ir in de tegenwoordige tijd, inclusief persoonlijke voornaamwoorden.
