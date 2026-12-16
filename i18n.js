@@ -63,6 +63,6 @@ const flag=document.getElementById('uiLanguageFlag');if(flag){flag.src=language=
 const choice=document.getElementById('uiLanguageChoice');if(choice&&choice.value!==language)choice.value=language;
 }finally{busy=false;}}
 function schedule(){if(busy||timer)return;timer=setTimeout(()=>{timer=0;apply();},40);}
-const start=()=>{apply();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});const select=document.getElementById('uiLanguageChoice');if(select)select.addEventListener('change',e=>{const next=e.target.value;if(!supported.includes(next))return;language=next;localStorage.setItem(K,next);apply();});};
+const start=()=>{apply();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});const select=document.getElementById('uiLanguageChoice');if(select)select.addEventListener('change',e=>{const next=e.target.value;if(!supported.includes(next))return;language=next;localStorage.setItem(K,next);apply();window.dispatchEvent(new CustomEvent('spanishLanguageChanged',{detail:{language:next}}));});};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

@@ -13,6 +13,6 @@ function render(){const l=lang(),t=texts[l],page=pages[category];if(!page)return
 btn.addEventListener('click',()=>{render();dialog.showModal();});const close=()=>dialog.close();dialog.querySelector('#verbHelpClose').addEventListener('click',close);done.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
 window.addEventListener('spanishQuestionChanged',e=>{category=pages[e.detail?.category]?e.detail.category:null;update();if(dialog.open)render();});
 window.addEventListener('spanishQuestionStopped',()=>{category=null;update();});
-document.getElementById('uiLanguageChoice')?.addEventListener('change',()=>{update();if(dialog.open)render();});window.addEventListener('storage',e=>{if(e.key==='spaans-a1-ui-language'){update();if(dialog.open)render();}});window.addEventListener('focus',()=>{update();if(dialog.open)render();});
+document.getElementById('uiLanguageChoice')?.addEventListener('change',()=>{update();if(dialog.open)render();});window.addEventListener('storage',e=>{if(e.key==='spaans-a1-ui-language'){update();if(dialog.open)render();}});window.addEventListener('spanishLanguageChanged',()=>{update();if(dialog.open)render();});window.addEventListener('focus',()=>{update();if(dialog.open)render();});
 new MutationObserver(update).observe(active,{attributes:true,attributeFilter:['hidden']});update();
 })();

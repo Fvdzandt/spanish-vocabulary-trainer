@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.16 / Versie 8.16 / Versión 8.16
+Version 8.19 / Versie 8.19 / Versión 8.19
 
 
 ## 1. Beginnen
@@ -136,5 +136,21 @@ Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en contr
 
 
 
-### v8.16
+### v8.19
 De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.
+
+### v8.19
+Statussen voor aantal vragen en automatisch doorgaan worden direct vertaald bij taalwissel.
+
+### v8.19
+Feedback, microfoon-, account-, leerreeks- en beheermeldingen volgen direct de gekozen taal.
+
+## 17. Statusmeldingen en taalwissel
+
+Alle statusmeldingen volgen de interfacetaal die je in Settings kiest: Nederlands, Engels of Spaans. Tijdens een actieve oefening worden bestaande meldingen opnieuw vertaald wanneer je van taal wisselt. Dit verandert je antwoorden, timer, scores of Firebase-gegevens niet.
+
+Oefenfeedback: Goed! bevestigt een juist antwoord; Correct: toont het juiste antwoord na een fout. Pauze en Hervatten geven de toestand van de oefening aan. Een leerreeks toont je aantal oefendagen en record.
+
+Bij spraakoefeningen kun je Luisteren..., Geen spraak herkend, een melding over ontbrekende spraakherkenning of een microfoonfout zien. Controleer bij problemen browserondersteuning, HTTPS en microfoonrechten.
+
+Bij inloggen, laden, opslaan en beheer verschijnen meldingen zoals Niet ingelogd, Woorden ophalen mislukt, Opslaan mislukt, Gebruikers bijgewerkt en Uitnodiging gekopieerd. Technische foutdetails kunnen onvertaald blijven. Beheeracties zijn alleen beschikbaar voor admins.

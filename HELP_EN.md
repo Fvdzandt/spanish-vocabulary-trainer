@@ -1,6 +1,6 @@
 # Spanish Vocabulary Trainer A1
 
-Version 8.16 / Versie 8.16 / Versión 8.16
+Version 8.19 / Versie 8.19 / Versión 8.19
 
 
 ## 1. Getting started
@@ -136,5 +136,21 @@ For stale content, reload the page or restart the PWA and make sure all files be
 
 
 
-### v8.16
+### v8.19
 Question help and the automatic progression status both follow the language selected in Settings.
+
+### v8.19
+Question count and automatic progression statuses update immediately when the language changes.
+
+### v8.19
+Feedback, microphone, account, streak and administration messages update when the language changes.
+
+## 17. Status messages and language switching
+
+All status messages follow the interface language selected in Settings: Dutch, English or Spanish. When you switch language during practice, existing messages are translated again. This does not change answers, timers, scores or Firebase data.
+
+Practice feedback: Correct! confirms a right answer; Correct answer: shows the expected answer after a mistake. Pause and Resume show the practice state. Your learning streak shows practice days and your best streak.
+
+Speaking practice may display Listening..., No speech detected, an unsupported speech-recognition notice or a microphone error. Check browser support, HTTPS and microphone permissions if needed.
+
+Sign-in, loading, saving and administration may show Not signed in, Could not load words, Could not save, Users updated or Invitation copied. Technical error details may remain untranslated. Administration actions are available only to admins.

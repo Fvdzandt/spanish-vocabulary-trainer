@@ -1,6 +1,6 @@
 # Entrenador de vocabulario español A1
 
-Version 8.16 / Versie 8.16 / Versión 8.16
+Version 8.19 / Versie 8.19 / Versión 8.19
 
 
 ## 1. Primeros pasos
@@ -136,5 +136,21 @@ Si no ves los cambios, recarga la página o reinicia la PWA y verifica que todos
 
 
 
-### v8.16
+### v8.19
 La ayuda de cada pregunta y el estado del avance automático utilizan el idioma seleccionado en Configuración.
+
+### v8.19
+Los estados del número de preguntas y del avance automático se traducen inmediatamente al cambiar el idioma.
+
+### v8.19
+Los mensajes de respuestas, micrófono, cuenta, racha y administración cambian al seleccionar otro idioma.
+
+## 17. Mensajes de estado y cambio de idioma
+
+Todos los mensajes de estado utilizan el idioma elegido en Configuración: neerlandés, inglés o español. Si cambias de idioma durante un ejercicio, los mensajes visibles se traducen de nuevo. Esto no modifica respuestas, temporizadores, puntuaciones ni datos de Firebase.
+
+Resultados: ¡Correcto! confirma una respuesta acertada; Respuesta correcta: muestra la solución tras un error. Pausa y Reanudar indican el estado del ejercicio. La racha muestra los días de práctica y el récord.
+
+En los ejercicios de voz puedes ver Escuchando..., No se ha detectado voz, un aviso de reconocimiento de voz no disponible o un error del micrófono. Comprueba el navegador, HTTPS y los permisos del micrófono.
+
+Al iniciar sesión, cargar, guardar o administrar pueden aparecer Sin iniciar sesión, No se pudieron cargar las palabras, No se pudo guardar, Usuarios actualizados o Invitación copiada. Los detalles técnicos de los errores pueden permanecer sin traducir. Solo los administradores pueden usar las funciones de gestión.
