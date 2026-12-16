@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.28 / Versie 8.28 / Versión 8.28
+Versie 8.29 / Version 8.29 / Versión 8.29
 
 
 ## 1. Beginnen
@@ -31,7 +31,7 @@ Uitspraak (Spaans → Spaans): je ziet alleen een Spaans woord. Tik op Start mic
 - 🎓 Niveautoetsen A1 en A2: kies deze optie bij Oefenmodus en druk op Oefenen. Je maakt een meerkeuzetoets van 60 vragen per niveau. Je kunt tussentijds opslaan en later verdergaan, ook op een ander apparaat. Na afloop zie je je score in procenten en of je bent geslaagd (60% of hoger). Met Fouten oefenen herhaal je alleen de foute vragen.
 - 🎮 Dagelijkse uitdaging: oefen 10 vragen met wisselende oefenvormen en bekijk je dagscore.
 - 🎯 Oefen mijn fouten: herhaal woorden die je eerder fout had. Na drie opeenvolgende goede antwoorden verdwijnen ze uit deze selectie.
-Op de hoofdpagina staan Uitdaging met medegebruikers, Oefenen en Mijn statistieken. Niveautoetsen, Dagelijkse uitdaging en Oefen mijn fouten kies je bij Oefenmodus; druk daarna op Oefenen. Je hebt een ingelogd account nodig. Wedstrijden zijn bedoeld als onderlinge oefening; de scores worden niet onafhankelijk gecontroleerd.
+Op de hoofdpagina staan Uitdaging met medegebruikers en Oefenen. Mijn statistieken staat als grafiekicoon rechtsonder in de header. Niveautoetsen, Dagelijkse uitdaging en Oefen mijn fouten kies je bij Oefenmodus; druk daarna op Oefenen. Je hebt een ingelogd account nodig. Wedstrijden zijn bedoeld als onderlinge oefening; de scores worden niet onafhankelijk gecontroleerd.
 
 
 ## 4. Knoppen tijdens het oefenen
@@ -71,7 +71,7 @@ Buiten een oefensessie kun je een Nederlands of Spaans woord of een zin invoeren
 
 ## 9. Adminbeheer
 
-Alle beheerfuncties staan onder Settings → Account en beheer → Admin. Gebruik de uitklapmenu’s voor gebruikers en uitnodigingen, woordenlijstimport, uitdagingenlimiet, wedstrijdresultaten en adminuitleg. Alleen de beheerder heeft toegang.
+Alle beheerfuncties staan onder Settings → Admin. Gebruik de uitklapmenu’s voor gebruikers en uitnodigingen, woordenlijstimport, uitdagingenlimiet, wedstrijdresultaten en adminuitleg. Alleen de beheerder heeft toegang.
 
 
 ## 10. Woordselecties en vraaghulp
@@ -110,7 +110,7 @@ Darkmode ondersteunt ook de optie Nooit automatisch doorgaan met een duidelijk z
 
 ## 14. Beheer voor admins
 
-Alleen een bevoegde beheerder ziet Settings → Account en beheer → Admin. De uitklapbare onderdelen groeperen Gebruikers en uitnodigingen, Woordenlijstbeheer, Uitdagingenbeheer, Onderhoud en wedstrijdresultaten, Installeren en delen en Adminhandleiding.
+Alleen een bevoegde beheerder ziet Settings → Admin. De uitklapbare onderdelen groeperen Gebruikers en uitnodigingen, Woordenlijstbeheer, Uitdagingenbeheer, Onderhoud en wedstrijdresultaten, Installeren en delen en Adminhandleiding.
 
 Via gebruikersbeheer kunnen bevoegde beheerders uitnodigingen en toegang beheren. Woordenlijstbeheer ondersteunt de bestaande Google Sheets-import. Uitdagingenbeheer stelt het maximum openstaande uitdagingen in (0–100). Het resetten van wedstrijdresultaten is een ingrijpende actie; controleer de wedstrijdcode en bevestiging zorgvuldig.
 
@@ -135,16 +135,6 @@ Gaat een vraag toch automatisch verder? Controleer Nooit automatisch doorgaan, d
 Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en controleer of alle bestanden van dezelfde appversie zijn geplaatst.
 
 
-
-### v8.28
-De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.
-
-### v8.28
-Statussen voor aantal vragen en automatisch doorgaan worden direct vertaald bij taalwissel.
-
-### v8.28
-Feedback, microfoon-, account-, leerreeks- en beheermeldingen volgen direct de gekozen taal.
-
 ## 17. Statusmeldingen en taalwissel
 
 Alle statusmeldingen volgen de interfacetaal die je in Settings kiest: Nederlands, Engels of Spaans. Tijdens een actieve oefening worden bestaande meldingen opnieuw vertaald wanneer je van taal wisselt. Dit verandert je antwoorden, timer, scores of Firebase-gegevens niet.
@@ -155,27 +145,10 @@ Bij spraakoefeningen kun je Luisteren..., Geen spraak herkend, een melding over 
 
 Bij inloggen, laden, opslaan en beheer verschijnen meldingen zoals Niet ingelogd, Woorden ophalen mislukt, Opslaan mislukt, Gebruikers bijgewerkt en Uitnodiging gekopieerd. Technische foutdetails kunnen onvertaald blijven. Beheeracties zijn alleen beschikbaar voor admins.
 
-### v8.28
-Het hoofdscherm heeft een vernieuwde titel, duidelijkere oefenknoppen en overzichtelijke kaarten; de werking is gelijk gebleven.
 
-### v8.28
-Afsluiten opent een apart scherm met uitleg voor browser of PWA. Alleen Terug naar de app keert terug naar het hoofdscherm.
+## 19. Nieuwe indeling van Instellingen (v8.29)
 
-### v8.28
-Hoofdscherm: vertaalvelden staan onder elkaar. De drie hoofdknoppen en beide selectiepanelen hebben dezelfde breedte.
+Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en informatie, Contact met beheerder en Admin. Mijn gebruikersnaam staat nu onder Onderhoud en informatie. De lege groep Account en beheer is verwijderd. Contact met beheerder is een eigen knop direct boven Admin. Admin staat onderaan en is alleen zichtbaar voor bevoegde beheerders. De functies, gebruikersrechten en berichten blijven ongewijzigd.
 
-### v8.28
-Mijn statistieken opent via het grafieksymbool rechtsonder in de header.
-
-### v8.28
-Snel vertalen staat onderaan het hoofdscherm. Open de uitklapbare sectie om te vertalen.
-
-### v8.28
-Statistieken: de knoppen Vorig scherm en sluiten staan binnen de blauwe header.
-
-## 18. Berichten naar de beheerder
-
-Onder Settings → Account en beheer staat Contact met beheerder. Kies een type, onderwerp en bericht (maximaal 1.000 tekens) en druk op Verzenden. Onder Mijn berichten kun je de status en antwoorden bekijken. Tijdens een oefening kun je een fout melden bij de huidige vraag; de categorie en vraag worden meegestuurd. De administrator kan berichten beantwoorden, de status wijzigen, archiveren en verwijderen.
-
-### v8.28
-Berichten van gebruikers staat als zelfstandig uitklapmenu onder Admin, direct boven Uitdagingenbeheer.
+### Aanvulling v8.29 / Update v8.29
+In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.

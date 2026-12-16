@@ -1,8 +1,154 @@
-# 18. Mensajes a administración
+# Entrenador de vocabulario español A1
 
-## 18. Mensajes a administración
+Versie 8.29 / Version 8.29 / Versión 8.29
 
-En Configuración → Cuenta y administración elige Contactar con administración. Selecciona tipo, asunto y mensaje (máximo 1.000 caracteres) y pulsa Enviar. Mis mensajes muestra estados y respuestas. Durante los ejercicios puedes informar de la pregunta actual, incluida su categoría. Administración puede responder, cambiar el estado, archivar y eliminar mensajes.
 
-### v8.28
-Mensajes de usuarios tiene su propia sección desplegable en Administración, encima de Gestión de desafíos.
+## 1. Primeros pasos
+
+- Inicia sesión con la cuenta de Google que tiene acceso.
+- Elige un modo de práctica en la página principal.
+- Pulsa el botón verde Iniciar práctica: … en la página principal; tras los dos puntos aparece el modo elegido.
+- Lee la pregunta y responde. Verás inmediatamente si la respuesta es correcta.
+
+## 2. Modos de práctica
+
+- Opción múltiple: elige la traducción al español de una palabra neerlandesa.
+- Opción múltiple (español → neerlandés): elige el significado neerlandés de una palabra española.
+- Escribir respuesta: escribe tú mismo la respuesta en español.
+- Escuchar: escucha la palabra española y elige su significado.
+- Pronunciación: di la respuesta por el micrófono. Permite el acceso al micrófono si se solicita.
+- Examen A1: practica con 50 preguntas y consulta tu resultado.
+- Conversaciones en español: practica situaciones cotidianas con diálogos breves.
+En los ejercicios de opción múltiple y similares, las opciones proceden del mismo grupo de vocabulario que la pregunta.
+
+Pronunciación (español → español): solo aparece una palabra en español. Pulsa Activar micrófono y pronúnciala. El navegador comprueba qué palabra reconoce, no la calidad de tu acento.
+
+
+## 3. Desafíos adicionales
+
+- 🏆 Desafío con otros estudiantes: elige un oponente de la lista, selecciona 10, 20 o 50 preguntas y pulsa Enviar desafío. Después del envío correcto aparece una confirmación. El otro usuario puede aceptar o rechazar la invitación en Mis desafíos. Ambos responden las mismas preguntas en 48 horas; la clasificación muestra victorias, empates y derrotas.
+- 🎓 Pruebas de nivel A1 y A2: elige esta opción en Modo de práctica y pulsa Practicar. Haces una prueba de opción múltiple de 60 preguntas por nivel. Puedes guardar y continuar más tarde, también en otro dispositivo. Al final ves tu puntuación en porcentaje y si has aprobado (60 % o más). Con Practicar errores repites solo las preguntas falladas.
+- 📊 Estado de los desafíos: en la parte superior de la página de desafíos ves cuántos hay por estado y con quién: nuevas invitaciones, enviados (aún no aceptados), aceptados, rechazados y cerrados. La suma coincide con tu lista. Cada desafío muestra su estado exacto. El nombre de un desafío nuevo es por defecto Uitdaging_DDMMYYYY_HHMMSS. El botón Desafío con otros usuarios muestra el número de desafíos: rojo si aún tienes una invitación por responder, naranja si un oponente aún no ha aceptado tu desafío y verde si todo está aceptado y no queda nada pendiente. El administrador establece el máximo de desafíos abiertos por usuario (0 a 100); al alcanzarlo aparece un aviso debajo de Enviar desafío y el botón se desactiva. Los desafíos cerrados (jugados por ambos, rechazados o caducados) no cuentan.
+- 🎮 Desafío diario: practica 10 preguntas con distintos tipos de ejercicio y consulta tu puntuación diaria.
+- 🎯 Practicar mis errores: repasa las palabras que respondiste mal. Desaparecen de esta selección tras tres respuestas correctas consecutivas.
+En la página principal están Desafío con otros usuarios y Practicar. Mis estadísticas se abre desde el icono de gráfico de la cabecera. Pruebas de nivel, Desafío diario y Practicar mis errores se eligen en Modo de práctica; después pulsa Practicar. Debes iniciar sesión. Los desafíos sirven para practicar entre usuarios; las puntuaciones no se verifican de forma independiente.
+
+
+## 4. Botones durante la práctica
+
+- Repetir pronunciación: escucha de nuevo la pronunciación en español.
+- Pausa: detén temporalmente el avance automático. Puedes seguir respondiendo durante la pausa.
+- Detener: termina la sesión de práctica.
+- Siguiente: pasa directamente a la siguiente pregunta después de responder.
+Si el avance automático está activado, el tiempo de espera comienza solo después de responder.
+
+
+## 5. Configuración
+
+- Número de preguntas: elige entre 1 y 100 preguntas por sesión. El examen A1 utiliza 50 preguntas.
+- Avance automático: elige entre 0 y 10 segundos. Con 0, avanzas manualmente.
+- Nivel de aprendizaje: elige Todos los niveles, Nuevo, Practicando, Dominado o Repasar hoy.
+- Tema de color: elige Sistema, Claro u Oscuro.
+- Pronunciación automática en español: activa o desactiva la pronunciación automática.
+- Cerrar sesión: utiliza el botón verde de la parte inferior de Configuración.
+
+## 6. Progreso y racha de aprendizaje
+
+Abre Mis estadísticas para consultar tus resultados y tu progreso. Los resultados están vinculados a tu cuenta. Usa Restablecer mis estadísticas solo si quieres empezar de nuevo.
+
+
+## 7. Traducción rápida
+
+Fuera de una sesión de práctica, introduce una palabra o frase en neerlandés o español. Cambia la dirección de traducción con las flechas y pulsa Abrir Google Translate. La traducción se abre en otra pestaña. La traducción rápida se oculta durante la práctica.
+
+
+## 8. Ayuda y consejos prácticos
+
+- Abre Configuración → Guía del usuario para consultar estas instrucciones. Usa Volver para regresar.
+- Comprueba tu conexión a Internet si no se cargan las palabras o los resultados.
+- Comprueba el sonido y los permisos del micrófono si no funciona la escucha o el habla.
+- Utiliza preferentemente un navegador actualizado en el móvil, la tableta o el ordenador.
+
+## 9. Administración
+
+Todas las funciones están en Configuración → Administración. Abre las secciones de usuarios e invitaciones, importación, límite de desafíos, restablecimiento de resultados y ayuda. Solo el administrador tiene acceso.
+
+
+## 10. Selecciones de palabras y ayuda por pregunta
+
+Elige las categorías en Configuración: Palabras, Verbos, Verbos irregulares, Conjugaciones regulares, Conjugaciones irregulares, Números, Horas y Días del año. Una sesión puede incluir preguntas de varias categorías seleccionadas.
+
+Durante una pregunta activa aparece un botón redondo con ? arriba a la derecha. Tócalo para consultar la ayuda de la categoría de esa pregunta, independientemente del modo de práctica. Cierra con × o Volver al ejercicio sin perder la respuesta ni el progreso.
+
+La ayuda utiliza el idioma elegido en Configuración: neerlandés, inglés o español. Las conjugaciones regulares muestran el presente de hablar (-ar), comer (-er) y vivir (-ir) con yo, tú, él/ella/usted, nosotros/as, vosotros/as y ellos/ellas/ustedes. Las demás categorías explican artículos, plurales, infinitivos, irregularidades, números, horas y fechas.
+
+
+## 11. Avance automático
+
+Abre Configuración → Practicar → Avance automático. Ajusta la espera después de responder entre 0 y 10 segundos. El contador empieza después de dar la respuesta; 0 desactiva el temporizador.
+
+Activa No avanzar nunca automáticamente para pasar manualmente a cada pregunta. El resumen de la sección debe mostrar No avanzar nunca automáticamente aunque haya un tiempo guardado. Pulsa Confirmar cuando corresponda.
+
+Usa Siguiente para continuar manualmente. Pausa suspende temporalmente el avance; Detener termina la sesión.
+
+
+## 12. Botones, frases de ejemplo y audio
+
+Repetir pronunciación, Pausa, Detener y Siguiente aparecen justo encima del panel Frase de ejemplo. En pantallas pequeñas se distribuyen en varias filas.
+
+Cuando está disponible, la frase de ejemplo ofrece contexto en español y una traducción al neerlandés. Escuchar frase reproduce la frase; Repetir pronunciación reproduce la pronunciación de la pregunta.
+
+Después de responder aparece el resultado. Siguiente avanza inmediatamente; No avanzar nunca automáticamente mantiene la pregunta hasta que decidas continuar.
+
+
+## 13. Configuración, aspecto e idioma
+
+En Configuración puedes ajustar las prácticas, el idioma, el tema y la cuenta. Elige Nederlands, English o Español; la ayuda de cada pregunta utiliza ese idioma.
+
+En modo oscuro la casilla No avanzar nunca automáticamente es visible. Si no aparecen los cambios, recarga la página o reinicia la aplicación instalada.
+
+
+## 14. Guía de administración
+
+Solo los administradores autorizados pueden abrir Configuración → Administración. Las secciones desplegables agrupan Usuarios e invitaciones, Gestión de vocabulario, Gestión de desafíos, Mantenimiento y resultados, Instalar y compartir y Guía de administración.
+
+Un administrador autorizado puede gestionar invitaciones y accesos, importar vocabulario desde la hoja de Google configurada, establecer el límite de desafíos abiertos (0–100) y restablecer resultados de un desafío concreto. Comprueba el código y la confirmación antes de restablecer.
+
+Cierra la ventana con × arriba a la derecha. Los usuarios normales no tienen acceso a estas opciones.
+
+
+## 15. Instalación y salida
+
+Usa un navegador actualizado o instala la PWA en Android o iPhone. En iPhone, abre la web en Safari, pulsa Compartir → Añadir a pantalla de inicio y activa la opción de abrir como aplicación web si aparece.
+
+Salir muestra un aviso breve, no bloqueante, para cerrar la pestaña manualmente. Una PWA instalada intenta cerrarse y muestra instrucciones si el sistema lo impide. Cierra la pestaña manualmente o usa la pantalla de inicio o las aplicaciones recientes del teléfono.
+
+Una aplicación web no puede garantizar que se cierre por completo en Android, iPhone o un navegador de escritorio.
+
+
+## 16. Solución de problemas
+
+¿No aparece el signo de interrogación? Comprueba que hay una pregunta activa y que se han publicado todos los archivos de ayuda. Revisa el idioma en Configuración.
+
+¿Avanza automáticamente sin querer? Comprueba No avanzar nunca automáticamente, confirma la configuración y reinicia la práctica. Para problemas de voz, revisa los permisos del navegador.
+
+Si no ves los cambios, recarga la página o reinicia la PWA y verifica que todos los archivos correspondan a la misma versión.
+
+
+## 17. Mensajes de estado y cambio de idioma
+
+Todos los mensajes de estado utilizan el idioma elegido en Configuración: neerlandés, inglés o español. Si cambias de idioma durante un ejercicio, los mensajes visibles se traducen de nuevo. Esto no modifica respuestas, temporizadores, puntuaciones ni datos de Firebase.
+
+Resultados: ¡Correcto! confirma una respuesta acertada; Respuesta correcta: muestra la solución tras un error. Pausa y Reanudar indican el estado del ejercicio. La racha muestra los días de práctica y el récord.
+
+En los ejercicios de voz puedes ver Escuchando..., No se ha detectado voz, un aviso de reconocimiento de voz no disponible o un error del micrófono. Comprueba el navegador, HTTPS y los permisos del micrófono.
+
+Al iniciar sesión, cargar, guardar o administrar pueden aparecer Sin iniciar sesión, No se pudieron cargar las palabras, No se pudo guardar, Usuarios actualizados o Invitación copiada. Los detalles técnicos de los errores pueden permanecer sin traducir. Solo los administradores pueden usar las funciones de gestión.
+
+
+## 19. Nueva organización de Configuración (v8.29)
+
+Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e información, Contactar con administración y Administración, en ese orden. Mi nombre de usuario está en Mantenimiento e información. Se ha eliminado la sección vacía Cuenta y administración. Contactar con administración es un botón independiente justo encima de Administración. Administración está al final y solo es visible para administradores autorizados. Las funciones, los permisos y los mensajes existentes no cambian.
+
+### Aanvulling v8.29 / Update v8.29
+En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.

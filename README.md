@@ -1,15 +1,22 @@
-## Nieuw in versie 8.28
-- Berichten van gebruikers staat als zelfstandig uitklapmenu in Admin, boven Uitdagingenbeheer.
-- Nieuwe berichten tonen een teller bij de eigen menuknop.
-- Geen wijzigingen aan berichteninhoud of toegangsmodel. Firebase appVersion-validatie bijgewerkt naar 8.28.
+## Aanvulling versie 8.29: uitlijning beheerheader
+- Vorig scherm en Sluiten (×) staan nu binnen de blauwe header van Beheer, met gelijke marges en mobiele opmaak.
+- De bestaande knoppen en eventhandlers zijn behouden.
+- De versietekst in de beheerheader is gecorrigeerd naar 8.29.
 
-## Nieuw in versie 8.28
-- Contact met beheerder en Mijn berichten voor gebruikers.
-- Berichteninbox voor administrator met antwoorden, statussen, archiveren en verwijderen.
-- Fout melden vanuit de actuele oefenvraag.
-- Firestore-regels in Fire6_v8.28.txt moeten afzonderlijk gepubliceerd worden.
-- Anti-spam in de client: maximaal één bericht per minuut per browsersessie, geen harde serverlimiet.
-- Live Firebase en browsergedrag nog niet getest.
+## Versie 8.29: Settings-menu en documentatie
+- Mijn gebruikersnaam verplaatst naar Onderhoud en informatie.
+- Contact met beheerder is een zelfstandige knop direct boven Admin.
+- Admin staat als eigen categorie onderaan en blijft alleen voor beheerders zichtbaar.
+- De lege categorie Account en beheer is verwijderd.
+- Geïntegreerde en losse handleidingen in NL, EN en ES bijgewerkt.
+- Geen wijzigingen in Firebase-regels, rechten of berichtenopslag.
+
+## Nieuw in versie 8.29
+- Berichten van gebruikers is een eigen uitklapmenu onder Admin, boven Uitdagingenbeheer.
+- Nieuwe berichten worden geteld; Firestore-regels Fire6_v8.29.txt zijn nodig voor de berichtenfunctie.
+
+## Nieuw in versie 8.27
+- Contact met beheerder, Mijn berichten, beantwoorden en fout melden vanuit een oefenvraag.
 
 #### Versie 7.90
 - Het uitdagingenoverzicht is verplaatst van de blauwe startpaginaheader naar het witte welkomstvak op de pagina Spaanse uitdagingen. De rode teller op de startknop blijft behouden.
