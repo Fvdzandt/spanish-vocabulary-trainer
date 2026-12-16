@@ -1,8 +1,13 @@
-## Nieuw in versie 8.27
+## Nieuw in versie 8.28
+- Berichten van gebruikers staat als zelfstandig uitklapmenu in Admin, boven Uitdagingenbeheer.
+- Nieuwe berichten tonen een teller bij de eigen menuknop.
+- Geen wijzigingen aan berichteninhoud of toegangsmodel. Firebase appVersion-validatie bijgewerkt naar 8.28.
+
+## Nieuw in versie 8.28
 - Contact met beheerder en Mijn berichten voor gebruikers.
 - Berichteninbox voor administrator met antwoorden, statussen, archiveren en verwijderen.
 - Fout melden vanuit de actuele oefenvraag.
-- Firestore-regels in Fire6_v8.27.txt moeten afzonderlijk gepubliceerd worden.
+- Firestore-regels in Fire6_v8.28.txt moeten afzonderlijk gepubliceerd worden.
 - Anti-spam in de client: maximaal één bericht per minuut per browsersessie, geen harde serverlimiet.
 - Live Firebase en browsergedrag nog niet getest.
 
