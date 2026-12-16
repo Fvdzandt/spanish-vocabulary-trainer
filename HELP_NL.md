@@ -1,6 +1,6 @@
 # Spaanse woordentrainer A1
 
-Version 8.20 / Versie 8.20 / Versión 8.20
+Version 8.21 / Versie 8.21 / Versión 8.21
 
 
 ## 1. Beginnen
@@ -136,13 +136,13 @@ Bij ontbrekende wijzigingen: herlaad de website of start de PWA opnieuw en contr
 
 
 
-### v8.20
+### v8.21
 De taal van de vraaghulp en de status Automatisch doorgaan volgen beide de taal in Settings.
 
-### v8.20
+### v8.21
 Statussen voor aantal vragen en automatisch doorgaan worden direct vertaald bij taalwissel.
 
-### v8.20
+### v8.21
 Feedback, microfoon-, account-, leerreeks- en beheermeldingen volgen direct de gekozen taal.
 
 ## 17. Statusmeldingen en taalwissel
@@ -154,3 +154,6 @@ Oefenfeedback: Goed! bevestigt een juist antwoord; Correct: toont het juiste ant
 Bij spraakoefeningen kun je Luisteren..., Geen spraak herkend, een melding over ontbrekende spraakherkenning of een microfoonfout zien. Controleer bij problemen browserondersteuning, HTTPS en microfoonrechten.
 
 Bij inloggen, laden, opslaan en beheer verschijnen meldingen zoals Niet ingelogd, Woorden ophalen mislukt, Opslaan mislukt, Gebruikers bijgewerkt en Uitnodiging gekopieerd. Technische foutdetails kunnen onvertaald blijven. Beheeracties zijn alleen beschikbaar voor admins.
+
+### v8.21
+Het hoofdscherm heeft een vernieuwde titel, duidelijkere oefenknoppen en overzichtelijke kaarten; de werking is gelijk gebleven.

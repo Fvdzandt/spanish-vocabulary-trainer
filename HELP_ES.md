@@ -1,6 +1,6 @@
 # Entrenador de vocabulario español A1
 
-Version 8.20 / Versie 8.20 / Versión 8.20
+Version 8.21 / Versie 8.21 / Versión 8.21
 
 
 ## 1. Primeros pasos
@@ -136,13 +136,13 @@ Si no ves los cambios, recarga la página o reinicia la PWA y verifica que todos
 
 
 
-### v8.20
+### v8.21
 La ayuda de cada pregunta y el estado del avance automático utilizan el idioma seleccionado en Configuración.
 
-### v8.20
+### v8.21
 Los estados del número de preguntas y del avance automático se traducen inmediatamente al cambiar el idioma.
 
-### v8.20
+### v8.21
 Los mensajes de respuestas, micrófono, cuenta, racha y administración cambian al seleccionar otro idioma.
 
 ## 17. Mensajes de estado y cambio de idioma
@@ -154,3 +154,6 @@ Resultados: ¡Correcto! confirma una respuesta acertada; Respuesta correcta: mue
 En los ejercicios de voz puedes ver Escuchando..., No se ha detectado voz, un aviso de reconocimiento de voz no disponible o un error del micrófono. Comprueba el navegador, HTTPS y los permisos del micrófono.
 
 Al iniciar sesión, cargar, guardar o administrar pueden aparecer Sin iniciar sesión, No se pudieron cargar las palabras, No se pudo guardar, Usuarios actualizados o Invitación copiada. Los detalles técnicos de los errores pueden permanecer sin traducir. Solo los administradores pueden usar las funciones de gestión.
+
+### v8.21
+La pantalla principal tiene una cabecera más clara, botones de práctica y tarjetas de traducción; las funciones no cambian.

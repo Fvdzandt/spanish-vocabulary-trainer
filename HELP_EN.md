@@ -1,6 +1,6 @@
 # Spanish Vocabulary Trainer A1
 
-Version 8.20 / Versie 8.20 / Versión 8.20
+Version 8.21 / Versie 8.21 / Versión 8.21
 
 
 ## 1. Getting started
@@ -136,13 +136,13 @@ For stale content, reload the page or restart the PWA and make sure all files be
 
 
 
-### v8.20
+### v8.21
 Question help and the automatic progression status both follow the language selected in Settings.
 
-### v8.20
+### v8.21
 Question count and automatic progression statuses update immediately when the language changes.
 
-### v8.20
+### v8.21
 Feedback, microphone, account, streak and administration messages update when the language changes.
 
 ## 17. Status messages and language switching
@@ -154,3 +154,6 @@ Practice feedback: Correct! confirms a right answer; Correct answer: shows the e
 Speaking practice may display Listening..., No speech detected, an unsupported speech-recognition notice or a microphone error. Check browser support, HTTPS and microphone permissions if needed.
 
 Sign-in, loading, saving and administration may show Not signed in, Could not load words, Could not save, Users updated or Invitation copied. Technical error details may remain untranslated. Administration actions are available only to admins.
+
+### v8.21
+The home screen has a clearer header, practice buttons and translator cards; functionality remains unchanged.
