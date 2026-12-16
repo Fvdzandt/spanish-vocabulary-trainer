@@ -148,3 +148,6 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 
 ##### v8.11
 - Vraagteken volgt de woordcategorie van de huidige vraag (onafhankelijk van oefenmodus) en toont de taal uit Settings. Acht aparte helpbestanden; zeven zijn voorlopig placeholders.
+
+##### v8.12
+- Alle acht categorieen hebben nu contextuele help; de zeven overige categorieen bevatten basisregels, voorbeelden en tips in NL/EN/ES.
