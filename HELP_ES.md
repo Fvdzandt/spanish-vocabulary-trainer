@@ -1,6 +1,6 @@
 # Entrenador de vocabulario español A1
 
-Version 8.21 / Versie 8.21 / Versión 8.21
+Version 8.23 / Versie 8.23 / Versión 8.23
 
 
 ## 1. Primeros pasos
@@ -136,13 +136,13 @@ Si no ves los cambios, recarga la página o reinicia la PWA y verifica que todos
 
 
 
-### v8.21
+### v8.23
 La ayuda de cada pregunta y el estado del avance automático utilizan el idioma seleccionado en Configuración.
 
-### v8.21
+### v8.23
 Los estados del número de preguntas y del avance automático se traducen inmediatamente al cambiar el idioma.
 
-### v8.21
+### v8.23
 Los mensajes de respuestas, micrófono, cuenta, racha y administración cambian al seleccionar otro idioma.
 
 ## 17. Mensajes de estado y cambio de idioma
@@ -155,5 +155,11 @@ En los ejercicios de voz puedes ver Escuchando..., No se ha detectado voz, un av
 
 Al iniciar sesión, cargar, guardar o administrar pueden aparecer Sin iniciar sesión, No se pudieron cargar las palabras, No se pudo guardar, Usuarios actualizados o Invitación copiada. Los detalles técnicos de los errores pueden permanecer sin traducir. Solo los administradores pueden usar las funciones de gestión.
 
-### v8.21
+### v8.23
 La pantalla principal tiene una cabecera más clara, botones de práctica y tarjetas de traducción; las funciones no cambian.
+
+### v8.23
+Salir muestra una pantalla independiente con instrucciones para cerrar la pestaña o salir de la PWA. Volver a la aplicación es el único botón que regresa al inicio.
+
+### v8.23
+Pantalla principal: los campos de traducción están uno debajo del otro. Los tres botones y los dos paneles de selección tienen el mismo ancho.
