@@ -152,3 +152,7 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
+
+## 20. Mantenimiento técnico v8.30
+
+El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.

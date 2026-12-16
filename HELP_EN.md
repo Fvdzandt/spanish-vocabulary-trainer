@@ -152,3 +152,7 @@ Settings now contains Practice, Appearance and sound, Maintenance and informatio
 
 ### Aanvulling v8.29 / Update v8.29
 In the administration screen, Back and Close are aligned inside the blue header.
+
+## 20. Technical maintenance v8.30
+
+The messages module is now explicitly loaded. Cache and version references on the competition and test pages are synchronized. Practice and test behaviour is otherwise unchanged.

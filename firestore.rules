@@ -485,6 +485,52 @@ service cloud.firestore {
     }
 
     // ==========================================
+    // ==========================================
+    // BERICHTEN NAAR BEHEERDER v8.30
+    // ==========================================
+    match /adminMessages/{messageId} {
+      function validMessage() {
+        return request.resource.data.keys().hasOnly([
+          'uid','email','type','subject','body','category','question',
+          'status','reply','createdAt','updatedAt','appVersion'
+        ]) && request.resource.data.keys().hasAll([
+          'uid','email','type','subject','body','category','question',
+          'status','reply','createdAt','updatedAt','appVersion'
+        ]);
+      }
+      allow get, list: if owner() ||
+        (active() && resource.data.uid == request.auth.uid);
+      allow create: if active()
+        && validMessage()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.type in ['bug','word','idea','question','other']
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() >= 1
+        && request.resource.data.subject.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 1
+        && request.resource.data.body.size() <= 1000
+        && request.resource.data.category is string
+        && request.resource.data.category.size() <= 80
+        && request.resource.data.question is string
+        && request.resource.data.question.size() <= 180
+        && request.resource.data.status == 'new'
+        && request.resource.data.reply == ''
+        && request.resource.data.appVersion is string
+        && request.resource.data.appVersion.size() <= 12
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if owner()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status','reply','updatedAt'])
+        && request.resource.data.status in ['new','progress','answered','closed']
+        && request.resource.data.reply is string
+        && request.resource.data.reply.size() <= 2000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if owner();
+    }
+
     // ALLE OVERIGE TOEGANG BLOKKEREN
     // ==========================================
 

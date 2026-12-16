@@ -1,3 +1,12 @@
+## Nieuw in versie 8.30: technische stabilisatie
+- Berichtenmodule expliciet geladen in index.html.
+- Serviceworker-cache en scriptverwijzingen naar 8.30 bijgewerkt.
+- Wedstrijd- en testpagina's op versie 8.30 gezet.
+- Nederlandse aftelmelding dagelijkse uitdaging gecorrigeerd naar 1 seconde.
+- Firestore-regels uitgebreid met adminMessages: gebruikers lezen eigen berichten, alleen beheerder beheert antwoorden. Publicatie pas na testen.
+- Geen wijzigingen aan oefen- of wedstrijdlogica buiten de genoemde correctie.
+- Niet live getest in browser, PWA of Firebase. Publiceer regels alleen na controle in Firebase Rules Playground.
+
 ## Correctie v8.29: Dagelijkse uitdaging aftelling
 - Nederlandse melding gecorrigeerd van 3 seconden naar 1 seconde, gelijk aan de daadwerkelijke timer van 1000 ms.
 - De aftelmelding wordt verwijderd bij het starten of annuleren van de dagelijkse uitdaging.

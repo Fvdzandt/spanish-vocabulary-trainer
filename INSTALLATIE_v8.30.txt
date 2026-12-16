@@ -1,0 +1,9 @@
+Spaanse A1-app v8.30 - installatie
+1. Maak een back-up of Git-commit van je huidige repository.
+2. Vervang alleen de bestanden uit deze ZIP op hun oorspronkelijke relatieve locatie. Behoud alle overige bestanden en afbeeldingen.
+3. Publiceer de gewijzigde bestanden via GitHub Desktop: Commit to main en Push origin.
+4. Controleer GitHub Pages in een privévenster en herstart de geïnstalleerde PWA.
+5. Controleer berichten (gewone gebruiker en admin), wedstrijd, A1/A2-test, versieaanduiding en taalkeuze.
+6. De Firestore-regels zijn niet live gevalideerd; firestore.rules is meegeleverd: publiceer deze uitsluitend na testen van create/read/update/delete voor gewone gebruikers en administrator in Firebase Rules Playground.
+
+Deze ZIP is een updatepakket met de daadwerkelijk gewijzigde bestanden, geen complete app-installatie.
