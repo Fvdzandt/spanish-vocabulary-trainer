@@ -130,3 +130,12 @@ Open uitnodigingen via Mijn uitdagingen. Er is geen wedstrijdcode nodig. De rang
 - Open **Settings → Account en beheer → Admin**.
 - De beheerfuncties zijn gegroepeerd in gebruikers/uitnodigingen, woordenlijst, uitdagingen, onderhoud en adminuitleg.
 - Alleen de beheerder krijgt toegang. Reset van wedstrijdresultaten vraagt extra bevestiging.
+
+##### v8.06
+- Adminmenu: alle zes uitklapknoppen gelijk uitgelijnd.
+
+##### v8.07
+- Sluit het beheerscherm met het kruisje rechtsboven.
+
+##### v8.08
+- Checkbox Nooit automatisch doorgaan beter zichtbaar in darkmode.
