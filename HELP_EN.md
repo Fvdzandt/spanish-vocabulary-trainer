@@ -1,43 +1,49 @@
-### v8.44
+### v8.46
+The Admin button appears directly in Settings without an extra white container.
+
+### v8.46
+The start button has two lines and the selection bars match the upper buttons in height.
+
+### v8.46
 The admin inbox first shows a list of senders, dates, times and subjects. Select a message to open its details.
 
-### v8.44
+### v8.46
 Admins see the number of unanswered messages on the User messages button and in the home header.
 
-### v8.44
+### v8.46
 The guidance appears below the start label; the light-green selection bars are shorter.
 
-### v8.44
+### v8.46
 Reset statistics is an indented sub-option. About the app is a separate button below Sign out.
 
-### v8.44
+### v8.46
 Admins see new and unanswered messages in the header; users see received replies. Sending shows a confirmation.
 
-### v8.44
+### v8.46
 Administrators can reply using Reply to user. Users see the answer under My messages.
 
-### v8.44
+### v8.46
 Choose words and practice mode below the green start button. The two light-green bars have consistent heights.
 
-### v8.44
+### v8.46
 Select Admin in Settings to open administration directly.
 
-### v8.44
+### v8.46
 The transparent logo appears without a white background tile.
 
-### v8.44
+### v8.46
 Word selection and exercise mode are visually grouped under Start Practice.
 
-### v8.44
+### v8.46
 New transparent logo with gentle startup animation.
 
-### v8.44
+### v8.46
 Questions cover the selected vocabulary before repeating a word.
 
-### v8.44: focus mode
+### v8.46: focus mode
 Only the active quiz is visible during a challenge. Other options return after the score is saved.
 
-### New in v8.44
+### New in v8.46
 Only the small challenge count badge changes colour: red for invitations to answer, orange for awaiting acceptance, green for accepted challenges. The main button keeps its normal colour. Start challenge opens the quiz directly; completed attempts remain listed while waiting for the opponent.
 
 # Spanish Vocabulary Trainer A1
@@ -195,6 +201,6 @@ Settings now contains Practice, Appearance and sound, Maintenance and informatio
 ### Aanvulling v8.29 / Update v8.29
 In the administration screen, Back and Close are aligned inside the blue header.
 
-## 20. Technical maintenance v8.44
+## 20. Technical maintenance v8.46
 
 The messages module is now explicitly loaded. Cache and version references on the competition and test pages are synchronized. Practice and test behaviour is otherwise unchanged.

@@ -18,7 +18,7 @@ const about=document.getElementById('aboutBtn'),logout=document.getElementById('
 // New independent top-level admin category. The original admin button is moved, not recreated.
 const adminCategory=document.createElement('div');
 adminCategory.id='settingsAdminTopLevel';
-adminCategory.className='settings-category';
+adminCategory.className='settings-admin-flat';
 const summary=document.createElement('button');summary.type='button';summary.className='settings-admin-direct';summary.textContent='🔐 Admin';summary.addEventListener('click',()=>{if(!admin.hidden)admin.click();});
 const adminBody=document.createElement('div');adminBody.className='settings-category-body';
 adminBody.append(admin);adminCategory.append(summary,adminBody);
@@ -49,9 +49,9 @@ style.textContent=`
 #settingsDialog .settings-contact-top-level{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:64px!important;margin:16px 0!important;padding:14px 22px!important;text-align:left!important;border:1px solid #c5d7e9!important;border-radius:15px!important;background:#eaf2fb!important;color:#163e65!important;font-size:1rem!important;font-weight:750!important;box-shadow:0 3px 8px #163e6512!important}
 #settingsDialog .settings-contact-top-level:hover{background:#dceafb!important}
 #settingsDialog .settings-contact-top-level:focus-visible{outline:3px solid #f2be49!important;outline-offset:2px!important}
-#settingsDialog #settingsAdminTopLevel{width:100%!important;box-sizing:border-box!important;margin-top:16px!important}
-#settingsDialog #settingsAdminTopLevel>.settings-category-body{padding:14px!important}
-#settingsDialog #settingsAdminTopLevel #adminBtn{display:none!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct{display:block!important;width:100%!important;min-height:52px!important;text-align:left!important;padding:12px 18px!important;border:1px solid #a9cbe9!important;border-radius:12px!important;background:#deedfb!important;color:#17446c!important;font-weight:750!important;cursor:pointer!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct:hover{background:#cfe4f8!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct:focus-visible{outline:3px solid #f2be49!important;outline-offset:2px!important}
+#settingsDialog #settingsAdminTopLevel{width:100%!important;box-sizing:border-box!important;margin:16px 0 0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#settingsDialog #settingsAdminTopLevel>.settings-category-body{display:none!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+#settingsDialog #settingsAdminTopLevel #adminBtn{display:none!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct{display:block!important;width:100%!important;min-height:64px!important;text-align:left!important;padding:14px 22px!important;border:1px solid #c5d7e9!important;border-radius:15px!important;background:#eaf2fb!important;color:#17446c!important;font-weight:750!important;cursor:pointer!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct:hover{background:#cfe4f8!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct:focus-visible{outline:3px solid #f2be49!important;outline-offset:2px!important}
 #settingsDialog #settingsAdminTopLevel #adminBtn[hidden],#settingsDialog #settingsAdminTopLevel[hidden]{display:none!important}
 #settingsDialog #settingsCategory4 #usernameSettings{margin:10px 0 14px!important;width:100%!important;box-sizing:border-box!important}
 :root[data-theme="dark"] #settingsDialog .settings-contact-top-level{background:#213b55!important;color:#f3f8ff!important;border-color:#476781!important}

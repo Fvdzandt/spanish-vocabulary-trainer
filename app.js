@@ -133,7 +133,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.44';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.46';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
@@ -305,8 +305,10 @@ function syncModeChoices(){
  const startBtn=$('start');
  if(startBtn){
   const frag=document.createDocumentFragment();
-  frag.appendChild(document.createTextNode('Start Oefenen: '));
-  if(chosen){const label=chosen.closest('label');for(const node of label.childNodes){if(node===chosen)continue;frag.appendChild(node.cloneNode(true));}}
+  const title=document.createElement('span');title.className='practice-start-title';
+  title.appendChild(document.createTextNode('Start Oefenen: '));
+  if(chosen){const label=chosen.closest('label');for(const node of label.childNodes){if(node===chosen)continue;title.appendChild(node.cloneNode(true));}}
+  frag.appendChild(title);
   const hint=document.createElement('span');hint.className='practice-start-hint';hint.textContent='Kies hieronder je woorden en oefenmodus';frag.appendChild(hint);
   startBtn.replaceChildren(frag);
  }
