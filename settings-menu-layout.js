@@ -14,6 +14,7 @@ const maintenanceBody=maintenance.querySelector('.settings-category-body');
 if(!maintenanceBody)return;
 // Keep the original username details and all its event handlers.
 maintenanceBody.prepend(username);
+const about=document.getElementById('aboutBtn'),logout=document.getElementById('logout');if(about&&logout&&logout.parentElement){logout.parentElement.insertBefore(about,logout.nextSibling);about.classList.add('settings-about-standalone');}
 // New independent top-level admin category. The original admin button is moved, not recreated.
 const adminCategory=document.createElement('div');
 adminCategory.id='settingsAdminTopLevel';

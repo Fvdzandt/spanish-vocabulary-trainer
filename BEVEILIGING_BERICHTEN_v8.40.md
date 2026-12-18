@@ -1,4 +1,4 @@
-# Controle berichtenprivacy v8.40
+# Controle berichtenprivacy v8.43
 
 - Firestore `adminMessages`: alleen eigenaar (`owner()`) of gebruiker met dezelfde `uid` als bericht mag lezen.
 - Alleen eigenaar mag `reply`, `status`, `updatedAt` wijzigen. De overige velden mogen niet worden veranderd.
