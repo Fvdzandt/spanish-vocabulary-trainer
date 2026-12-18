@@ -1,3 +1,6 @@
+### New in v8.31
+Only the small challenge count badge changes colour: red for invitations to answer, orange for awaiting acceptance, green for accepted challenges. The main button keeps its normal colour. Start challenge opens the quiz directly; completed attempts remain listed while waiting for the opponent.
+
 # Spanish Vocabulary Trainer A1
 
 Versie 8.29 / Version 8.29 / Versión 8.29
@@ -153,6 +156,6 @@ Settings now contains Practice, Appearance and sound, Maintenance and informatio
 ### Aanvulling v8.29 / Update v8.29
 In the administration screen, Back and Close are aligned inside the blue header.
 
-## 20. Technical maintenance v8.30
+## 20. Technical maintenance v8.31
 
 The messages module is now explicitly loaded. Cache and version references on the competition and test pages are synchronized. Practice and test behaviour is otherwise unchanged.

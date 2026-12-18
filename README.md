@@ -1,7 +1,13 @@
-## Nieuw in versie 8.30: technische stabilisatie
+## v8.31 - Uitdagingen en statuskleuren
+
+- Alleen de kleine uitdagingenteller krijgt een statuskleur: rood bij een te beantwoorden uitnodiging, oranje bij wachten op acceptatie en groen bij geaccepteerde open uitdagingen. De grote navigatieknop behoudt zijn standaardkleur.
+- In Mijn uitdagingen start Start uitdaging direct de test; de aparte Start mijn test-knop is verwijderd.
+- Al gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog niet heeft gespeeld. De samenvatting onderscheidt geaccepteerde, nog niet gespeelde uitdagingen.
+
+## Nieuw in versie 8.31: technische stabilisatie
 - Berichtenmodule expliciet geladen in index.html.
-- Serviceworker-cache en scriptverwijzingen naar 8.30 bijgewerkt.
-- Wedstrijd- en testpagina's op versie 8.30 gezet.
+- Serviceworker-cache en scriptverwijzingen naar 8.31 bijgewerkt.
+- Wedstrijd- en testpagina's op versie 8.31 gezet.
 - Nederlandse aftelmelding dagelijkse uitdaging gecorrigeerd naar 1 seconde.
 - Firestore-regels uitgebreid met adminMessages: gebruikers lezen eigen berichten, alleen beheerder beheert antwoorden. Publicatie pas na testen.
 - Geen wijzigingen aan oefen- of wedstrijdlogica buiten de genoemde correctie.

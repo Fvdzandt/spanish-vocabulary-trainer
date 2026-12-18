@@ -96,18 +96,18 @@ $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').va
   try{await openGame();await loadMyChallenges();}catch(refreshError){console.warn('Uitdaging verzonden, maar vernieuwen mislukt:',refreshError);}
  }catch(e){msg('Aanmaken mislukt: '+e.message);}finally{limitBusy=false;try{openOwned=await countOpenOwned();}catch(_){}applyLimit();if(refreshPending){refreshPending=false;queueMicrotask(refreshOnOpen);}}
 };
-async function openGame(){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;
+async function openGame(autoStart=false){if(!user)return;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');game=snap.data();gameId=id;const finished=Date.now()>game.expires;
  $('join').hidden=false;
  $('details').textContent=game.title+' · '+game.questions.length+' vragen · '+(finished?'gesloten':'open tot '+new Date(game.expires).toLocaleString('nl-NL'));
  const results=await getDocs(collection(db,'competitions',id,'results'));const entries=results.docs.map(x=>x.data()).sort((a,b)=>b.good-a.good||a.completedAt-b.completedAt);
  $('rank').replaceChildren();$('rank').hidden=true;$('showRanking').hidden=false;$('showRanking').textContent='🏆 Bekijk ranglijst';const heading=document.createElement('h3');heading.textContent='Ranglijst';$('rank').append(heading);if(!entries.length){const empty=document.createElement('p');empty.textContent='Er zijn nog geen resultaten voor deze uitdaging.';$('rank').append(empty);}entries.forEach((r,i)=>{const line=document.createElement('p');line.textContent=(i+1)+'. '+(r.username||'Deelnemer')+' · '+r.good+'/'+game.questions.length+' goed';$('rank').append(line)});
- let accepted=true;if(game.schemaVersion===2&&game.ownerUid!==user.uid){const reply=await getDoc(doc(db,'competitions',id,'responses',user.uid));accepted=reply.data()?.status==='accepted';} $('play').hidden=finished||!accepted||results.docs.some(x=>x.id===user.uid);$('copy').hidden=false;$('shareWhatsapp').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
+ let accepted=true;if(game.schemaVersion===2&&game.ownerUid!==user.uid){const reply=await getDoc(doc(db,'competitions',id,'responses',user.uid));accepted=reply.data()?.status==='accepted';} const canPlay=!finished&&accepted&&!results.docs.some(x=>x.id===user.uid);if(autoStart&&canPlay)startQuiz();$('copy').hidden=false;$('shareWhatsapp').hidden=false;msg('Uitdaging geladen.');}catch(e){msg('Openen mislukt: '+e.message)}}
 $('load').onclick=openGame;
 $('showRanking').onclick=()=>{if(!game||!gameId){msg('Open eerst een uitdaging met de wedstrijdcode.');return;}const el=$('rank');el.hidden=!el.hidden;$('showRanking').textContent=el.hidden?'🏆 Bekijk ranglijst':'🏆 Verberg ranglijst';};
 const invitationText=()=> 'Doe mee aan mijn Spaanse uitdaging! Open '+new URL('competition.html',location.href).href+' en vul wedstrijdcode '+gameId+' in. Log in met het uitgenodigde Google-account.';
 $('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdaging.');return;}window.open('https://wa.me/?text='+encodeURIComponent(invitationText()),'_blank','noopener,noreferrer');};
 $('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
-$('play').onclick=()=>{index=0;good=0;$('quiz').hidden=false;$('play').hidden=true;show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});};
+function startQuiz(){index=0;good=0;$('quiz').hidden=false;show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
 function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;$('next').hidden=false};$('answers').append(b)})}
 $('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
 
@@ -148,10 +148,10 @@ $('loadAllScores').addEventListener('click',async()=>{
  if(c.total>0)add(c.total+' '+plural(c.total,'uitdaging','uitdagingen')+' in je lijst');
  if(c.incoming.length)add('\uD83D\uDCE9 '+c.incoming.length+' '+plural(c.incoming.length,'nieuwe uitnodiging','nieuwe uitnodigingen')+' van: '+list(c.incoming));
  if(c.outgoing.length)add('\u23F3 '+c.outgoing.length+' '+plural(c.outgoing.length,'verstuurde uitdaging','verstuurde uitdagingen')+' nog niet geaccepteerd door: '+list(c.outgoing));
- if(c.accepted.length)add('\u2705 '+c.accepted.length+' '+plural(c.accepted.length,'geaccepteerde uitdaging','geaccepteerde uitdagingen')+', klaar om te spelen, met: '+list(c.accepted));
+ if(c.accepted.length)add('\u2705 '+c.accepted.length+' '+plural(c.accepted.length,'geaccepteerde uitdaging','geaccepteerde uitdagingen')+' nog niet door jou gespeeld, met: '+list(c.accepted));
  if(c.declined.length)add('\uD83D\uDEAB '+c.declined.length+' '+plural(c.declined.length,'geweigerde uitdaging','geweigerde uitdagingen')+': '+list(c.declined));
  if(c.closed.length)add('\uD83D\uDD12 '+c.closed.length+' '+plural(c.closed.length,'gesloten uitdaging','gesloten uitdagingen')+' (verlopen): '+list(c.closed));
- if(c.waiting.length)add('\uD83C\uDFC1 Daarnaast door jou gespeeld, wacht op tegenstander (niet in de lijst): '+list(c.waiting));
+ if(c.waiting.length)add('\uD83C\uDFC1 '+c.waiting.length+' '+plural(c.waiting.length,'uitdaging door jou gespeeld','uitdagingen door jou gespeeld')+', wacht op tegenstander: '+list(c.waiting));
  if(!c.total&&!c.waiting.length)add('Geen openstaande uitdagingen.');
 }
   async function loadMyChallenges(){
@@ -176,7 +176,7 @@ $('loadAllScores').addEventListener('click',async()=>{
  const oppName=(modernGame?(data.participantNames?.[otherIndex]||'tegenstander'):(owner?'deelnemers':String(data.ownerEmail||'tegenstander').split('@')[0]));
  const expired=Date.now()>data.expires;
  // Door jou gespeeld: niet in de lijst, wel zichtbaar in de samenvatting zolang de tegenstander nog moet spelen.
- if(iPlayed){if(modernGame&&!expired&&otherUid&&!results.docs.some(x=>x.id===otherUid))summary.waiting.push(oppName);continue;}
+ if(iPlayed){if(modernGame&&!expired&&otherUid&&!results.docs.some(x=>x.id===otherUid)){summary.waiting.push(oppName);}else{continue;}}
  let reply='accepted';
  if(modernGame&&!owner){const docSnap=await getDocFromServer(doc(db,'competitions',item.id,'responses',current.uid));reply=docSnap.data()?.status||'pending';}
  let oppReply='accepted';
@@ -192,17 +192,17 @@ $('loadAllScores').addEventListener('click',async()=>{
   else if(oppReply==='declined'){category='declined';label='Geweigerd door '+oppName;}
   else{category='accepted';label='Geaccepteerd door '+oppName+' · klaar om te spelen';}
  }else{category='accepted';label='Klaar om te spelen';}
- summary[category].push(oppName);summary.total++;
+ if(iPlayed){category='waiting';label='Door jou gespeeld · wacht op '+oppName;}else{summary[category].push(oppName);}summary.total++;
  const card=document.createElement('div');card.className='challenge-row';
  const heading=document.createElement('strong');heading.textContent=data.title||'Uitdaging';card.append(heading);
  const meta=document.createElement('p');meta.textContent=(owner?'Door jou gemaakt':'Uitgenodigd')+' · '+(data.questions?.length||0)+' vragen';card.append(meta);
  const state=document.createElement('p');state.className='challenge-state';state.dataset.status=category;state.textContent=label;card.append(state);
  if(modernGame&&!owner&&reply==='pending'&&!expired){for(const [labelText,value] of [['Accepteren','accepted'],['Weigeren','declined']]){const btn=document.createElement('button');btn.type='button';btn.textContent=labelText;btn.addEventListener('click',async()=>{try{await setDoc(doc(db,'competitions',item.id,'responses',current.uid),{uid:current.uid,status:value,respondedAt:Date.now()});await loadMyChallenges();}catch(e){status.textContent='Reactie mislukt: '+e.message;}});card.append(btn);}}
- if(reply==='accepted'&&!expired||owner){const open=document.createElement('button');open.type='button';open.textContent='Open uitdaging';open.addEventListener('click',()=>{$('code').value=item.id;void openGame();$('join').hidden=false;$('join').scrollIntoView({behavior:'smooth',block:'start'});});card.append(open);}
+ if(!iPlayed&&!expired&&(reply==='accepted'||owner)){const open=document.createElement('button');open.type='button';open.textContent='Start uitdaging';open.addEventListener('click',async()=>{open.disabled=true;try{$('code').value=item.id;await openGame(true);}finally{open.disabled=false;}});card.append(open);}
  staged.append(card);visibleCount++;
  }
  if(user?.uid!==current.uid)return;
- box.replaceChildren(staged);renderChallengeSummary(summary);void refreshLimit();status.textContent=visibleCount?visibleCount+' openstaande uitdagingen.':'Geen openstaande uitdagingen.';
+ box.replaceChildren(staged);renderChallengeSummary(summary);void refreshLimit();status.textContent=visibleCount?visibleCount+' uitdagingen in behandeling.':'Geen uitdagingen in behandeling.';
  }catch(e){status.textContent='Uitdagingen ophalen mislukt: '+e.message;}
  finally{button.disabled=false;if(refreshPending){refreshPending=false;queueMicrotask(refreshOnOpen);}}
  }

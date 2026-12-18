@@ -20,12 +20,12 @@ function render(received,sent,active){
  // geaccepteerd, groen = alles geaccepteerd en verder niets open. Zonder actieve uitdagingen blijft de knop blauw.
  const state=received.length?'red':sent.length?'orange':active>0?'green':'none';
  const phrase={red:'nog te beantwoorden',orange:'wacht op acceptatie',green:'alles geaccepteerd',none:'geen uitdagingen'}[state];
- if(link){if(state==='none')link.removeAttribute('data-challenge-state');else link.setAttribute('data-challenge-state',state);}
+ if(badge){if(state==='none')badge.removeAttribute('data-challenge-state');else badge.setAttribute('data-challenge-state',state);}if(link)link.removeAttribute('data-challenge-state');
  if(badge){badge.hidden=!active;badge.textContent=active?`${active} uitdaging${active===1?'':'en'}`:'';badge.classList.toggle('has-open-challenges',active>0);}
  if(link)link.setAttribute('aria-label',active?`Uitdaging met medegebruikers: ${active} uitdaging${active===1?'':'en'}, ${phrase}`:'Uitdaging met medegebruikers');
  if(errorBox)errorBox.textContent='';
 }
-function reset(){if(activeCount)activeCount.textContent='Uitdagingen laden…';if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';}if(link){link.removeAttribute('data-challenge-state');link.setAttribute('aria-label','Uitdaging met medegebruikers');}}
+function reset(){if(activeCount)activeCount.textContent='Uitdagingen laden…';if(panel)panel.hidden=true;if(badge){badge.hidden=true;badge.textContent='';badge.removeAttribute('data-challenge-state');}if(link){link.removeAttribute('data-challenge-state');link.setAttribute('aria-label','Uitdaging met medegebruikers');}}
 async function update(snapshot,uid){
  const seq=++sequence,token=generation,now=Date.now(),received=[],sent=[];let active=0;
  try{

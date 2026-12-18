@@ -1,3 +1,6 @@
+### Nieuw in v8.31
+De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
+
 # Spaanse woordentrainer A1
 
 Versie 8.29 / Version 8.29 / Versión 8.29
@@ -153,6 +156,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.30
+## 20. Technisch onderhoud v8.31
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.

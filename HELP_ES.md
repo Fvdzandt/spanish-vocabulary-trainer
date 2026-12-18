@@ -1,3 +1,6 @@
+### Novedades de v8.31
+Solo cambia de color la pequeña insignia del número de desafíos: rojo para invitaciones pendientes, naranja para esperar aceptación y verde para desafíos aceptados. El botón principal mantiene su color. Iniciar desafío abre directamente la prueba; los desafíos jugados siguen visibles mientras se espera al rival.
+
 # Entrenador de vocabulario español A1
 
 Versie 8.29 / Version 8.29 / Versión 8.29
@@ -153,6 +156,6 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
 
-## 20. Mantenimiento técnico v8.30
+## 20. Mantenimiento técnico v8.31
 
 El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.
