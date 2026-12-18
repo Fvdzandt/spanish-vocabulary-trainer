@@ -1,40 +1,43 @@
-### v8.43
+### v8.44
+Open Berichten van gebruikers voor het overzicht. Klik een regel voor het bericht en gebruik Terug naar alle berichten om terug te keren.
+
+### v8.44
 Bij Berichten van gebruikers en bovenaan het hoofdscherm zie je als beheerder hoeveel berichten nog onbeantwoord zijn.
 
-### v8.43
+### v8.44
 De toelichting staat onder de starttekst; de lichtgroene keuzebalken zijn iets lager.
 
-### v8.43
+### v8.44
 De knop Statistieken resetten is een ingesprongen suboptie. Over de app staat afzonderlijk onder Uitloggen.
 
-### v8.43
+### v8.44
 Nieuwe vragen en onbeantwoorde berichten verschijnen bij de beheerder bovenaan. Gebruikers zien daar ontvangen antwoorden. Na verzenden verschijnt een bevestiging.
 
-### v8.43
+### v8.44
 Admin kan via Beantwoord gebruiker rechtstreeks reageren. Het antwoord is zichtbaar in Mijn berichten.
 
-### v8.43
+### v8.44
 Kies onder de groene startknop je woorden en oefenmodus; de twee lichtgroene balken hebben een consistente hoogte.
 
-### v8.43
+### v8.44
 Tik op Admin in Instellingen om direct het beheerscherm te openen.
 
-### v8.43
+### v8.44
 Het logo wordt zonder witte achtergrondtegel weergegeven.
 
-### v8.43
+### v8.44
 Woorden Selectie en Oefenmodus zijn herkenbaar als subopties onder Start Oefenen.
 
-### v8.43
+### v8.44
 Nieuw transparant logo met rustige opstartanimatie.
 
-### v8.43
+### v8.44
 De vragen worden verdeeld over alle geselecteerde woorden voordat een woord terugkomt.
 
-### v8.43: focusmodus
+### v8.44: focusmodus
 Tijdens een uitdaging zie je alleen de test. Na het afronden en opslaan komen de andere opties terug.
 
-### Nieuw in v8.43
+### Nieuw in v8.44
 De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
 
 # Spaanse woordentrainer A1
@@ -192,6 +195,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.43
+## 20. Technisch onderhoud v8.44
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.
