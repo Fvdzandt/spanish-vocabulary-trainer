@@ -15,10 +15,10 @@ if(!maintenanceBody)return;
 // Keep the original username details and all its event handlers.
 maintenanceBody.prepend(username);
 // New independent top-level admin category. The original admin button is moved, not recreated.
-const adminCategory=document.createElement('details');
+const adminCategory=document.createElement('div');
 adminCategory.id='settingsAdminTopLevel';
 adminCategory.className='settings-category';
-const summary=document.createElement('summary');summary.textContent='🔐 Admin';
+const summary=document.createElement('button');summary.type='button';summary.className='settings-admin-direct';summary.textContent='🔐 Admin';summary.addEventListener('click',()=>{if(!admin.hidden)admin.click();});
 const adminBody=document.createElement('div');adminBody.className='settings-category-body';
 adminBody.append(admin);adminCategory.append(summary,adminBody);
 list.append(adminCategory);
@@ -50,7 +50,7 @@ style.textContent=`
 #settingsDialog .settings-contact-top-level:focus-visible{outline:3px solid #f2be49!important;outline-offset:2px!important}
 #settingsDialog #settingsAdminTopLevel{width:100%!important;box-sizing:border-box!important;margin-top:16px!important}
 #settingsDialog #settingsAdminTopLevel>.settings-category-body{padding:14px!important}
-#settingsDialog #settingsAdminTopLevel #adminBtn{display:block!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important}
+#settingsDialog #settingsAdminTopLevel #adminBtn{display:none!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct{display:block!important;width:100%!important;min-height:52px!important;text-align:left!important;padding:12px 18px!important;border:1px solid #a9cbe9!important;border-radius:12px!important;background:#deedfb!important;color:#17446c!important;font-weight:750!important;cursor:pointer!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct:hover{background:#cfe4f8!important}#settingsDialog #settingsAdminTopLevel .settings-admin-direct:focus-visible{outline:3px solid #f2be49!important;outline-offset:2px!important}
 #settingsDialog #settingsAdminTopLevel #adminBtn[hidden],#settingsDialog #settingsAdminTopLevel[hidden]{display:none!important}
 #settingsDialog #settingsCategory4 #usernameSettings{margin:10px 0 14px!important;width:100%!important;box-sizing:border-box!important}
 :root[data-theme="dark"] #settingsDialog .settings-contact-top-level{background:#213b55!important;color:#f3f8ff!important;border-color:#476781!important}

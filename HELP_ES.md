@@ -1,16 +1,22 @@
-### v8.35
+### v8.37
+Pulsa Admin en Ajustes para abrir directamente la administración.
+
+### v8.37
+El logotipo transparente aparece sin fondo blanco.
+
+### v8.37
 La selección de palabras y el modo de práctica aparecen agrupados bajo Iniciar práctica.
 
-### v8.35
+### v8.37
 Nuevo logotipo transparente con animación suave al iniciar.
 
-### v8.35
+### v8.37
 Las preguntas recorren las palabras seleccionadas antes de repetir una palabra.
 
-### v8.35: modo concentración
+### v8.37: modo concentración
 Durante un desafío solo se muestra la prueba. Las demás opciones vuelven después de guardar el resultado.
 
-### Novedades de v8.35
+### Novedades de v8.37
 Solo cambia de color la pequeña insignia del número de desafíos: rojo para invitaciones pendientes, naranja para esperar aceptación y verde para desafíos aceptados. El botón principal mantiene su color. Iniciar desafío abre directamente la prueba; los desafíos jugados siguen visibles mientras se espera al rival.
 
 # Entrenador de vocabulario español A1
@@ -168,6 +174,6 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
 
-## 20. Mantenimiento técnico v8.35
+## 20. Mantenimiento técnico v8.37
 
 El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.
