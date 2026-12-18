@@ -55,5 +55,20 @@ style.textContent=`
 #settingsDialog #settingsAdminTopLevel #adminBtn[hidden],#settingsDialog #settingsAdminTopLevel[hidden]{display:none!important}
 #settingsDialog #settingsCategory4 #usernameSettings{margin:10px 0 14px!important;width:100%!important;box-sizing:border-box!important}
 :root[data-theme="dark"] #settingsDialog .settings-contact-top-level{background:#213b55!important;color:#f3f8ff!important;border-color:#476781!important}
+
+/* v8.52: uniforme hoofdknoppen in Instellingen */
+#settingsDialog .modern-settings>.settings-category>summary,
+#settingsDialog .settings-contact-top-level,
+#settingsDialog #settingsAdminTopLevel .settings-admin-direct{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+ height:52px!important;min-height:52px!important;max-height:52px!important;
+ margin-left:0!important;margin-right:0!important;
+ border-radius:12px!important;display:flex!important;align-items:center!important;
+ justify-content:flex-start!important;text-align:left!important;
+}
+#settingsDialog .modern-settings>.settings-category>summary{padding-top:8px!important;padding-bottom:8px!important;}
+#settingsDialog .settings-contact-top-level,
+#settingsDialog #settingsAdminTopLevel .settings-admin-direct{padding:8px 16px!important;}
+#settingsDialog #settingsAdminTopLevel{margin-top:10px!important;margin-bottom:10px!important;}
 `;document.head.append(style);
 })();

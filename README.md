@@ -1,67 +1,76 @@
-## v8.49 - Aanwezigheid uitsluitend voor admin
+## v8.52 - Berichten van gebruikers als Admin-menuknop
+De knop Berichten van gebruikers heeft dezelfde breedte, hoogte, lichtblauwe achtergrond, linkse uitlijning en pijlaanduiding als Adminhandleiding. De teller met onbeantwoorde berichten blijft in de knop zichtbaar. Klikken opent rechtstreeks het berichtenoverzicht.
+
+## v8.52 - Gelijke instellingenknoppen
+De vijf hoofdknoppen in Instellingen (Oefenen, Weergave en geluid, Onderhoud en informatie, Contact met beheerder en Admin) hebben dezelfde breedte, hoogte (52 px) en afgeronde hoeken. Inhoud van uitgeklapte onderdelen blijft onaangetast.
+
+## v8.52 - Alle vier oefenknoppen gelijk
+De knoppen Uitdaging met medegebruikers, Start Oefenen, Woorden Selectie en Oefenmodus hebben nu dezelfde breedte (100% van dezelfde container) en hoogte (52 px). De eerdere inspringing van de lichtgroene knoppen is opgeheven. De instructie op Start Oefenen staat op een eigen tweede regel.
+
+## v8.52 - Aanwezigheid uitsluitend voor admin
 Presence is verplaatst naar de afgeschermde Firestore-collectie `presence/{uid}`. Normale gebruikers kunnen die gegevens niet rechtstreeks lezen of wijzigen. Een geauthenticeerde, actieve gebruiker kan via de beveiligde Cloud Function `recordPresence` activiteit laten registreren; alleen de server schrijft. Admin ziet het overzicht. Voer na deployment eenmaal `migrateLegacyPresence` uit om bestaande lastSeen-velden uit gebruikersprofielen te verwijderen.
 
-## v8.49 - Veilig aanwezigheidsfilter
+## v8.52 - Veilig aanwezigheidsfilter
 Alleen de beheerder kan alle gebruikers en hun lastSeen zien. Gebruikers kunnen uitsluitend hun eigen lastSeen via een server-timestamp bijwerken. In het beheervenster kan worden gefilterd op Alle gebruikers, Alleen online en Alleen offline. Online is een indicatie van activiteit binnen 2,5 minuut, geen gegarandeerde loginstatus. Publiceer firestore.rules apart in Firebase Console.
 
-## v8.49 - Gebruikersactiviteit voor Admin
+## v8.52 - Gebruikersactiviteit voor Admin
 Alleen de beheerder ziet bovenaan Gebruikers online. Een venster toont alle accounts met online-indicatie (laatste activiteit maximaal 2,5 minuut geleden) en datum/tijd van de laatste geregistreerde activiteit. De app schrijft elke minuut een heartbeat naar users/{uid}. Deze indicatie is een benadering, geen gegarandeerde Firebase Authentication-sessie. De bestaande Firestore-regels laten alleen de beheerder alle gebruikers lezen.
 
-## v8.49 - Admin-knop zonder extra kader
+## v8.52 - Admin-knop zonder extra kader
 Het afzonderlijke witte kader om de Admin-knop in Instellingen is verwijderd. De knop heeft nu dezelfde uitlijning, breedte en vormgeving als Contact met beheerder en de andere instellingenopties. De directe Admin-actie en toegangscontrole blijven behouden.
 
-## v8.49 - Gelijke oefenknoppen
+## v8.52 - Gelijke oefenknoppen
 Start Oefenen is weer even hoog als Uitdaging met medegebruikers (52 px). Eerste regel bevat modus en vlaggen naast elkaar; tweede regel bevat de kleinere instructie. De twee lichtgroene keuzebalken zijn eveneens minimaal 52 px hoog. De bestaande vertaling van de instructie blijft beschikbaar.
 
-## v8.49 - Berichtenoverzicht met doorklikken
+## v8.52 - Berichtenoverzicht met doorklikken
 Admin ziet eerst een lijst met afzender, datum, tijd, onderwerp en status, gesorteerd op nieuwste bericht. Klik op een bericht voor inhoud, antwoord en beheeracties. Via Terug naar alle berichten verschijnt de lijst opnieuw. De lijst en navigatie zijn vertaald in Nederlands, Engels en Spaans.
 
-## v8.49 - Openstaande gebruikersberichten
+## v8.52 - Openstaande gebruikersberichten
 De Admin-knop Berichten van gebruikers heeft dezelfde breedte en lichtblauwe vormgeving als de overige Admin-knoppen. De knop toont het aantal openstaande, onbeantwoorde berichten; dezelfde actuele teller staat bovenaan het hoofdscherm. De telling gebruikt de admin-Firestore-snapshot en wordt bijgewerkt bij wijzigingen.
 
-## v8.49 - Oefenknoppen
+## v8.52 - Oefenknoppen
 De uitleg Kies hieronder je woorden en oefenmodus staat nu gecentreerd op een aparte regel onder de starttekst. De twee lichtgroene keuzebalken zijn compacter (minimaal 44 px) dan de donkergroene startknop (minimaal 64 px).
 
-## v8.49 - Instellingenopmaak
+## v8.52 - Instellingenopmaak
 Mijn statistieken resetten is links uitgelijnd en lichtblauw ingesprongen onder Mijn statistieken. Over de app is een zelfstandige knop na Uitloggen.
 
-## v8.49 - Berichtenmeldingen en privacy
-Admin ziet bovenaan het scherm het aantal nieuwe en onbeantwoorde berichten; gebruikers zien of er antwoorden van beheerder zijn. Beide meldingen openen de relevante inbox. Verzenden en antwoorden geven een duidelijke bevestiging. De bestaande Firestore-regels beperken lezen tot de bericht-eigenaar of admin en wijzigen tot admin. Zie BEVEILIGING_BERICHTEN_v8.49.md.
+## v8.52 - Berichtenmeldingen en privacy
+Admin ziet bovenaan het scherm het aantal nieuwe en onbeantwoorde berichten; gebruikers zien of er antwoorden van beheerder zijn. Beide meldingen openen de relevante inbox. Verzenden en antwoorden geven een duidelijke bevestiging. De bestaande Firestore-regels beperken lezen tot de bericht-eigenaar of admin en wijzigen tot admin. Zie BEVEILIGING_BERICHTEN_v8.52.md.
 
-## v8.49 - Gebruiker beantwoorden
+## v8.52 - Gebruiker beantwoorden
 In Admin > Berichten van gebruikers staat bij elk bericht de knop Beantwoord gebruiker. De beheerder schrijft een antwoord en verstuurt dit via Firestore; de gebruiker ziet het in Mijn berichten. De knop en bevestiging zijn vertaald naar Nederlands, Engels en Spaans.
 
-## v8.49 - Oefenkeuzes verduidelijkt
+## v8.52 - Oefenkeuzes verduidelijkt
 De twee lichtgroene keuzebalken zijn minimaal even hoog als de startknop. De startknop legt in kleine letters uit dat woorden en oefenmodus hieronder worden gekozen. De toelichting is beschikbaar in Nederlands, Engels en Spaans.
 
-## v8.49 - Admin direct openen
+## v8.52 - Admin direct openen
 In Instellingen opent de knop Admin nu direct het beheerscherm. De tweede Admin-knop is niet meer zichtbaar. Alleen beheerders zien de optie.
 
-## v8.49 - Logo zonder achtergrondtegel
+## v8.52 - Logo zonder achtergrondtegel
 De transparante logoafbeelding wordt in alle appschermen zonder witte achtergrond, padding of omlijsting getoond.
 
-## v8.49 - Oefeninstellingen visueel gegroepeerd
+## v8.52 - Oefeninstellingen visueel gegroepeerd
 Woorden Selectie en Oefenmodus staan iets ingesprongen onder Start Oefenen en krijgen een lichter groene achtergrond met voldoende contrast. De functionaliteit blijft ongewijzigd.
 
-## v8.49 - Nieuw transparant logo
+## v8.52 - Nieuw transparant logo
 Het nieuwe Spaanse zandkasteel-logo is gebruikt als app-logo, PWA-pictogram en favicon. Bij het openen van het hoofdscherm verschijnt een rustige opbouwanimatie van circa 2,4 seconden. Animatie is uitgeschakeld bij verminderde beweging.
 
-## v8.49 - Gelijkmatige vraagverdeling
+## v8.52 - Gelijkmatige vraagverdeling
 Vragen worden zonder herhaling uit de gekozen woordselectie genomen totdat alle geselecteerde woorden aan bod zijn geweest. Daarna begint een nieuw, willekeurig gemengd rondje. Examen blijft 50 unieke woorden gebruiken.
 
-## v8.49 - Focusmodus tijdens een uitdaging
+## v8.52 - Focusmodus tijdens een uitdaging
 Bij Start uitdaging verschijnt uitsluitend de actieve test. Andere secties en opties zijn tijdelijk verborgen. Na succesvol afronden en opslaan van de score verschijnen ze automatisch opnieuw.
 
-## v8.49 - Uitdagingen en statuskleuren
+## v8.52 - Uitdagingen en statuskleuren
 
 - Alleen de kleine uitdagingenteller krijgt een statuskleur: rood bij een te beantwoorden uitnodiging, oranje bij wachten op acceptatie en groen bij geaccepteerde open uitdagingen. De grote navigatieknop behoudt zijn standaardkleur.
 - In Mijn uitdagingen start Start uitdaging direct de test; de aparte Start mijn test-knop is verwijderd.
 - Al gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog niet heeft gespeeld. De samenvatting onderscheidt geaccepteerde, nog niet gespeelde uitdagingen.
 
-## Nieuw in versie 8.49: technische stabilisatie
+## Nieuw in versie 8.52: technische stabilisatie
 - Berichtenmodule expliciet geladen in index.html.
-- Serviceworker-cache en scriptverwijzingen naar 8.49 bijgewerkt.
-- Wedstrijd- en testpagina's op versie 8.49 gezet.
+- Serviceworker-cache en scriptverwijzingen naar 8.52 bijgewerkt.
+- Wedstrijd- en testpagina's op versie 8.52 gezet.
 - Nederlandse aftelmelding dagelijkse uitdaging gecorrigeerd naar 1 seconde.
 - Firestore-regels uitgebreid met adminMessages: gebruikers lezen eigen berichten, alleen beheerder beheert antwoorden. Publicatie pas na testen.
 - Geen wijzigingen aan oefen- of wedstrijdlogica buiten de genoemde correctie.
