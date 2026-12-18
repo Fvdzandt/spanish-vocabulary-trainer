@@ -1,76 +1,79 @@
-### v8.55
+### v8.56
+Aanwezigheid werkt weer met Firebase Spark. Alleen Admin ziet de gebruikerslijst; eigen activiteit wordt automatisch geregistreerd.
+
+### v8.56
 Nooit automatisch doorgaan gaat vóór de wachttijd. Het tijdveld is dan uitgeschakeld totdat je het vinkje verwijdert.
 
-### v8.55
+### v8.56
 Klik rechtsboven in de hoofdbalk op ? om de gebruikershandleiding te openen. De grafiekknop is compacter.
 
-### v8.55
+### v8.56
 Woorden Selectie en Oefenmodus zijn licht ingesprongen onder Start Oefenen.
 
-### v8.55
+### v8.56
 Berichten van gebruikers staat als volwaardige knop in het Admin-menu, inclusief teller.
 
-### v8.55
+### v8.56
 Alle vijf hoofdknoppen in Instellingen zijn even hoog en breed.
 
-### v8.55
+### v8.56
 Alle vier de knoppen in het oefenblok zijn even breed en even hoog.
 
-### v8.55
+### v8.56
 Alleen de beheerder ziet aanwezigheidsgegevens. De registratie loopt via een beveiligde serverfunctie.
 
-### v8.55
+### v8.56
 Admin kan de gebruikerslijst filteren op alle, online of offline. Alleen de beheerder mag de volledige lijst zien.
 
-### v8.55
+### v8.56
 Alleen Admin: klik bovenaan op Gebruikers online om activiteit en laatst gezien per account te bekijken. Online is een benadering op basis van 2,5 minuut.
 
-### v8.55
+### v8.56
 De Admin-knop staat zonder extra wit kader in het instellingenmenu.
 
-### v8.55
+### v8.56
 De groene oefenknop heeft twee regels; de lichtgroene selectiebalken zijn even hoog als de bovenste knoppen.
 
-### v8.55
+### v8.56
 Open Berichten van gebruikers voor het overzicht. Klik een regel voor het bericht en gebruik Terug naar alle berichten om terug te keren.
 
-### v8.55
+### v8.56
 Bij Berichten van gebruikers en bovenaan het hoofdscherm zie je als beheerder hoeveel berichten nog onbeantwoord zijn.
 
-### v8.55
+### v8.56
 De toelichting staat onder de starttekst; de lichtgroene keuzebalken zijn iets lager.
 
-### v8.55
+### v8.56
 De knop Statistieken resetten is een ingesprongen suboptie. Over de app staat afzonderlijk onder Uitloggen.
 
-### v8.55
+### v8.56
 Nieuwe vragen en onbeantwoorde berichten verschijnen bij de beheerder bovenaan. Gebruikers zien daar ontvangen antwoorden. Na verzenden verschijnt een bevestiging.
 
-### v8.55
+### v8.56
 Admin kan via Beantwoord gebruiker rechtstreeks reageren. Het antwoord is zichtbaar in Mijn berichten.
 
-### v8.55
+### v8.56
 Kies onder de groene startknop je woorden en oefenmodus; de twee lichtgroene balken hebben een consistente hoogte.
 
-### v8.55
+### v8.56
 Tik op Admin in Instellingen om direct het beheerscherm te openen.
 
-### v8.55
+### v8.56
 Het logo wordt zonder witte achtergrondtegel weergegeven.
 
-### v8.55
+### v8.56
 Woorden Selectie en Oefenmodus zijn herkenbaar als subopties onder Start Oefenen.
 
-### v8.55
+### v8.56
 Nieuw transparant logo met rustige opstartanimatie.
 
-### v8.55
+### v8.56
 De vragen worden verdeeld over alle geselecteerde woorden voordat een woord terugkomt.
 
-### v8.55: focusmodus
+### v8.56: focusmodus
 Tijdens een uitdaging zie je alleen de test. Na het afronden en opslaan komen de andere opties terug.
 
-### Nieuw in v8.55
+### Nieuw in v8.56
 De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
 
 # Spaanse woordentrainer A1
@@ -228,6 +231,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.55
+## 20. Technisch onderhoud v8.56
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.

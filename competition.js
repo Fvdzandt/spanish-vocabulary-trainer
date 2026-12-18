@@ -225,4 +225,3 @@ function refreshOnOpen(){if(!user)return; if($('refreshMyChallenges').disabled){
 let refreshPending=false;
 window.addEventListener('pageshow',refreshOnOpen);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOnOpen();});
-

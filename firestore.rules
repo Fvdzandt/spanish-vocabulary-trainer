@@ -85,11 +85,6 @@ service cloud.firestore {
     // ==========================================
     // GEBRUIKERS
     // ==========================================
-
-    // Presence is volledig admin-only; clientgebruikers lezen/schrijven dit niet.
-    match /presence/{uid} {
-      allow read, write: if owner();
-    }
     match /users/{uid} {
 
       allow get: if owner() || self(uid);
@@ -117,11 +112,17 @@ service cloud.firestore {
       // Gebruikers mogen uitsluitend hun eigen
       // username wijzigen; aanwezigheidsgegevens zijn afgeschermd.
 
+        // Spark: uitsluitend de eigen lastSeen met serverTimestamp, of eigen username.
       allow update: if owner()
         || (
           active()
           && self(uid)
           && (
+              (
+                request.resource.data.diff(resource.data)
+                  .affectedKeys().hasOnly(['lastSeen'])
+                && request.resource.data.lastSeen == request.time
+              ) ||
             (
               request.resource.data.diff(resource.data)
                 .affectedKeys().hasOnly(['username'])
@@ -533,4 +534,4 @@ service cloud.firestore {
       allow read, write: if false;
     }
   }
-}	
+}
