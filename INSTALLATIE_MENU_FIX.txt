@@ -1,0 +1,8 @@
+Correctie uitklapmenu's, gebaseerd op bronexport v8.56.
+
+Vervang uitsluitend index.html en sw.js in de root van de GitHub-repository.
+Commit en Push via GitHub Desktop. Vernieuw daarna de app (Ctrl+Shift+R).
+Test Woorden Selectie en Oefenmodus: gesloten 52px, geopend volledige inhoud.
+
+De zichtbare appversie blijft 8.56; de serviceworker-cache krijgt een nieuwe naam om de wijziging te laden.
+Geen Firebase-wijzigingen. Niet live getest met aanmelding.
