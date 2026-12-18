@@ -1,37 +1,40 @@
-## v8.39 - Gebruiker beantwoorden
+## v8.40 - Berichtenmeldingen en privacy
+Admin ziet bovenaan het scherm het aantal nieuwe en onbeantwoorde berichten; gebruikers zien of er antwoorden van beheerder zijn. Beide meldingen openen de relevante inbox. Verzenden en antwoorden geven een duidelijke bevestiging. De bestaande Firestore-regels beperken lezen tot de bericht-eigenaar of admin en wijzigen tot admin. Zie BEVEILIGING_BERICHTEN_v8.40.md.
+
+## v8.40 - Gebruiker beantwoorden
 In Admin > Berichten van gebruikers staat bij elk bericht de knop Beantwoord gebruiker. De beheerder schrijft een antwoord en verstuurt dit via Firestore; de gebruiker ziet het in Mijn berichten. De knop en bevestiging zijn vertaald naar Nederlands, Engels en Spaans.
 
-## v8.39 - Oefenkeuzes verduidelijkt
+## v8.40 - Oefenkeuzes verduidelijkt
 De twee lichtgroene keuzebalken zijn minimaal even hoog als de startknop. De startknop legt in kleine letters uit dat woorden en oefenmodus hieronder worden gekozen. De toelichting is beschikbaar in Nederlands, Engels en Spaans.
 
-## v8.39 - Admin direct openen
+## v8.40 - Admin direct openen
 In Instellingen opent de knop Admin nu direct het beheerscherm. De tweede Admin-knop is niet meer zichtbaar. Alleen beheerders zien de optie.
 
-## v8.39 - Logo zonder achtergrondtegel
+## v8.40 - Logo zonder achtergrondtegel
 De transparante logoafbeelding wordt in alle appschermen zonder witte achtergrond, padding of omlijsting getoond.
 
-## v8.39 - Oefeninstellingen visueel gegroepeerd
+## v8.40 - Oefeninstellingen visueel gegroepeerd
 Woorden Selectie en Oefenmodus staan iets ingesprongen onder Start Oefenen en krijgen een lichter groene achtergrond met voldoende contrast. De functionaliteit blijft ongewijzigd.
 
-## v8.39 - Nieuw transparant logo
+## v8.40 - Nieuw transparant logo
 Het nieuwe Spaanse zandkasteel-logo is gebruikt als app-logo, PWA-pictogram en favicon. Bij het openen van het hoofdscherm verschijnt een rustige opbouwanimatie van circa 2,4 seconden. Animatie is uitgeschakeld bij verminderde beweging.
 
-## v8.39 - Gelijkmatige vraagverdeling
+## v8.40 - Gelijkmatige vraagverdeling
 Vragen worden zonder herhaling uit de gekozen woordselectie genomen totdat alle geselecteerde woorden aan bod zijn geweest. Daarna begint een nieuw, willekeurig gemengd rondje. Examen blijft 50 unieke woorden gebruiken.
 
-## v8.39 - Focusmodus tijdens een uitdaging
+## v8.40 - Focusmodus tijdens een uitdaging
 Bij Start uitdaging verschijnt uitsluitend de actieve test. Andere secties en opties zijn tijdelijk verborgen. Na succesvol afronden en opslaan van de score verschijnen ze automatisch opnieuw.
 
-## v8.39 - Uitdagingen en statuskleuren
+## v8.40 - Uitdagingen en statuskleuren
 
 - Alleen de kleine uitdagingenteller krijgt een statuskleur: rood bij een te beantwoorden uitnodiging, oranje bij wachten op acceptatie en groen bij geaccepteerde open uitdagingen. De grote navigatieknop behoudt zijn standaardkleur.
 - In Mijn uitdagingen start Start uitdaging direct de test; de aparte Start mijn test-knop is verwijderd.
 - Al gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog niet heeft gespeeld. De samenvatting onderscheidt geaccepteerde, nog niet gespeelde uitdagingen.
 
-## Nieuw in versie 8.39: technische stabilisatie
+## Nieuw in versie 8.40: technische stabilisatie
 - Berichtenmodule expliciet geladen in index.html.
-- Serviceworker-cache en scriptverwijzingen naar 8.39 bijgewerkt.
-- Wedstrijd- en testpagina's op versie 8.39 gezet.
+- Serviceworker-cache en scriptverwijzingen naar 8.40 bijgewerkt.
+- Wedstrijd- en testpagina's op versie 8.40 gezet.
 - Nederlandse aftelmelding dagelijkse uitdaging gecorrigeerd naar 1 seconde.
 - Firestore-regels uitgebreid met adminMessages: gebruikers lezen eigen berichten, alleen beheerder beheert antwoorden. Publicatie pas na testen.
 - Geen wijzigingen aan oefen- of wedstrijdlogica buiten de genoemde correctie.
