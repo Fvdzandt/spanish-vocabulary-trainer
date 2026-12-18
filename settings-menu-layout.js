@@ -56,7 +56,7 @@ style.textContent=`
 #settingsDialog #settingsCategory4 #usernameSettings{margin:10px 0 14px!important;width:100%!important;box-sizing:border-box!important}
 :root[data-theme="dark"] #settingsDialog .settings-contact-top-level{background:#213b55!important;color:#f3f8ff!important;border-color:#476781!important}
 
-/* v8.52: uniforme hoofdknoppen in Instellingen */
+/* v8.54: uniforme hoofdknoppen in Instellingen */
 #settingsDialog .modern-settings>.settings-category>summary,
 #settingsDialog .settings-contact-top-level,
 #settingsDialog #settingsAdminTopLevel .settings-admin-direct{
