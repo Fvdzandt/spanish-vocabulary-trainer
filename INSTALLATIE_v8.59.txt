@@ -1,0 +1,8 @@
+Versie 8.59 - Visuele antwoorden
+Kloktijden: bij Spaans-naar-Nederlands meerkeuzeantwoorden wordt een herkende tijd als analoge klok getoond.
+Jaardagen: bij een herkende dag/maand wordt een kalender met gemarkeerde datum getoond.
+Andere of niet-herkende notaties blijven tekst. Antwoorden worden nog steeds op de oorspronkelijke woordwaarde beoordeeld.
+De kalender gebruikt 2024 als voorbeeldjaar wanneer het woord geen jaar bevat, zodat een complete maandindeling kan worden getoond. Dit is geen bewering over de datum van vandaag.
+De volledige bronexport zit in de ZIP. Binaire assets zoals afbeeldingen zitten niet in de bronexport: bewaar ze uit de repository.
+Vervang de bronbestanden in je bestaande repository, commit en push, ververs met Ctrl+Shift+R.
+De werking met de live Firestore-woordenlijst is niet getest. Controleer vooral de exacte notatie van je kloktijden en jaardagen.
