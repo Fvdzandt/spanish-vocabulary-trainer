@@ -1,1 +1,1 @@
-Vervang app.js in de bestaande v8.29 repository. README.md bevat de aanvullende wijzigingsnotitie. Laat index.html en alle overige bestanden ongewijzigd. Vernieuw de PWA-cache als de oude JavaScript-versie nog zichtbaar is.
+Versie 8.56: tekst in de twee groene balken verticaal gecentreerd. Vorige correcties (uitklappen en sluitkruis gebruikershandleiding) behouden. Vervang index.html en sw.js in je GitHub-repository, Commit en Push, daarna Ctrl+Shift+R. Niet live getest.
