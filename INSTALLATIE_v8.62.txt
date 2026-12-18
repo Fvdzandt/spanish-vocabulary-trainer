@@ -1,0 +1,1 @@
+Versie 8.62: bij Jaardagen staat boven een kalender en onder vier Spaanse antwoorden. Alleen bij herkenbare dag-maandnotatie in meerkeuze. Vervang bronbestanden in bestaande repository, behoud afbeeldingen, commit en push, Ctrl+Shift+R. Niet live getest.
