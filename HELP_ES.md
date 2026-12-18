@@ -1,55 +1,58 @@
-### v8.48
+### v8.49
+Solo administración puede consultar los datos de presencia. La actividad se registra mediante una función segura del servidor.
+
+### v8.49
 Administración puede filtrar todos los usuarios, en línea o sin conexión. Solo administración puede ver la lista completa.
 
-### v8.48
+### v8.49
 Solo Admin: consulta el estado aproximado de conexión y la última actividad de cada usuario. En línea significa actividad en 2,5 minutos.
 
-### v8.48
+### v8.49
 El botón Admin aparece directamente en Ajustes sin un recuadro blanco adicional.
 
-### v8.48
+### v8.49
 El botón de inicio tiene dos líneas y las barras de selección tienen la misma altura que los botones superiores.
 
-### v8.48
+### v8.49
 La bandeja de administración muestra remitente, fecha, hora y asunto. Selecciona un mensaje para ver sus detalles.
 
-### v8.48
+### v8.49
 Administración ve el número de mensajes sin responder en el botón Mensajes de usuarios y en la cabecera.
 
-### v8.48
+### v8.49
 La indicación aparece debajo del texto de inicio; las barras verde claro son más bajas.
 
-### v8.48
+### v8.49
 Restablecer estadísticas aparece como subopción. Acerca de la app tiene su propio botón debajo de Cerrar sesión.
 
-### v8.48
+### v8.49
 Administración ve mensajes nuevos y sin respuesta en la cabecera; usuarios ven las respuestas recibidas. El envío muestra una confirmación.
 
-### v8.48
+### v8.49
 La administración puede responder con Responder al usuario. La respuesta aparece en Mis mensajes.
 
-### v8.48
+### v8.49
 Elige las palabras y el modo de práctica debajo del botón verde. Las dos barras verde claro tienen alturas uniformes.
 
-### v8.48
+### v8.49
 Pulsa Admin en Ajustes para abrir directamente la administración.
 
-### v8.48
+### v8.49
 El logotipo transparente aparece sin fondo blanco.
 
-### v8.48
+### v8.49
 La selección de palabras y el modo de práctica aparecen agrupados bajo Iniciar práctica.
 
-### v8.48
+### v8.49
 Nuevo logotipo transparente con animación suave al iniciar.
 
-### v8.48
+### v8.49
 Las preguntas recorren las palabras seleccionadas antes de repetir una palabra.
 
-### v8.48: modo concentración
+### v8.49: modo concentración
 Durante un desafío solo se muestra la prueba. Las demás opciones vuelven después de guardar el resultado.
 
-### Novedades de v8.48
+### Novedades de v8.49
 Solo cambia de color la pequeña insignia del número de desafíos: rojo para invitaciones pendientes, naranja para esperar aceptación y verde para desafíos aceptados. El botón principal mantiene su color. Iniciar desafío abre directamente la prueba; los desafíos jugados siguen visibles mientras se espera al rival.
 
 # Entrenador de vocabulario español A1
@@ -207,6 +210,6 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
 
-## 20. Mantenimiento técnico v8.48
+## 20. Mantenimiento técnico v8.49
 
 El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.

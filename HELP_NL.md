@@ -1,55 +1,58 @@
-### v8.48
+### v8.49
+Alleen de beheerder ziet aanwezigheidsgegevens. De registratie loopt via een beveiligde serverfunctie.
+
+### v8.49
 Admin kan de gebruikerslijst filteren op alle, online of offline. Alleen de beheerder mag de volledige lijst zien.
 
-### v8.48
+### v8.49
 Alleen Admin: klik bovenaan op Gebruikers online om activiteit en laatst gezien per account te bekijken. Online is een benadering op basis van 2,5 minuut.
 
-### v8.48
+### v8.49
 De Admin-knop staat zonder extra wit kader in het instellingenmenu.
 
-### v8.48
+### v8.49
 De groene oefenknop heeft twee regels; de lichtgroene selectiebalken zijn even hoog als de bovenste knoppen.
 
-### v8.48
+### v8.49
 Open Berichten van gebruikers voor het overzicht. Klik een regel voor het bericht en gebruik Terug naar alle berichten om terug te keren.
 
-### v8.48
+### v8.49
 Bij Berichten van gebruikers en bovenaan het hoofdscherm zie je als beheerder hoeveel berichten nog onbeantwoord zijn.
 
-### v8.48
+### v8.49
 De toelichting staat onder de starttekst; de lichtgroene keuzebalken zijn iets lager.
 
-### v8.48
+### v8.49
 De knop Statistieken resetten is een ingesprongen suboptie. Over de app staat afzonderlijk onder Uitloggen.
 
-### v8.48
+### v8.49
 Nieuwe vragen en onbeantwoorde berichten verschijnen bij de beheerder bovenaan. Gebruikers zien daar ontvangen antwoorden. Na verzenden verschijnt een bevestiging.
 
-### v8.48
+### v8.49
 Admin kan via Beantwoord gebruiker rechtstreeks reageren. Het antwoord is zichtbaar in Mijn berichten.
 
-### v8.48
+### v8.49
 Kies onder de groene startknop je woorden en oefenmodus; de twee lichtgroene balken hebben een consistente hoogte.
 
-### v8.48
+### v8.49
 Tik op Admin in Instellingen om direct het beheerscherm te openen.
 
-### v8.48
+### v8.49
 Het logo wordt zonder witte achtergrondtegel weergegeven.
 
-### v8.48
+### v8.49
 Woorden Selectie en Oefenmodus zijn herkenbaar als subopties onder Start Oefenen.
 
-### v8.48
+### v8.49
 Nieuw transparant logo met rustige opstartanimatie.
 
-### v8.48
+### v8.49
 De vragen worden verdeeld over alle geselecteerde woorden voordat een woord terugkomt.
 
-### v8.48: focusmodus
+### v8.49: focusmodus
 Tijdens een uitdaging zie je alleen de test. Na het afronden en opslaan komen de andere opties terug.
 
-### Nieuw in v8.48
+### Nieuw in v8.49
 De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
 
 # Spaanse woordentrainer A1
@@ -207,6 +210,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.48
+## 20. Technisch onderhoud v8.49
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.

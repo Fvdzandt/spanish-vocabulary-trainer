@@ -86,11 +86,10 @@ service cloud.firestore {
     // GEBRUIKERS
     // ==========================================
 
-    // Aanwezigheidsgegevens (v8.48): lastSeen is alleen leesbaar voor
-    // de eigenaar van dit account en de beheerder. Alleen de beheerder
-    // mag alle gebruikers opvragen (list). Een gebruiker mag uitsluitend
-    // zijn eigen lastSeen met request.time wijzigen; geen status/e-mail.
-    // Er bestaat geen openbare /presence collectie.
+    // Presence is volledig admin-only; clientgebruikers lezen/schrijven dit niet.
+    match /presence/{uid} {
+      allow read, write: if owner();
+    }
     match /users/{uid} {
 
       allow get: if owner() || self(uid);
@@ -102,36 +101,27 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly([
           'email',
           'status',
-          'createdAt',
-          'lastSeen'
+          'createdAt'
         ])
         && request.resource.data.keys().hasAll([
           'email',
           'status',
-          'createdAt',
-          'lastSeen'
+          'createdAt'
         ])
         && request.resource.data.email ==
           request.auth.token.email
         && request.resource.data.status == 'active'
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.lastSeen == request.time;
+        && request.resource.data.createdAt == request.time;
 
       // Beheerder mag gebruikers beheren.
       // Gebruikers mogen uitsluitend hun eigen
-      // lastSeen of username wijzigen.
+      // username wijzigen; aanwezigheidsgegevens zijn afgeschermd.
 
       allow update: if owner()
         || (
           active()
           && self(uid)
           && (
-            (
-              request.resource.data.diff(resource.data)
-                .affectedKeys().hasOnly(['lastSeen'])
-              && request.resource.data.lastSeen == request.time
-            )
-            ||
             (
               request.resource.data.diff(resource.data)
                 .affectedKeys().hasOnly(['username'])
