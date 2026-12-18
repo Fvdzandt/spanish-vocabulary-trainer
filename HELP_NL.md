@@ -1,10 +1,13 @@
-### v8.33
+### v8.34
+Nieuw transparant logo met rustige opstartanimatie.
+
+### v8.34
 De vragen worden verdeeld over alle geselecteerde woorden voordat een woord terugkomt.
 
-### v8.33: focusmodus
+### v8.34: focusmodus
 Tijdens een uitdaging zie je alleen de test. Na het afronden en opslaan komen de andere opties terug.
 
-### Nieuw in v8.33
+### Nieuw in v8.34
 De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
 
 # Spaanse woordentrainer A1
@@ -162,6 +165,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.33
+## 20. Technisch onderhoud v8.34
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.

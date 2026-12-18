@@ -1,10 +1,13 @@
-### v8.33
+### v8.34
+Nuevo logotipo transparente con animación suave al iniciar.
+
+### v8.34
 Las preguntas recorren las palabras seleccionadas antes de repetir una palabra.
 
-### v8.33: modo concentración
+### v8.34: modo concentración
 Durante un desafío solo se muestra la prueba. Las demás opciones vuelven después de guardar el resultado.
 
-### Novedades de v8.33
+### Novedades de v8.34
 Solo cambia de color la pequeña insignia del número de desafíos: rojo para invitaciones pendientes, naranja para esperar aceptación y verde para desafíos aceptados. El botón principal mantiene su color. Iniciar desafío abre directamente la prueba; los desafíos jugados siguen visibles mientras se espera al rival.
 
 # Entrenador de vocabulario español A1
@@ -162,6 +165,6 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
 
-## 20. Mantenimiento técnico v8.33
+## 20. Mantenimiento técnico v8.34
 
 El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.
