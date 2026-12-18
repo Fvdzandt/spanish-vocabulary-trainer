@@ -11,7 +11,7 @@ const levelChoices=[...document.querySelectorAll('input[name="learningLevelChoic
 let me=null,allowed=false,words=[],scores=new Map(),selected=new Set(CATS),selectedSubcats=new Set(),knownSubcats=new Set(),session=null,current=null,last=null,timer=null,unsubWords=null,unsubScores=null,accessTimer=null,lastCorrectSpanish='',paused=false,answerReady=false;
 
 
-// v8.68 - daily target and opt-in weekly competition.
+// v8.69 - daily target and opt-in weekly competition.
 const DAILY_GOAL=20;
 let weeklyUnsub=null;
 const isoDay=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};

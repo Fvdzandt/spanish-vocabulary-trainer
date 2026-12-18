@@ -1,0 +1,6 @@
+Versie 8.69 - melding nieuwe versie.
+Hersteld: sw.js had nog cache spaans-v8-64 en oude ?v=8.63 URLs. Nieuwe cache spaans-v8-69 en bronverwijzingen 8.69.
+Updatecontrole elke 60 seconden zolang de pagina zichtbaar is, bij terugkeer en bij opnieuw online.
+Vervang de bronbestanden in je bestaande repository, commit en push. Herlaad EENMALIG met Ctrl+Shift+R om de oude serviceworker te vervangen.
+Controleer daarna de melding pas bij publicatie van versie 8.70 met opnieuw gewijzigde sw.js.
+Niet live getest op GitHub Pages.

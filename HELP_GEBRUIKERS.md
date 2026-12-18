@@ -1,4 +1,4 @@
-### v8.68
+### v8.69
 Bij het starten van een uitdaging worden de overige schermonderdelen tijdelijk verborgen. Na het opslaan van de score verschijnen deze weer.
 
 # Spaanse woordentrainer A1
@@ -156,35 +156,35 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.68
+## 20. Technisch onderhoud v8.69
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.
 
-## Versie 8.68
+## Versie 8.69
 Tijdens een actieve oefening zijn Woorden Selectie en Oefenmodus verborgen. Na stoppen of afronden verschijnen ze weer.
 
 
-Versie 8.68: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
+Versie 8.69: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
 
 
-Versie 8.68: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
+Versie 8.69: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
 
 
-Versie 8.68: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
+Versie 8.69: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
 
 
-Versie 8.68: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
+Versie 8.69: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
 
 
-Versie 8.68: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
+Versie 8.69: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
 
 
-Versie 8.68: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
+Versie 8.69: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
 
 
-Versie 8.68: dagdoel van 20 beantwoorde vragen, optionele wekelijkse XP-ranglijst (10 XP per goed antwoord) en oefening Zinnen bouwen. Luisteren en spreken blijven beschikbaar via de bestaande oefenmodi. Voor gedeelde ranglijst zijn aanvullende Firestore-regels vereist.
+Versie 8.69: dagdoel van 20 beantwoorde vragen, optionele wekelijkse XP-ranglijst (10 XP per goed antwoord) en oefening Zinnen bouwen. Luisteren en spreken blijven beschikbaar via de bestaande oefenmodi. Voor gedeelde ranglijst zijn aanvullende Firestore-regels vereist.
 
-Versie 8.68: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+Versie 8.69: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
 
 
-Versie 8.68: Zinnen bouwen staat bij de andere oefenmodi en start via Start Oefenen. Het dagdoel staat in de instellingen van Oefenmodus; de vrijwillige weekranglijst blijft apart.
+Versie 8.69: Zinnen bouwen staat bij de andere oefenmodi en start via Start Oefenen. Het dagdoel staat in de instellingen van Oefenmodus; de vrijwillige weekranglijst blijft apart.

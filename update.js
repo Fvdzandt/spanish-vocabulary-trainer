@@ -37,7 +37,7 @@
    const check=async()=>{if(!navigator.onLine||!registration)return;try{await registration.update();if(registration.waiting)show(registration.waiting);}catch(e){console.warn('Updatecontrole mislukt:',e);}};
    check();window.addEventListener('online',check);
    document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
-   window.setInterval(()=>{if(!document.hidden)check();},60*60*1000);
+   window.setInterval(()=>{if(!document.hidden)check();},60*1000);
   }catch(e){console.warn('Updatecontrole niet beschikbaar:',e);}
  });
 })();
