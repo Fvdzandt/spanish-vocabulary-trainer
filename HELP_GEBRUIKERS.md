@@ -1,4 +1,4 @@
-### v8.34
+### v8.35
 Bij het starten van een uitdaging worden de overige schermonderdelen tijdelijk verborgen. Na het opslaan van de score verschijnen deze weer.
 
 # Spaanse woordentrainer A1
@@ -156,6 +156,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.34
+## 20. Technisch onderhoud v8.35
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.
