@@ -1,79 +1,79 @@
-### v8.62
+### v8.63
 Aanwezigheid werkt weer met Firebase Spark. Alleen Admin ziet de gebruikerslijst; eigen activiteit wordt automatisch geregistreerd.
 
-### v8.62
+### v8.63
 Nooit automatisch doorgaan gaat vóór de wachttijd. Het tijdveld is dan uitgeschakeld totdat je het vinkje verwijdert.
 
-### v8.62
+### v8.63
 Klik rechtsboven in de hoofdbalk op ? om de gebruikershandleiding te openen. De grafiekknop is compacter.
 
-### v8.62
+### v8.63
 Woorden Selectie en Oefenmodus zijn licht ingesprongen onder Start Oefenen.
 
-### v8.62
+### v8.63
 Berichten van gebruikers staat als volwaardige knop in het Admin-menu, inclusief teller.
 
-### v8.62
+### v8.63
 Alle vijf hoofdknoppen in Instellingen zijn even hoog en breed.
 
-### v8.62
+### v8.63
 Alle vier de knoppen in het oefenblok zijn even breed en even hoog.
 
-### v8.62
+### v8.63
 Alleen de beheerder ziet aanwezigheidsgegevens. De registratie loopt via een beveiligde serverfunctie.
 
-### v8.62
+### v8.63
 Admin kan de gebruikerslijst filteren op alle, online of offline. Alleen de beheerder mag de volledige lijst zien.
 
-### v8.62
+### v8.63
 Alleen Admin: klik bovenaan op Gebruikers online om activiteit en laatst gezien per account te bekijken. Online is een benadering op basis van 2,5 minuut.
 
-### v8.62
+### v8.63
 De Admin-knop staat zonder extra wit kader in het instellingenmenu.
 
-### v8.62
+### v8.63
 De groene oefenknop heeft twee regels; de lichtgroene selectiebalken zijn even hoog als de bovenste knoppen.
 
-### v8.62
+### v8.63
 Open Berichten van gebruikers voor het overzicht. Klik een regel voor het bericht en gebruik Terug naar alle berichten om terug te keren.
 
-### v8.62
+### v8.63
 Bij Berichten van gebruikers en bovenaan het hoofdscherm zie je als beheerder hoeveel berichten nog onbeantwoord zijn.
 
-### v8.62
+### v8.63
 De toelichting staat onder de starttekst; de lichtgroene keuzebalken zijn iets lager.
 
-### v8.62
+### v8.63
 De knop Statistieken resetten is een ingesprongen suboptie. Over de app staat afzonderlijk onder Uitloggen.
 
-### v8.62
+### v8.63
 Nieuwe vragen en onbeantwoorde berichten verschijnen bij de beheerder bovenaan. Gebruikers zien daar ontvangen antwoorden. Na verzenden verschijnt een bevestiging.
 
-### v8.62
+### v8.63
 Admin kan via Beantwoord gebruiker rechtstreeks reageren. Het antwoord is zichtbaar in Mijn berichten.
 
-### v8.62
+### v8.63
 Kies onder de groene startknop je woorden en oefenmodus; de twee lichtgroene balken hebben een consistente hoogte.
 
-### v8.62
+### v8.63
 Tik op Admin in Instellingen om direct het beheerscherm te openen.
 
-### v8.62
+### v8.63
 Het logo wordt zonder witte achtergrondtegel weergegeven.
 
-### v8.62
+### v8.63
 Woorden Selectie en Oefenmodus zijn herkenbaar als subopties onder Start Oefenen.
 
-### v8.62
+### v8.63
 Nieuw transparant logo met rustige opstartanimatie.
 
-### v8.62
+### v8.63
 De vragen worden verdeeld over alle geselecteerde woorden voordat een woord terugkomt.
 
-### v8.62: focusmodus
+### v8.63: focusmodus
 Tijdens een uitdaging zie je alleen de test. Na het afronden en opslaan komen de andere opties terug.
 
-### Nieuw in v8.62
+### Nieuw in v8.63
 De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
 
 # Spaanse woordentrainer A1
@@ -231,24 +231,27 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.62
+## 20. Technisch onderhoud v8.63
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.
 
-## Versie 8.62
+## Versie 8.63
 Tijdens een actieve oefening zijn Woorden Selectie en Oefenmodus verborgen. Na stoppen of afronden verschijnen ze weer.
 
 
-Versie 8.62: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
+Versie 8.63: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
 
 
-Versie 8.62: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
+Versie 8.63: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
 
 
-Versie 8.62: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
+Versie 8.63: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
 
 
-Versie 8.62: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
+Versie 8.63: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
 
 
-Versie 8.62: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
+Versie 8.63: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
+
+
+Versie 8.63: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.

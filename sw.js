@@ -1,8 +1,8 @@
 ============================================================
 const CACHE='spaans-v8-58';
-const CORE=['./','./index.html','./admin-presence.js?v=8.62','./admin-messages.js?v=8.62',
-  './settings-menu-layout.js?v=8.62',
-  './verb-help.js?v=8.62','./help.html','./app.js?v=8.62','./conversations.js?v=8.62','./update.js?v=8.62','./translator.js?v=8.62','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.62','./username-settings.js?v=8.62','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.62','./competition.html?v=8.62','./competition.js?v=8.62','./pwa-actions.js?v=8.62','./tests.html?v=8.62','./tests.js?v=8.62','./tests-data.json?v=8.62','./help.html'];
+const CORE=['./','./index.html','./admin-presence.js?v=8.63','./admin-messages.js?v=8.63',
+  './settings-menu-layout.js?v=8.63',
+  './verb-help.js?v=8.63','./help.html','./app.js?v=8.63','./conversations.js?v=8.63','./update.js?v=8.63','./translator.js?v=8.63','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.63','./username-settings.js?v=8.63','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.63','./competition.html?v=8.63','./competition.js?v=8.63','./pwa-actions.js?v=8.63','./tests.html?v=8.63','./tests.js?v=8.63','./tests-data.json?v=8.63','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));
