@@ -1,4 +1,4 @@
-# Aanwezigheidsgegevens: controle v8.54
+# Aanwezigheidsgegevens: controle v8.55
 
 - Pad: `users/{uid}`, veld `lastSeen`. Geen aparte publieke presence-collectie.
 - `get`: uitsluitend eigen account of beheerder.
