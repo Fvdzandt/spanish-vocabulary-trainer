@@ -1,32 +1,34 @@
 Upload de vier webbestanden naar de root van je GitHub-repository. Activeer Settings > Pages > Deploy from a branch > main / (root). Voeg daarna https://JOUW-GITHUB-NAAM.github.io toe aan Google Auth Platform > Clients > Spanish Vocabulary Trainer > Authorized JavaScript origins. Voeg je Gmail toe als test user bij Audience indien nodig. LET OP: dit is een testversie; offline bewerkingen op twee apparaten tegelijk kunnen bij synchronisatie conflicteren. Gebruik voorlopig maar een apparaat tegelijk offline. De Google Sheets scope geeft toegang tot alle spreadsheets; gebruik alleen met je eigen account. De app vraagt opnieuw toestemming na tokenverloop. Google Sheets tabblad moet het eerste tabblad zijn.
 
-## Versie 8.69
+## Versie 8.70
 Tijdens een actieve oefening zijn Woorden Selectie en Oefenmodus verborgen. Na stoppen of afronden verschijnen ze weer.
 
 
-Versie 8.69: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
+Versie 8.70: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
 
 
-Versie 8.69: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
+Versie 8.70: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
 
 
-Versie 8.69: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
+Versie 8.70: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
 
 
-Versie 8.69: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
+Versie 8.70: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
 
 
-Versie 8.69: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
+Versie 8.70: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
 
 
-Versie 8.69: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
+Versie 8.70: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
 
-Versie 8.69: updatemelding hersteld door unieke serviceworker-cache en controle op wachtende updates.
-
-
-Versie 8.69: dagdoel van 20 beantwoorde vragen, optionele wekelijkse XP-ranglijst (10 XP per goed antwoord) en oefening Zinnen bouwen. Luisteren en spreken blijven beschikbaar via de bestaande oefenmodi. Voor gedeelde ranglijst zijn aanvullende Firestore-regels vereist.
-
-Versie 8.69: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+Versie 8.70: updatemelding hersteld door unieke serviceworker-cache en controle op wachtende updates.
 
 
-Versie 8.69: Zinnen bouwen staat bij de andere oefenmodi en start via Start Oefenen. Het dagdoel staat in de instellingen van Oefenmodus; de vrijwillige weekranglijst blijft apart.
+Versie 8.70: dagdoel van 20 beantwoorde vragen, optionele wekelijkse XP-ranglijst (10 XP per goed antwoord) en oefening Zinnen bouwen. Luisteren en spreken blijven beschikbaar via de bestaande oefenmodi. Voor gedeelde ranglijst zijn aanvullende Firestore-regels vereist.
+
+Versie 8.70: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+
+
+Versie 8.70: Zinnen bouwen staat bij de andere oefenmodi en start via Start Oefenen. Het dagdoel staat in de instellingen van Oefenmodus; de vrijwillige weekranglijst blijft apart.
+
+Versie 8.70: weekcompetitie onder Instellingen > Oefenen; automatisch doorgaan wordt direct opgeslagen en de afteltimer start meteen na het antwoord, zonder te wachten op Firestore.

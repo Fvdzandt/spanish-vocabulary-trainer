@@ -1,0 +1,1 @@
+Versie 8.70: weekcompetitie naar Instellingen > Oefenen verplaatst. Timer begint direct na antwoord, ook wanneer Firestore langzaam reageert. Instellingen worden direct opgeslagen; bevestigknop voor automatisch doorgaan verwijderd. Vervang bronbestanden, commit en push, Ctrl+Shift+R. Firestore-regels ongewijzigd. Niet live getest.
