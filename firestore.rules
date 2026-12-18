@@ -86,6 +86,11 @@ service cloud.firestore {
     // GEBRUIKERS
     // ==========================================
 
+    // Aanwezigheidsgegevens (v8.48): lastSeen is alleen leesbaar voor
+    // de eigenaar van dit account en de beheerder. Alleen de beheerder
+    // mag alle gebruikers opvragen (list). Een gebruiker mag uitsluitend
+    // zijn eigen lastSeen met request.time wijzigen; geen status/e-mail.
+    // Er bestaat geen openbare /presence collectie.
     match /users/{uid} {
 
       allow get: if owner() || self(uid);
