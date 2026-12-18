@@ -1,0 +1,2 @@
+Versie 8.64 - updatemelding hersteld.
+Vervang de bronbestanden in je bestaande GitHub-repository. Bewaar afbeeldingen en overige binaire bestanden die niet in de bronexport zitten. Commit en Push in GitHub Desktop. Herlaad eenmaal met Ctrl+Shift+R om de oude serviceworker te laten controleren. Test daarna door een volgende versie met een nieuwe CACHE-naam te publiceren. Geen live GitHub Pages-test uitgevoerd.

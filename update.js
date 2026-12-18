@@ -34,7 +34,7 @@
    registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
    monitor(registration);
    // GitHub Pages updates are checked on startup, when returning to the app, and periodically.
-   const check=()=>{if(navigator.onLine&&registration)registration.update().catch(()=>{});};
+   const check=async()=>{if(!navigator.onLine||!registration)return;try{await registration.update();if(registration.waiting)show(registration.waiting);}catch(e){console.warn('Updatecontrole mislukt:',e);}};
    check();window.addEventListener('online',check);
    document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
    window.setInterval(()=>{if(!document.hidden)check();},60*60*1000);

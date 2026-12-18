@@ -1,88 +1,88 @@
-## v8.63 - Aanwezigheid hersteld op Firebase Spark
+## v8.64 - Aanwezigheid hersteld op Firebase Spark
 De app gebruikt geen Cloud Functions voor aanwezigheid. Elke ingelogde actieve gebruiker schrijft uitsluitend eigen `users/{uid}.lastSeen` via serverTimestamp; alleen Admin kan alle gebruikers opvragen en het online/offline-overzicht bekijken. Een gebruiker kan zijn eigen gebruikersprofiel inclusief lastSeen lezen, wat op Spark niet te voorkomen is bij dit schema. Online betekent activiteit in de laatste 150 seconden. Publiceer de meegeleverde volledige Firestore-regels afzonderlijk.
 
-## v8.63 - Handmatig doorgaan heeft voorrang
+## v8.64 - Handmatig doorgaan heeft voorrang
 Wanneer Nooit automatisch doorgaan is aangevinkt, wordt het wachttijdveld uitgeschakeld en visueel gedimd. De opgeslagen wachttijd blijft behouden maar wordt niet toegepast. Na uitvinken is de wachttijd weer instelbaar. De status toont Nooit automatisch doorgaan zolang het vinkje actief is.
 
-## v8.63 - Compacte grafiekknop en hulp in hoofdscherm
+## v8.64 - Compacte grafiekknop en hulp in hoofdscherm
 De grafiekknop rechts onder in de hoofdbalk is verkleind naar 34 × 34 pixels. Daarnaast staat een even grote vraagtekenknop die rechtstreeks de bestaande meertalige gebruikershandleiding opent. Beide knoppen hebben hover-, focus- en toegankelijke labels.
 
-## v8.63 - Ingesprongen oefenopties
+## v8.64 - Ingesprongen oefenopties
 De twee lichtgroene keuzebalken Woorden Selectie en Oefenmodus staan 22 px ingesprongen (14 px op mobiel), blijven 52 px hoog en zijn iets smaller dan de twee hoofdknoppen.
 
-## v8.63 - Berichten van gebruikers als Admin-menuknop
+## v8.64 - Berichten van gebruikers als Admin-menuknop
 De knop Berichten van gebruikers heeft dezelfde breedte, hoogte, lichtblauwe achtergrond, linkse uitlijning en pijlaanduiding als Adminhandleiding. De teller met onbeantwoorde berichten blijft in de knop zichtbaar. Klikken opent rechtstreeks het berichtenoverzicht.
 
-## v8.63 - Gelijke instellingenknoppen
+## v8.64 - Gelijke instellingenknoppen
 De vijf hoofdknoppen in Instellingen (Oefenen, Weergave en geluid, Onderhoud en informatie, Contact met beheerder en Admin) hebben dezelfde breedte, hoogte (52 px) en afgeronde hoeken. Inhoud van uitgeklapte onderdelen blijft onaangetast.
 
-## v8.63 - Alle vier oefenknoppen gelijk
+## v8.64 - Alle vier oefenknoppen gelijk
 De knoppen Uitdaging met medegebruikers, Start Oefenen, Woorden Selectie en Oefenmodus hebben nu dezelfde breedte (100% van dezelfde container) en hoogte (52 px). De eerdere inspringing van de lichtgroene knoppen is opgeheven. De instructie op Start Oefenen staat op een eigen tweede regel.
 
-## v8.63 - Aanwezigheid uitsluitend voor admin
+## v8.64 - Aanwezigheid uitsluitend voor admin
 Presence is verplaatst naar de afgeschermde Firestore-collectie `presence/{uid}`. Normale gebruikers kunnen die gegevens niet rechtstreeks lezen of wijzigen. Een geauthenticeerde, actieve gebruiker kan via de beveiligde Cloud Function `recordPresence` activiteit laten registreren; alleen de server schrijft. Admin ziet het overzicht. Voer na deployment eenmaal `migrateLegacyPresence` uit om bestaande lastSeen-velden uit gebruikersprofielen te verwijderen.
 
-## v8.63 - Veilig aanwezigheidsfilter
+## v8.64 - Veilig aanwezigheidsfilter
 Alleen de beheerder kan alle gebruikers en hun lastSeen zien. Gebruikers kunnen uitsluitend hun eigen lastSeen via een server-timestamp bijwerken. In het beheervenster kan worden gefilterd op Alle gebruikers, Alleen online en Alleen offline. Online is een indicatie van activiteit binnen 2,5 minuut, geen gegarandeerde loginstatus. Publiceer firestore.rules apart in Firebase Console.
 
-## v8.63 - Gebruikersactiviteit voor Admin
+## v8.64 - Gebruikersactiviteit voor Admin
 Alleen de beheerder ziet bovenaan Gebruikers online. Een venster toont alle accounts met online-indicatie (laatste activiteit maximaal 2,5 minuut geleden) en datum/tijd van de laatste geregistreerde activiteit. De app schrijft elke minuut een heartbeat naar users/{uid}. Deze indicatie is een benadering, geen gegarandeerde Firebase Authentication-sessie. De bestaande Firestore-regels laten alleen de beheerder alle gebruikers lezen.
 
-## v8.63 - Admin-knop zonder extra kader
+## v8.64 - Admin-knop zonder extra kader
 Het afzonderlijke witte kader om de Admin-knop in Instellingen is verwijderd. De knop heeft nu dezelfde uitlijning, breedte en vormgeving als Contact met beheerder en de andere instellingenopties. De directe Admin-actie en toegangscontrole blijven behouden.
 
-## v8.63 - Gelijke oefenknoppen
+## v8.64 - Gelijke oefenknoppen
 Start Oefenen is weer even hoog als Uitdaging met medegebruikers (52 px). Eerste regel bevat modus en vlaggen naast elkaar; tweede regel bevat de kleinere instructie. De twee lichtgroene keuzebalken zijn eveneens minimaal 52 px hoog. De bestaande vertaling van de instructie blijft beschikbaar.
 
-## v8.63 - Berichtenoverzicht met doorklikken
+## v8.64 - Berichtenoverzicht met doorklikken
 Admin ziet eerst een lijst met afzender, datum, tijd, onderwerp en status, gesorteerd op nieuwste bericht. Klik op een bericht voor inhoud, antwoord en beheeracties. Via Terug naar alle berichten verschijnt de lijst opnieuw. De lijst en navigatie zijn vertaald in Nederlands, Engels en Spaans.
 
-## v8.63 - Openstaande gebruikersberichten
+## v8.64 - Openstaande gebruikersberichten
 De Admin-knop Berichten van gebruikers heeft dezelfde breedte en lichtblauwe vormgeving als de overige Admin-knoppen. De knop toont het aantal openstaande, onbeantwoorde berichten; dezelfde actuele teller staat bovenaan het hoofdscherm. De telling gebruikt de admin-Firestore-snapshot en wordt bijgewerkt bij wijzigingen.
 
-## v8.63 - Oefenknoppen
+## v8.64 - Oefenknoppen
 De uitleg Kies hieronder je woorden en oefenmodus staat nu gecentreerd op een aparte regel onder de starttekst. De twee lichtgroene keuzebalken zijn compacter (minimaal 44 px) dan de donkergroene startknop (minimaal 64 px).
 
-## v8.63 - Instellingenopmaak
+## v8.64 - Instellingenopmaak
 Mijn statistieken resetten is links uitgelijnd en lichtblauw ingesprongen onder Mijn statistieken. Over de app is een zelfstandige knop na Uitloggen.
 
-## v8.63 - Berichtenmeldingen en privacy
-Admin ziet bovenaan het scherm het aantal nieuwe en onbeantwoorde berichten; gebruikers zien of er antwoorden van beheerder zijn. Beide meldingen openen de relevante inbox. Verzenden en antwoorden geven een duidelijke bevestiging. De bestaande Firestore-regels beperken lezen tot de bericht-eigenaar of admin en wijzigen tot admin. Zie BEVEILIGING_BERICHTEN_v8.63.md.
+## v8.64 - Berichtenmeldingen en privacy
+Admin ziet bovenaan het scherm het aantal nieuwe en onbeantwoorde berichten; gebruikers zien of er antwoorden van beheerder zijn. Beide meldingen openen de relevante inbox. Verzenden en antwoorden geven een duidelijke bevestiging. De bestaande Firestore-regels beperken lezen tot de bericht-eigenaar of admin en wijzigen tot admin. Zie BEVEILIGING_BERICHTEN_v8.64.md.
 
-## v8.63 - Gebruiker beantwoorden
+## v8.64 - Gebruiker beantwoorden
 In Admin > Berichten van gebruikers staat bij elk bericht de knop Beantwoord gebruiker. De beheerder schrijft een antwoord en verstuurt dit via Firestore; de gebruiker ziet het in Mijn berichten. De knop en bevestiging zijn vertaald naar Nederlands, Engels en Spaans.
 
-## v8.63 - Oefenkeuzes verduidelijkt
+## v8.64 - Oefenkeuzes verduidelijkt
 De twee lichtgroene keuzebalken zijn minimaal even hoog als de startknop. De startknop legt in kleine letters uit dat woorden en oefenmodus hieronder worden gekozen. De toelichting is beschikbaar in Nederlands, Engels en Spaans.
 
-## v8.63 - Admin direct openen
+## v8.64 - Admin direct openen
 In Instellingen opent de knop Admin nu direct het beheerscherm. De tweede Admin-knop is niet meer zichtbaar. Alleen beheerders zien de optie.
 
-## v8.63 - Logo zonder achtergrondtegel
+## v8.64 - Logo zonder achtergrondtegel
 De transparante logoafbeelding wordt in alle appschermen zonder witte achtergrond, padding of omlijsting getoond.
 
-## v8.63 - Oefeninstellingen visueel gegroepeerd
+## v8.64 - Oefeninstellingen visueel gegroepeerd
 Woorden Selectie en Oefenmodus staan iets ingesprongen onder Start Oefenen en krijgen een lichter groene achtergrond met voldoende contrast. De functionaliteit blijft ongewijzigd.
 
-## v8.63 - Nieuw transparant logo
+## v8.64 - Nieuw transparant logo
 Het nieuwe Spaanse zandkasteel-logo is gebruikt als app-logo, PWA-pictogram en favicon. Bij het openen van het hoofdscherm verschijnt een rustige opbouwanimatie van circa 2,4 seconden. Animatie is uitgeschakeld bij verminderde beweging.
 
-## v8.63 - Gelijkmatige vraagverdeling
+## v8.64 - Gelijkmatige vraagverdeling
 Vragen worden zonder herhaling uit de gekozen woordselectie genomen totdat alle geselecteerde woorden aan bod zijn geweest. Daarna begint een nieuw, willekeurig gemengd rondje. Examen blijft 50 unieke woorden gebruiken.
 
-## v8.63 - Focusmodus tijdens een uitdaging
+## v8.64 - Focusmodus tijdens een uitdaging
 Bij Start uitdaging verschijnt uitsluitend de actieve test. Andere secties en opties zijn tijdelijk verborgen. Na succesvol afronden en opslaan van de score verschijnen ze automatisch opnieuw.
 
-## v8.63 - Uitdagingen en statuskleuren
+## v8.64 - Uitdagingen en statuskleuren
 
 - Alleen de kleine uitdagingenteller krijgt een statuskleur: rood bij een te beantwoorden uitnodiging, oranje bij wachten op acceptatie en groen bij geaccepteerde open uitdagingen. De grote navigatieknop behoudt zijn standaardkleur.
 - In Mijn uitdagingen start Start uitdaging direct de test; de aparte Start mijn test-knop is verwijderd.
 - Al gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog niet heeft gespeeld. De samenvatting onderscheidt geaccepteerde, nog niet gespeelde uitdagingen.
 
-## Nieuw in versie 8.63: technische stabilisatie
+## Nieuw in versie 8.64: technische stabilisatie
 - Berichtenmodule expliciet geladen in index.html.
-- Serviceworker-cache en scriptverwijzingen naar 8.63 bijgewerkt.
-- Wedstrijd- en testpagina's op versie 8.63 gezet.
+- Serviceworker-cache en scriptverwijzingen naar 8.64 bijgewerkt.
+- Wedstrijd- en testpagina's op versie 8.64 gezet.
 - Nederlandse aftelmelding dagelijkse uitdaging gecorrigeerd naar 1 seconde.
 - Firestore-regels uitgebreid met adminMessages: gebruikers lezen eigen berichten, alleen beheerder beheert antwoorden. Publicatie pas na testen.
 - Geen wijzigingen aan oefen- of wedstrijdlogica buiten de genoemde correctie.
@@ -777,23 +777,27 @@ Elk geldig woord uit de online woordenlijst krijgt na beantwoording een Spaanse 
 ### Versie 7.90
 - Verstuurknop hernoemd en bevestigingsvenster na succesvolle verzending.
 
-## Versie 8.63
+## Versie 8.64
 Tijdens een actieve oefening zijn Woorden Selectie en Oefenmodus verborgen. Na stoppen of afronden verschijnen ze weer.
 
 
-Versie 8.63: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
+Versie 8.64: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
 
 
-Versie 8.63: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
+Versie 8.64: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
 
 
-Versie 8.63: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
+Versie 8.64: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
 
 
-Versie 8.63: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
+Versie 8.64: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
 
 
-Versie 8.63: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
+Versie 8.64: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
 
 
-Versie 8.63: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
+Versie 8.64: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
+
+
+## Versie 8.64 - Updatemelding hersteld
+De serviceworker-cache gebruikt weer een unieke versie-ID. De app controleert bij openen, terugkeren en periodiek op updates; een wachtende nieuwe versie wordt met Nu bijwerken / Later gemeld.

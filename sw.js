@@ -1,5 +1,5 @@
 ============================================================
-const CACHE='spaans-v8-58';
+const CACHE='spaans-v8-64';
 const CORE=['./','./index.html','./admin-presence.js?v=8.63','./admin-messages.js?v=8.63',
   './settings-menu-layout.js?v=8.63',
   './verb-help.js?v=8.63','./help.html','./app.js?v=8.63','./conversations.js?v=8.63','./update.js?v=8.63','./translator.js?v=8.63','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.63','./username-settings.js?v=8.63','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.63','./competition.html?v=8.63','./competition.js?v=8.63','./pwa-actions.js?v=8.63','./tests.html?v=8.63','./tests.js?v=8.63','./tests-data.json?v=8.63','./help.html'];
