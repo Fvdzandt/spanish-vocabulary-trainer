@@ -1,0 +1,1 @@
+Versie 8.71: uitklappijltjes bij beide groene knoppen. Plaats bestanden in bestaande GitHub-repository, behoud afbeeldingen, commit en push, Ctrl+Shift+R. Niet live getest.
