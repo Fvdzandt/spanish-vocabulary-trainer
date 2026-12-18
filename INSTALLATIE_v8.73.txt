@@ -1,0 +1,1 @@
+Versie 8.73: echte pijltjes toegevoegd aan beide groene menu’s in HTML, in plaats van uitsluitend CSS. Vervang bronbestanden in GitHub, commit en push, Ctrl+Shift+R. Niet live getest.

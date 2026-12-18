@@ -1,0 +1,1 @@
+Versie 8.72: Weekcompetitie lichtblauw zoals Leerniveau. Vervang bronbestanden in bestaande repository, behoud afbeeldingen, commit en push, Ctrl+Shift+R. Niet live getest.

@@ -1,0 +1,1 @@
+Versie 8.74. Twee exclusieve radiokeuzes voor automatisch doorgaan. De tijd wordt meteen opgeslagen. Vervang bronbestanden in bestaande repository, behoud binaire assets, commit en push, Ctrl+Shift+R. Firestore ongewijzigd. Browsergedrag nog te testen.

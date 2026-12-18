@@ -195,6 +195,26 @@ void (async()=>{try{await setDoc(doc(db,'users',me.uid,'scores',w.id),updated);r
   if(session&&answerReady&&!paused&&!disable.checked)scheduleNext();
 };
 disable.addEventListener('change',applyAutoAdvanceSetting);
+
+const timedChoice=$('enableTimedAdvance');
+const saveTimedChoice=()=>{
+  if(!timedChoice.checked)return;
+  disable.checked=false;
+  try{localStorage.setItem('spaans-v813-disable-auto-advance','false');}catch(_){}
+  const v=clampInput(delay,0,10,2);
+  try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}
+  syncAdvanceControls();updateSummaries();
+  if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}
+  if(session&&answerReady&&!paused)scheduleNext();
+};
+timedChoice.addEventListener('change',saveTimedChoice);
+delay.addEventListener('focus',()=>{if(!timedChoice.checked){timedChoice.checked=true;saveTimedChoice();}});
+delay.addEventListener('input',()=>{if(!timedChoice.checked)timedChoice.checked=true;saveTimedChoice();});
+// A radio choice must always be selected, including after restoring stored settings.
+const syncAdvanceRadios=()=>{timedChoice.checked=!disable.checked;};
+disable.addEventListener('change',syncAdvanceRadios);
+queueMicrotask(syncAdvanceRadios);
+
 // Keep the checkbox authoritative, including when settings are reopened or restored.
 const authoritativeSummary=()=>{
   const lang=['nl','en','es'].includes(localStorage.getItem('spaans-a1-ui-language'))?localStorage.getItem('spaans-a1-ui-language'):'nl';
