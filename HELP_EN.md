@@ -1,22 +1,28 @@
-### v8.37
+### v8.39
+Administrators can reply using Reply to user. Users see the answer under My messages.
+
+### v8.39
+Choose words and practice mode below the green start button. The two light-green bars have consistent heights.
+
+### v8.39
 Select Admin in Settings to open administration directly.
 
-### v8.37
+### v8.39
 The transparent logo appears without a white background tile.
 
-### v8.37
+### v8.39
 Word selection and exercise mode are visually grouped under Start Practice.
 
-### v8.37
+### v8.39
 New transparent logo with gentle startup animation.
 
-### v8.37
+### v8.39
 Questions cover the selected vocabulary before repeating a word.
 
-### v8.37: focus mode
+### v8.39: focus mode
 Only the active quiz is visible during a challenge. Other options return after the score is saved.
 
-### New in v8.37
+### New in v8.39
 Only the small challenge count badge changes colour: red for invitations to answer, orange for awaiting acceptance, green for accepted challenges. The main button keeps its normal colour. Start challenge opens the quiz directly; completed attempts remain listed while waiting for the opponent.
 
 # Spanish Vocabulary Trainer A1
@@ -174,6 +180,6 @@ Settings now contains Practice, Appearance and sound, Maintenance and informatio
 ### Aanvulling v8.29 / Update v8.29
 In the administration screen, Back and Close are aligned inside the blue header.
 
-## 20. Technical maintenance v8.37
+## 20. Technical maintenance v8.39
 
 The messages module is now explicitly loaded. Cache and version references on the competition and test pages are synchronized. Practice and test behaviour is otherwise unchanged.

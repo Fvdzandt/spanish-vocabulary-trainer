@@ -1,22 +1,28 @@
-### v8.37
+### v8.39
+Admin kan via Beantwoord gebruiker rechtstreeks reageren. Het antwoord is zichtbaar in Mijn berichten.
+
+### v8.39
+Kies onder de groene startknop je woorden en oefenmodus; de twee lichtgroene balken hebben een consistente hoogte.
+
+### v8.39
 Tik op Admin in Instellingen om direct het beheerscherm te openen.
 
-### v8.37
+### v8.39
 Het logo wordt zonder witte achtergrondtegel weergegeven.
 
-### v8.37
+### v8.39
 Woorden Selectie en Oefenmodus zijn herkenbaar als subopties onder Start Oefenen.
 
-### v8.37
+### v8.39
 Nieuw transparant logo met rustige opstartanimatie.
 
-### v8.37
+### v8.39
 De vragen worden verdeeld over alle geselecteerde woorden voordat een woord terugkomt.
 
-### v8.37: focusmodus
+### v8.39: focusmodus
 Tijdens een uitdaging zie je alleen de test. Na het afronden en opslaan komen de andere opties terug.
 
-### Nieuw in v8.37
+### Nieuw in v8.39
 De kleine teller op de knop Uitdaging met medegebruikers kleurt rood (uitnodiging beantwoorden), oranje (wachten op acceptatie) of groen (geaccepteerd). De grote knop verandert niet van kleur. Via Start uitdaging begin je direct; gespeelde uitdagingen blijven zichtbaar zolang de tegenstander nog moet spelen.
 
 # Spaanse woordentrainer A1
@@ -174,6 +180,6 @@ Instellingen bevat achtereenvolgens Oefenen, Weergave en geluid, Onderhoud en in
 ### Aanvulling v8.29 / Update v8.29
 In het beheerscherm staan Vorig scherm en Sluiten binnen de blauwe header.
 
-## 20. Technisch onderhoud v8.37
+## 20. Technisch onderhoud v8.39
 
 De berichtenfunctie wordt nu expliciet geladen. De cache en de versieverwijzingen van de wedstrijd- en testpagina zijn gesynchroniseerd. De werking van oefeningen en toetsen is verder niet gewijzigd.

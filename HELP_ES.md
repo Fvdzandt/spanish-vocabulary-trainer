@@ -1,22 +1,28 @@
-### v8.37
+### v8.39
+La administración puede responder con Responder al usuario. La respuesta aparece en Mis mensajes.
+
+### v8.39
+Elige las palabras y el modo de práctica debajo del botón verde. Las dos barras verde claro tienen alturas uniformes.
+
+### v8.39
 Pulsa Admin en Ajustes para abrir directamente la administración.
 
-### v8.37
+### v8.39
 El logotipo transparente aparece sin fondo blanco.
 
-### v8.37
+### v8.39
 La selección de palabras y el modo de práctica aparecen agrupados bajo Iniciar práctica.
 
-### v8.37
+### v8.39
 Nuevo logotipo transparente con animación suave al iniciar.
 
-### v8.37
+### v8.39
 Las preguntas recorren las palabras seleccionadas antes de repetir una palabra.
 
-### v8.37: modo concentración
+### v8.39: modo concentración
 Durante un desafío solo se muestra la prueba. Las demás opciones vuelven después de guardar el resultado.
 
-### Novedades de v8.37
+### Novedades de v8.39
 Solo cambia de color la pequeña insignia del número de desafíos: rojo para invitaciones pendientes, naranja para esperar aceptación y verde para desafíos aceptados. El botón principal mantiene su color. Iniciar desafío abre directamente la prueba; los desafíos jugados siguen visibles mientras se espera al rival.
 
 # Entrenador de vocabulario español A1
@@ -174,6 +180,6 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
 
-## 20. Mantenimiento técnico v8.37
+## 20. Mantenimiento técnico v8.39
 
 El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.
