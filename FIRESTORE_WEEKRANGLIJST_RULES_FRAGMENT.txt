@@ -1,0 +1,17 @@
+// ADD THIS BLOCK inside match /databases/{database}/documents in firestore.rules.
+// This is an opt-in social leaderboard. Client-reported XP cannot be made cheat-proof with rules alone.
+match /weeklyRankings/{week}/players/{uid} {
+  allow read: if request.auth != null;
+  allow create: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['uid','name','xp','week'])
+    && request.resource.data.uid == uid && request.resource.data.week == week
+    && request.resource.data.name is string && request.resource.data.name.size() <= 40
+    && request.resource.data.xp is int && request.resource.data.xp == 10;
+  allow update: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['uid','name','xp','week'])
+    && request.resource.data.uid == uid && request.resource.data.week == week
+    && request.resource.data.name is string && request.resource.data.name.size() <= 40
+    && request.resource.data.xp is int && request.resource.data.xp == resource.data.xp + 10
+    && request.resource.data.xp <= 10000;
+  allow delete: if request.auth != null && request.auth.uid == uid;
+}

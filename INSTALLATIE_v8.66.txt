@@ -1,0 +1,1 @@
+Versie 8.66: timerinstelling hersteld; volledige Firestore-regels inclusief weekranglijst. Vervang appbronbestanden in GitHub en publiceer firestore.rules apart in Firebase. Browser- en Firestore-test nog nodig.
