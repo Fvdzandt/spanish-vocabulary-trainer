@@ -44,7 +44,7 @@ async function loadUsername(){
  
  }catch(e){msg('Gebruikersnaam ophalen mislukt: '+e.message)}
 }
-onAuthStateChanged(auth,async u=>{user=u;$('login').hidden=!!u;
+onAuthStateChanged(auth,async u=>{if(!u)document.body.classList.remove('challenge-quiz-active');user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
  $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;if($('challengeStatusSummary'))$('challengeStatusSummary').hidden=!u;$('setup').hidden=!u;$('join').hidden=true;
  if(u){await loadUsername();void loadDirectory();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub){challengeUnsub();challengeUnsub=null;}refreshOnOpen();}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
@@ -107,9 +107,9 @@ $('showRanking').onclick=()=>{if(!game||!gameId){msg('Open eerst een uitdaging m
 const invitationText=()=> 'Doe mee aan mijn Spaanse uitdaging! Open '+new URL('competition.html',location.href).href+' en vul wedstrijdcode '+gameId+' in. Log in met het uitgenodigde Google-account.';
 $('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdaging.');return;}window.open('https://wa.me/?text='+encodeURIComponent(invitationText()),'_blank','noopener,noreferrer');};
 $('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
-function startQuiz(){index=0;good=0;$('quiz').hidden=false;show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
+function startQuiz(){document.body.classList.add('challenge-quiz-active');index=0;good=0;$('quiz').hidden=false;show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
 function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;$('next').hidden=false};$('answers').append(b)})}
-$('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
+$('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;document.body.classList.remove('challenge-quiz-active');msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
 
 // Admin-only overzicht; Firestore rules must independently enforce owner access.
 $('loadAllScores').addEventListener('click',async()=>{
