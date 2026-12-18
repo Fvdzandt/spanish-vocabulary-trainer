@@ -1,0 +1,1 @@
+Versie 8.76: blauwe buitenste balk van Weekcompetitie verwijderd; de lichtblauwe submenu-knop blijft behouden. Vervang bestanden in bestaande GitHub-map, commit en push, Ctrl+Shift+R. Niet live getest.

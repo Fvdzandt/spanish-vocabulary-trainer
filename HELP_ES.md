@@ -1,79 +1,79 @@
-### v8.74
+### v8.76
 La presencia funciona en Firebase Spark sin Cloud Functions. Solo administración ve la lista; cada usuario registra su propia actividad.
 
-### v8.74
+### v8.76
 No avanzar nunca automáticamente tiene prioridad sobre la espera. El campo de tiempo se desactiva mientras esté marcado.
 
-### v8.74
+### v8.76
 Pulsa ? en la cabecera para abrir el manual de usuario. El botón de estadísticas es más compacto.
 
-### v8.74
+### v8.76
 Selección de palabras y Modo de práctica aparecen ligeramente sangrados debajo de Iniciar práctica.
 
-### v8.74
+### v8.76
 Mensajes de usuarios aparece como botón completo en Administración con contador de mensajes pendientes.
 
-### v8.74
+### v8.76
 Los cinco botones principales de Ajustes tienen el mismo ancho y alto.
 
-### v8.74
+### v8.76
 Los cuatro botones de práctica tienen el mismo ancho y alto.
 
-### v8.74
+### v8.76
 Solo administración puede consultar los datos de presencia. La actividad se registra mediante una función segura del servidor.
 
-### v8.74
+### v8.76
 Administración puede filtrar todos los usuarios, en línea o sin conexión. Solo administración puede ver la lista completa.
 
-### v8.74
+### v8.76
 Solo Admin: consulta el estado aproximado de conexión y la última actividad de cada usuario. En línea significa actividad en 2,5 minutos.
 
-### v8.74
+### v8.76
 El botón Admin aparece directamente en Ajustes sin un recuadro blanco adicional.
 
-### v8.74
+### v8.76
 El botón de inicio tiene dos líneas y las barras de selección tienen la misma altura que los botones superiores.
 
-### v8.74
+### v8.76
 La bandeja de administración muestra remitente, fecha, hora y asunto. Selecciona un mensaje para ver sus detalles.
 
-### v8.74
+### v8.76
 Administración ve el número de mensajes sin responder en el botón Mensajes de usuarios y en la cabecera.
 
-### v8.74
+### v8.76
 La indicación aparece debajo del texto de inicio; las barras verde claro son más bajas.
 
-### v8.74
+### v8.76
 Restablecer estadísticas aparece como subopción. Acerca de la app tiene su propio botón debajo de Cerrar sesión.
 
-### v8.74
+### v8.76
 Administración ve mensajes nuevos y sin respuesta en la cabecera; usuarios ven las respuestas recibidas. El envío muestra una confirmación.
 
-### v8.74
+### v8.76
 La administración puede responder con Responder al usuario. La respuesta aparece en Mis mensajes.
 
-### v8.74
+### v8.76
 Elige las palabras y el modo de práctica debajo del botón verde. Las dos barras verde claro tienen alturas uniformes.
 
-### v8.74
+### v8.76
 Pulsa Admin en Ajustes para abrir directamente la administración.
 
-### v8.74
+### v8.76
 El logotipo transparente aparece sin fondo blanco.
 
-### v8.74
+### v8.76
 La selección de palabras y el modo de práctica aparecen agrupados bajo Iniciar práctica.
 
-### v8.74
+### v8.76
 Nuevo logotipo transparente con animación suave al iniciar.
 
-### v8.74
+### v8.76
 Las preguntas recorren las palabras seleccionadas antes de repetir una palabra.
 
-### v8.74: modo concentración
+### v8.76: modo concentración
 Durante un desafío solo se muestra la prueba. Las demás opciones vuelven después de guardar el resultado.
 
-### Novedades de v8.74
+### Novedades de v8.76
 Solo cambia de color la pequeña insignia del número de desafíos: rojo para invitaciones pendientes, naranja para esperar aceptación y verde para desafíos aceptados. El botón principal mantiene su color. Iniciar desafío abre directamente la prueba; los desafíos jugados siguen visibles mientras se espera al rival.
 
 # Entrenador de vocabulario español A1
@@ -231,48 +231,52 @@ Configuración contiene Practicar, Apariencia y sonido, Mantenimiento e informac
 ### Aanvulling v8.29 / Update v8.29
 En la pantalla de administración, Volver y Cerrar están alineados dentro de la cabecera azul.
 
-## 20. Mantenimiento técnico v8.74
+## 20. Mantenimiento técnico v8.76
 
 El módulo de mensajes se carga explícitamente. Se han sincronizado la caché y las referencias de versión de las páginas de competición y pruebas. El funcionamiento de los ejercicios no cambia.
 
-## Versión 8.74
+## Versión 8.76
 Los controles Selección de palabras y Modo de ejercicio se ocultan durante la práctica y reaparecen al finalizar.
 
 
-Versión 8.74: La guía del usuario tiene un botón de cierre visible arriba a la derecha; se eliminó el botón Pantalla anterior.
+Versión 8.76: La guía del usuario tiene un botón de cierre visible arriba a la derecha; se eliminó el botón Pantalla anterior.
 
 
-Versión 8.74: En los ejercicios de opción múltiple español-neerlandés, las horas pueden aparecer como relojes analógicos y las fechas como calendarios con el día marcado. Los formatos no reconocidos siguen como texto.
+Versión 8.76: En los ejercicios de opción múltiple español-neerlandés, las horas pueden aparecer como relojes analógicos y las fechas como calendarios con el día marcado. Los formatos no reconocidos siguen como texto.
 
 
-Versión 8.74: La cabecera de la guía se alinea con la cabecera del entrenador de vocabulario. El botón de cierre tiene la misma posición, tamaño y estilo que el de la aplicación.
+Versión 8.76: La cabecera de la guía se alinea con la cabecera del entrenador de vocabulario. El botón de cierre tiene la misma posición, tamaño y estilo que el de la aplicación.
 
 
-Versión 8.74: Las preguntas de horas muestran un reloj digital de 24 horas sobre cuatro respuestas escritas en español. Los formatos desconocidos conservan el ejercicio normal.
+Versión 8.76: Las preguntas de horas muestran un reloj digital de 24 horas sobre cuatro respuestas escritas en español. Los formatos desconocidos conservan el ejercicio normal.
 
 
-Versión 8.74: Las preguntas de fechas muestran un calendario con el día señalado y cuatro respuestas escritas en español. Las horas mantienen el reloj digital de 24 horas.
+Versión 8.76: Las preguntas de fechas muestran un calendario con el día señalado y cuatro respuestas escritas en español. Las horas mantienen el reloj digital de 24 horas.
 
 
-Versión 8.74: el texto está centrado verticalmente en los controles verdes.
+Versión 8.76: el texto está centrado verticalmente en los controles verdes.
 
-## Versión 8.74
+## Versión 8.76
 Cuando hay una actualización lista, la aplicación muestra Nueva versión disponible con Actualizar ahora y Más tarde.
 
 
-Versión 8.74: objetivo diario de 20 preguntas, clasificación semanal voluntaria (10 XP por acierto) y construcción de frases. Escuchar y hablar siguen en los modos existentes. La clasificación requiere reglas adicionales de Firestore.
+Versión 8.76: objetivo diario de 20 preguntas, clasificación semanal voluntaria (10 XP por acierto) y construcción de frases. Escuchar y hablar siguen en los modos existentes. La clasificación requiere reglas adicionales de Firestore.
 
-Versie 8.74: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+Versie 8.76: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
 
 
-Versión 8.74: Construir frases está entre los modos de práctica y se inicia con Empezar. El objetivo diario está en los ajustes del modo; la clasificación semanal sigue aparte.
+Versión 8.76: Construir frases está entre los modos de práctica y se inicia con Empezar. El objetivo diario está en los ajustes del modo; la clasificación semanal sigue aparte.
 
-Versie 8.74: weekcompetitie onder Instellingen > Oefenen; automatisch doorgaan wordt direct opgeslagen en de afteltimer start meteen na het antwoord, zonder te wachten op Firestore.
+Versie 8.76: weekcompetitie onder Instellingen > Oefenen; automatisch doorgaan wordt direct opgeslagen en de afteltimer start meteen na het antwoord, zonder te wachten op Firestore.
 
-Versie 8.74: pijltjes op Woorden Selectie en Oefenmodus tonen of het submenu gesloten of geopend is.
+Versie 8.76: pijltjes op Woorden Selectie en Oefenmodus tonen of het submenu gesloten of geopend is.
 
-Versie 8.74: Weekcompetitie heeft dezelfde lichtblauwe submenu-kleur als Leerniveau.
+Versie 8.76: Weekcompetitie heeft dezelfde lichtblauwe submenu-kleur als Leerniveau.
 
-Versie 8.74: zichtbare pijltjes in beide groene uitklapmenu’s, gesloten rechtswijzend en geopend omlaag.
+Versie 8.76: zichtbare pijltjes in beide groene uitklapmenu’s, gesloten rechtswijzend en geopend omlaag.
 
-Versie 8.74: Automatisch doorgaan heeft twee exclusieve keuzes: Nooit of wachttijd 0-10 seconden. Het kiezen of wijzigen van de tijd schakelt Nooit uit en slaat direct op.
+Versie 8.76: Automatisch doorgaan heeft twee exclusieve keuzes: Nooit of wachttijd 0-10 seconden. Het kiezen of wijzigen van de tijd schakelt Nooit uit en slaat direct op.
+
+Versie 8.76: Bevestigen bij automatisch doorgaan; de samenvatting toont uitsluitend de bevestigde keuze.
+
+Versie 8.76: blauwe buitenste omlijsting bij Weekcompetitie verwijderd; één lichtblauwe uitklapknop zoals Leerniveau.

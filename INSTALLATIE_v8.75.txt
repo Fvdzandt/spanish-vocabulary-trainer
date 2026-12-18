@@ -1,0 +1,1 @@
+Versie 8.75: bevestigingsknop toegevoegd. De kop toont de laatst bevestigde keuze, niet de oude tijd. Controleer AAN Nooit + Bevestigen, daarna Tijd 4 + Bevestigen, en na herladen. Firestore ongewijzigd. Browsertest vereist.
