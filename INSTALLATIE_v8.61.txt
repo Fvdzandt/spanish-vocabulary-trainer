@@ -1,0 +1,1 @@
+Versie 8.61: kloktijden tonen digitale klok 24h en vier Spaanse antwoorden. Behoud overige assets uit bestaande GitHub-map; vervang bronbestanden, commit en push, Ctrl+Shift+R. Niet live getest met Firestore-woordenlijst.

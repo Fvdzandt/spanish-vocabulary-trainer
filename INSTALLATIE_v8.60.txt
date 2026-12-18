@@ -1,0 +1,1 @@
+Versie 8.60: header en sluitknop gebruikershandleiding gelijkgetrokken met hoofdscherm. Vervang bronbestanden in bestaande repository, behoud binaire assets, commit en push, Ctrl+Shift+R. Niet live getest.
