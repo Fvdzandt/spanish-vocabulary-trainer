@@ -1,0 +1,1 @@
+Nieuwe versie 8.57. Vervang alle bestanden uit deze ZIP in de hoofdmap van je GitHub-repository. Commit en Push via GitHub Desktop. Vernieuw met Ctrl+Shift+R. Controleer start, stop en einde oefening. Inclusief eerdere groene-menu-correcties, sluitknop handleiding en uitgebreide categoriehulp. Browsergedrag niet live getest.
