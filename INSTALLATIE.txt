@@ -1,1 +1,1 @@
-Uitgebreide categoriehulp in Nederlands, Engels en Spaans voor alle acht categorieën. De eerdere fixes blijven behouden. Vervang de acht help-*.js bestanden en sw.js in de hoofdmap van je repository. Commit en Push in GitHub Desktop. Vernieuw met Ctrl+Shift+R. Bestaande index.html hoeft niet vervangen te worden. De app is niet live getest.
+Vervang app.js in de bestaande v8.29 repository. README.md bevat de aanvullende wijzigingsnotitie. Laat index.html en alle overige bestanden ongewijzigd. Vernieuw de PWA-cache als de oude JavaScript-versie nog zichtbaar is.

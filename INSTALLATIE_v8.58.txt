@@ -1,0 +1,10 @@
+SPAANSE A1 APP 8.58 - INSTALLATIE
+
+De volledige tekstuele bronexport (103 bestanden) is opgenomen, met de actuele aanpassingen t/m 8.58.
+LET OP: de oorspronkelijke export bevat geen binaire assets zoals PNG/SVG-afbeeldingen. Bewaar die uit de bestaande GitHub-repository.
+
+Voor de update: vervang de bestanden in je bestaande repository, laat alle andere assets staan, commit en push via GitHub Desktop. Vernieuw met Ctrl+Shift+R.
+
+Nieuw: duidelijk rood sluitkruis rechtsboven in Gebruikershandleiding; 'Vorig scherm' daar verwijderd. Eerdere verbeteringen behouden.
+
+Geen live browsertest uitgevoerd.
