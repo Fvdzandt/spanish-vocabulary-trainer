@@ -11,7 +11,7 @@ const levelChoices=[...document.querySelectorAll('input[name="learningLevelChoic
 let me=null,allowed=false,words=[],scores=new Map(),selected=new Set(CATS),selectedSubcats=new Set(),knownSubcats=new Set(),session=null,current=null,last=null,timer=null,unsubWords=null,unsubScores=null,accessTimer=null,lastCorrectSpanish='',paused=false,answerReady=false;
 
 
-// v8.66 - daily target and opt-in weekly competition.
+// v8.68 - daily target and opt-in weekly competition.
 const DAILY_GOAL=20;
 let weeklyUnsub=null;
 const isoDay=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
@@ -39,6 +39,24 @@ function renderBuilder(){const selected=$('buildSelected'),options=$('buildOptio
 function checkBuilder(){const actual=buildChosen.map(x=>x.word).join(' '),correct=buildTarget.join(' ');$('buildFeedback').textContent=actual===correct?'✅ Goed!':'❌ Probeer opnieuw. Je kunt woorden terugzetten door erop te klikken.';}
 function initBuilder(){$('openSentenceBuilder')?.addEventListener('click',showBuilder);$('checkSentenceBuilder')?.addEventListener('click',checkBuilder);$('nextSentenceBuilder')?.addEventListener('click',showBuilder);$('closeSentenceBuilder')?.addEventListener('click',()=>{$('sentenceBuilder').hidden=true;});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBuilder,{once:true});else initBuilder();
+
+function integrateSentenceBuilder(){
+ const startButton=document.getElementById('start'),panel=document.getElementById('sentenceBuilder'),practice=document.getElementById('practice');
+ if(!startButton||!panel||!practice)return;
+ // Keep the activity inside the same practice section, not below the weekly competition.
+ const active=document.getElementById('activeExercise');if(active)active.insertAdjacentElement('afterend',panel);
+ const chosen=()=>document.querySelector('input[name="exerciseModeChoice"]:checked')?.value==='sentenceBuilder';
+ const update=()=>{if(!chosen()&&!panel.hidden)panel.hidden=true;};
+ document.querySelectorAll('input[name="exerciseModeChoice"]').forEach(x=>x.addEventListener('change',update));
+ startButton.addEventListener('click',event=>{if(!chosen())return;event.preventDefault();event.stopImmediatePropagation();
+  if(typeof session!=='undefined'&&session){session=null;}
+  if(active)active.hidden=true;
+  showBuilder();
+ },true);
+ const oldClose=document.getElementById('closeSentenceBuilder');oldClose?.addEventListener('click',()=>{panel.hidden=true;});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',integrateSentenceBuilder,{once:true});else integrateSentenceBuilder();
+
 
 const statusTranslations={"Welkom!": {"en": "Welcome!", "es": "¡Bienvenido!"}, "Niet ingelogd": {"en": "Not signed in", "es": "Sin iniciar sesión"}, "Log in met Google.": {"en": "Sign in with Google.", "es": "Inicia sesión con Google."}, "Goed!": {"en": "Correct!", "es": "¡Correcto!"}, "Correct: ": {"en": "Correct answer: ", "es": "Respuesta correcta: "}, "Gepauzeerd": {"en": "Paused", "es": "En pausa"}, "Pauze": {"en": "Pause", "es": "Pausa"}, "Hervatten": {"en": "Resume", "es": "Reanudar"}, "Leerreeks: nog geen oefendagen": {"en": "Learning streak: no practice days yet", "es": "Racha de aprendizaje: todavía no hay días de práctica"}, "Leerreeks: ": {"en": "Learning streak: ", "es": "Racha de aprendizaje: "}, " dagen · record ": {"en": " days · best ", "es": " días · récord "}, "Leerreeks ophalen mislukt: ": {"en": "Could not load learning streak: ", "es": "No se pudo cargar la racha: "}, "Leerreeks opslaan mislukt: ": {"en": "Could not save learning streak: ", "es": "No se pudo guardar la racha: "}, "Woorden ophalen mislukt: ": {"en": "Could not load words: ", "es": "No se pudieron cargar las palabras: "}, "Scores ophalen mislukt: ": {"en": "Could not load scores: ", "es": "No se pudieron cargar las puntuaciones: "}, "Opslaan mislukt: ": {"en": "Could not save: ", "es": "No se pudo guardar: "}, "Statistieken gereset.": {"en": "Statistics reset.", "es": "Estadísticas restablecidas."}, "Reset mislukt: ": {"en": "Reset failed: ", "es": "Error al restablecer: "}, "Gebruikers bijgewerkt.": {"en": "Users updated.", "es": "Usuarios actualizados."}, "Fout: ": {"en": "Error: ", "es": "Error: "}, "Uitnodiging gekopieerd.": {"en": "Invitation copied.", "es": "Invitación copiada."}, "Maak eerst een uitnodiging aan met Uitnodigen.": {"en": "Create an invitation with Invite first.", "es": "Primero crea una invitación con Invitar."}, "Je e-mailprogramma wordt geopend. Controleer het bericht en klik daar op Verzenden.": {"en": "Your email app will open. Review the message and send it there.", "es": "Se abrirá tu correo. Revisa el mensaje y envíalo desde allí."}, "Spraakherkenning is niet beschikbaar in deze browser. Gebruik eventueel Chrome op Android of desktop.": {"en": "Speech recognition is unavailable in this browser. Try Chrome on Android or desktop.", "es": "El reconocimiento de voz no está disponible en este navegador. Prueba Chrome en Android o en un ordenador."}, "Microfoon vereist HTTPS. Open de app via de beveiligde website.": {"en": "Microphone requires HTTPS. Open the secure website.", "es": "El micrófono requiere HTTPS. Abre el sitio web seguro."}, "🎙️ Luisteren...": {"en": "🎙️ Listening...", "es": "🎙️ Escuchando..."}, "Geen spraak herkend. Probeer opnieuw.": {"en": "No speech detected. Try again.", "es": "No se ha detectado voz. Inténtalo de nuevo."}, "Microfoonfout: ": {"en": "Microphone error: ", "es": "Error del micrófono: "}, ". Probeer opnieuw of kies Toon antwoord.": {"en": ". Try again or select Show answer.", "es": ". Inténtalo de nuevo o selecciona Mostrar respuesta."}, "Kan microfoon niet starten: ": {"en": "Cannot start microphone: ", "es": "No se puede iniciar el micrófono: "}, "Antwoord getoond, als fout geregistreerd.": {"en": "Answer shown, recorded as incorrect.", "es": "Respuesta mostrada, registrada como incorrecta."}, "A1-examen afgerond": {"en": "A1 exam completed", "es": "Examen A1 finalizado"}, "Sessie afgerond": {"en": "Session completed", "es": "Sesión finalizada"}, " vragen • ": {"en": " questions • ", "es": " preguntas • "}, " goed • ": {"en": " correct • ", "es": " correctas • "}, " fout": {"en": " incorrect", "es": " incorrectas"}, "Herhaal deze antwoorden: ": {"en": "Review these answers: ", "es": "Repasa estas respuestas: "}, "Woordenlijst bijgewerkt: ": {"en": "Vocabulary updated: ", "es": "Vocabulario actualizado: "}};
 const statusLang=()=>{const v=localStorage.getItem('spaans-a1-ui-language');return ['nl','en','es'].includes(v)?v:'nl';};
@@ -166,8 +184,26 @@ async function answer(ok,button){if(!session||!current||timer)return;timer='savi
   window.addEventListener('storage',e=>{if(e.key==='spaans-a1-ui-language')updateSummaries();});window.addEventListener('spanishLanguageChanged',updateSummaries);
   $('uiLanguageChoice')?.addEventListener('change',()=>setTimeout(updateSummaries,0));
   count.addEventListener('confirmed-setting',()=>{const v=clampInput(count,1,100,10);try{localStorage.setItem('spaans-v63-question-count',String(v));}catch(_){}updateSummaries();});
-  const applyAutoAdvanceSetting=()=>{try{localStorage.setItem('spaans-v813-disable-auto-advance',String(disable.checked));}catch(_){}syncAdvanceControls();updateSummaries();if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}if(session&&answerReady&&!paused)scheduleNext();};disable.addEventListener('change',applyAutoAdvanceSetting);disable.addEventListener('input',()=>queueMicrotask(applyAutoAdvanceSetting));
-  delay.addEventListener('confirmed-setting',()=>{const v=clampInput(delay,0,10,2);try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}syncAdvanceControls();updateSummaries();if(session&&answerReady&&!paused){if(timer&&timer!=='saving')clearTimeout(timer);timer=null;scheduleNext();}});
+  const applyAutoAdvanceSetting=()=>{
+  try{localStorage.setItem('spaans-v813-disable-auto-advance',String(disable.checked));}catch(_){}
+  syncAdvanceControls();updateSummaries();
+  if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}
+  if(session&&answerReady&&!paused&&!disable.checked)scheduleNext();
+};
+disable.addEventListener('change',applyAutoAdvanceSetting);
+// Keep the checkbox authoritative, including when settings are reopened or restored.
+const authoritativeSummary=()=>{
+  const lang=['nl','en','es'].includes(localStorage.getItem('spaans-a1-ui-language'))?localStorage.getItem('spaans-a1-ui-language'):'nl';
+  const names={nl:['Nooit automatisch doorgaan','Uit','seconde','seconden'],en:['Never advance automatically','Off','second','seconds'],es:['No avanzar nunca automáticamente','Desactivado','segundo','segundos']}[lang];
+  const seconds=Math.max(0,Math.min(10,Number(delay.value)||0));
+  delaySummary.textContent='('+(disable.checked?names[0]:seconds===0?names[1]:seconds+' '+(seconds===1?names[2]:names[3]))+')';
+  delay.disabled=disable.checked;
+};
+disable.addEventListener('change',authoritativeSummary);
+delay.addEventListener('change',authoritativeSummary);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)authoritativeSummary();});
+queueMicrotask(authoritativeSummary);
+  delay.addEventListener('confirmed-setting',()=>{const v=clampInput(delay,0,10,2);try{localStorage.setItem('spaans-v63-auto-advance',String(v));}catch(_){}syncAdvanceControls();updateSummaries();authoritativeSummary();if(session&&answerReady&&!paused){if(timer&&timer!=='saving')clearTimeout(timer);timer=null;if(!disable.checked)scheduleNext();}});
 })();
 function scheduleNext(){if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}if(!session||paused||!answerReady||$('disableAutoAdvance').checked||!Number.isFinite(Number($('autoAdvanceSeconds').value))||Number($('autoAdvanceSeconds').value)<=0)return;if(timer&&timer!=='saving')clearTimeout(timer);timer=setTimeout(()=>{timer=null;if(session&&!paused&&answerReady&&!$('disableAutoAdvance').checked&&Number($('autoAdvanceSeconds').value)>0){try{next();}catch(e){console.error(e);stop();status('Volgende vraag mislukt: '+e.message);}}},Math.max(0,Math.min(10,Math.round(Number($('autoAdvanceSeconds').value)||0)))*1000);}
 $('pauseQuestion').addEventListener('click',()=>{if(!session)return;paused=!paused;$('pauseQuestion').textContent=translateStatus(paused?'▶ Hervatten':'⏸ Pauze');$('nextQuestion').disabled=!answerReady;if(paused){if(timer&&timer!=='saving'){clearTimeout(timer);timer=null;}setStatusText('feedback',($('feedback').dataset.statusSource||'')+' · Gepauzeerd');}else{if(answerReady)scheduleNext();else setStatusText('feedback','');}});

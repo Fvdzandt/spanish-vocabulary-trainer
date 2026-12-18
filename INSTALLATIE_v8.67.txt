@@ -1,0 +1,1 @@
+Versie 8.67. Zinnen bouwen toegevoegd aan Oefenmodus. Dagdoel verplaatst naar oefeninstellingen; weekranglijst blijft apart. Vervang bronbestanden in bestaande repository, behoud afbeeldingen, commit en push, Ctrl+Shift+R. Firestore-regels uit v8.66 blijven gelijk. Niet live getest.

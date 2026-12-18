@@ -1,29 +1,32 @@
 Upload de vier webbestanden naar de root van je GitHub-repository. Activeer Settings > Pages > Deploy from a branch > main / (root). Voeg daarna https://JOUW-GITHUB-NAAM.github.io toe aan Google Auth Platform > Clients > Spanish Vocabulary Trainer > Authorized JavaScript origins. Voeg je Gmail toe als test user bij Audience indien nodig. LET OP: dit is een testversie; offline bewerkingen op twee apparaten tegelijk kunnen bij synchronisatie conflicteren. Gebruik voorlopig maar een apparaat tegelijk offline. De Google Sheets scope geeft toegang tot alle spreadsheets; gebruik alleen met je eigen account. De app vraagt opnieuw toestemming na tokenverloop. Google Sheets tabblad moet het eerste tabblad zijn.
 
-## Versie 8.66
+## Versie 8.68
 Tijdens een actieve oefening zijn Woorden Selectie en Oefenmodus verborgen. Na stoppen of afronden verschijnen ze weer.
 
 
-Versie 8.66: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
+Versie 8.68: Gebruikershandleiding heeft een opvallende sluitknop rechtsboven. De knop Vorig scherm is verwijderd.
 
 
-Versie 8.66: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
+Versie 8.68: Bij Spaanse meerkeuzevragen met Nederlandse antwoorden kunnen kloktijden als analoge klokken en datums als maandkalenders met gemarkeerde dag verschijnen. Onbekende notaties blijven tekst.
 
 
-Versie 8.66: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
+Versie 8.68: de kop van de gebruikershandleiding is uitgelijnd naar de kop van de Spaanse woordentrainer. De sluitknop rechtsboven heeft dezelfde blauwe, subtiele stijl en afmetingen als de sluitknop van de app.
 
 
-Versie 8.66: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
+Versie 8.68: Bij Kloktijden staat bovenaan een digitale 24-uursklok en daaronder vier Spaanse tekstantwoorden. Bij onbekende tijdnotatie blijft de gewone oefening behouden.
 
 
-Versie 8.66: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
+Versie 8.68: Bij Jaardagen verschijnt bovenaan één maandkalender met gemarkeerde datum. Daaronder staan vier Spaanse tekstkeuzes. De kloktijden blijven een digitale 24-uursklok met Spaanse keuzes.
 
 
-Versie 8.66: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
+Versie 8.68: de tekst van Woorden Selectie en Oefenmodus is verticaal gecentreerd in de groene knoppen.
 
-Versie 8.66: updatemelding hersteld door unieke serviceworker-cache en controle op wachtende updates.
+Versie 8.68: updatemelding hersteld door unieke serviceworker-cache en controle op wachtende updates.
 
 
-Versie 8.66: dagdoel van 20 beantwoorde vragen, optionele wekelijkse XP-ranglijst (10 XP per goed antwoord) en oefening Zinnen bouwen. Luisteren en spreken blijven beschikbaar via de bestaande oefenmodi. Voor gedeelde ranglijst zijn aanvullende Firestore-regels vereist.
+Versie 8.68: dagdoel van 20 beantwoorde vragen, optionele wekelijkse XP-ranglijst (10 XP per goed antwoord) en oefening Zinnen bouwen. Luisteren en spreken blijven beschikbaar via de bestaande oefenmodi. Voor gedeelde ranglijst zijn aanvullende Firestore-regels vereist.
 
-Versie 8.66: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+Versie 8.68: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+
+
+Versie 8.68: Zinnen bouwen staat bij de andere oefenmodi en start via Start Oefenen. Het dagdoel staat in de instellingen van Oefenmodus; de vrijwillige weekranglijst blijft apart.

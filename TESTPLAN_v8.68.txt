@@ -1,0 +1,1 @@
+Controleer: vinkje AAN met 4 sec -> samenvatting Nooit automatisch doorgaan, veld grijs, geen volgende vraag na 5 sec. Vinkje UIT -> samenvatting 4 seconden, veld actief, volgende vraag na 4 sec. Stel 0 in -> Uit en geen timer. Heropen instellingen en herlaad app, herhaal. Dit is een handmatig testplan; niet live getest.

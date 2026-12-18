@@ -1,79 +1,79 @@
-### v8.66
+### v8.68
 Presence works on Firebase Spark without Cloud Functions. Only Admin sees the user list; users register their own activity.
 
-### v8.66
+### v8.68
 Never advance automatically overrides the delay. The delay field is disabled while the checkbox is selected.
 
-### v8.66
+### v8.68
 Use the ? button in the main header to open the user guide. The statistics button is more compact.
 
-### v8.66
+### v8.68
 Word Selection and Practice Mode are slightly indented beneath Start Practice.
 
-### v8.66
+### v8.68
 User messages now appears as a full-width Admin menu button with an unanswered-message count.
 
-### v8.66
+### v8.68
 All five main Settings buttons now have equal width and height.
 
-### v8.66
+### v8.68
 All four practice buttons now have equal width and height.
 
-### v8.66
+### v8.68
 Only the administrator can view presence data. Activity is recorded by a secure server function.
 
-### v8.66
+### v8.68
 Admins can filter users by all, online or offline. Only admins can list all users.
 
-### v8.66
+### v8.68
 Admin only: see approximate online status and last activity for each user in the header. Online means activity within 2.5 minutes.
 
-### v8.66
+### v8.68
 The Admin button appears directly in Settings without an extra white container.
 
-### v8.66
+### v8.68
 The start button has two lines and the selection bars match the upper buttons in height.
 
-### v8.66
+### v8.68
 The admin inbox first shows a list of senders, dates, times and subjects. Select a message to open its details.
 
-### v8.66
+### v8.68
 Admins see the number of unanswered messages on the User messages button and in the home header.
 
-### v8.66
+### v8.68
 The guidance appears below the start label; the light-green selection bars are shorter.
 
-### v8.66
+### v8.68
 Reset statistics is an indented sub-option. About the app is a separate button below Sign out.
 
-### v8.66
+### v8.68
 Admins see new and unanswered messages in the header; users see received replies. Sending shows a confirmation.
 
-### v8.66
+### v8.68
 Administrators can reply using Reply to user. Users see the answer under My messages.
 
-### v8.66
+### v8.68
 Choose words and practice mode below the green start button. The two light-green bars have consistent heights.
 
-### v8.66
+### v8.68
 Select Admin in Settings to open administration directly.
 
-### v8.66
+### v8.68
 The transparent logo appears without a white background tile.
 
-### v8.66
+### v8.68
 Word selection and exercise mode are visually grouped under Start Practice.
 
-### v8.66
+### v8.68
 New transparent logo with gentle startup animation.
 
-### v8.66
+### v8.68
 Questions cover the selected vocabulary before repeating a word.
 
-### v8.66: focus mode
+### v8.68: focus mode
 Only the active quiz is visible during a challenge. Other options return after the score is saved.
 
-### New in v8.66
+### New in v8.68
 Only the small challenge count badge changes colour: red for invitations to answer, orange for awaiting acceptance, green for accepted challenges. The main button keeps its normal colour. Start challenge opens the quiz directly; completed attempts remain listed while waiting for the opponent.
 
 # Spanish Vocabulary Trainer A1
@@ -231,35 +231,38 @@ Settings now contains Practice, Appearance and sound, Maintenance and informatio
 ### Aanvulling v8.29 / Update v8.29
 In the administration screen, Back and Close are aligned inside the blue header.
 
-## 20. Technical maintenance v8.66
+## 20. Technical maintenance v8.68
 
 The messages module is now explicitly loaded. Cache and version references on the competition and test pages are synchronized. Practice and test behaviour is otherwise unchanged.
 
-## Version 8.66
+## Version 8.68
 Word Selection and Exercise Mode controls are hidden while practising and return when the exercise ends.
 
 
-Version 8.66: The User Guide has a prominent close button at the top right; the Previous screen button has been removed.
+Version 8.68: The User Guide has a prominent close button at the top right; the Previous screen button has been removed.
 
 
-Version 8.66: In Spanish-to-Dutch multiple-choice exercises, clock-time answers can appear as analogue clocks and date answers as calendars with the target day highlighted. Unrecognised formats remain text.
+Version 8.68: In Spanish-to-Dutch multiple-choice exercises, clock-time answers can appear as analogue clocks and date answers as calendars with the target day highlighted. Unrecognised formats remain text.
 
 
-Version 8.66: The User Guide header now matches the Spanish Vocabulary Trainer header. The close button uses the same position, size and styling as the main app close button.
+Version 8.68: The User Guide header now matches the Spanish Vocabulary Trainer header. The close button uses the same position, size and styling as the main app close button.
 
 
-Version 8.66: Clock-time questions show a 24-hour digital clock above four Spanish text answers. Unknown time formats use the normal exercise.
+Version 8.68: Clock-time questions show a 24-hour digital clock above four Spanish text answers. Unknown time formats use the normal exercise.
 
 
-Version 8.66: Date questions show one calendar with the target day highlighted above four Spanish text choices. Clock-time questions retain the 24-hour digital clock.
+Version 8.68: Date questions show one calendar with the target day highlighted above four Spanish text choices. Clock-time questions retain the 24-hour digital clock.
 
 
-Version 8.66: text is vertically centered in the green Word Selection and Exercise Mode controls.
+Version 8.68: text is vertically centered in the green Word Selection and Exercise Mode controls.
 
-## Version 8.66
+## Version 8.68
 When an update is ready, the app displays New version available with Update now and Later.
 
 
-Version 8.66: 20-question daily goal, opt-in weekly XP leaderboard (10 XP per correct answer) and sentence building. Listening and speaking remain in the existing exercise modes. The shared leaderboard requires additional Firestore rules.
+Version 8.68: 20-question daily goal, opt-in weekly XP leaderboard (10 XP per correct answer) and sentence building. Listening and speaking remain in the existing exercise modes. The shared leaderboard requires additional Firestore rules.
 
-Versie 8.66: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+Versie 8.68: uitvinken van Nooit automatisch doorgaan heractiveert de ingestelde timer; de samenvatting wordt direct bijgewerkt.
+
+
+Version 8.68: Sentence building is an exercise mode launched with Start Practice. The daily goal is in Exercise Mode settings; the optional weekly leaderboard remains separate.

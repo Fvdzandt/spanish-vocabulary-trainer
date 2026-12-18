@@ -1,0 +1,1 @@
+Versie 8.68: checkbox is leidend voor automatisch doorgaan; summary en timer gesynchroniseerd. Vervang bronbestanden in GitHub, commit en push, Ctrl+Shift+R. Firestore-regels ongewijzigd.
