@@ -1,3 +1,6 @@
+### v8.85
+Versie 8.85: zes leerniveaus op basis van opeenvolgende goede antwoorden: Nieuw (nog niet geoefend), Oefenen (laatste antwoord fout), Beginner (1 goed op rij), Op weg (2), Gevorderd (3), Bijna beheerst (4) en Beheerst (5 of meer). Je kunt op elk niveau oefenen via Leerniveau, en Mijn statistieken toont alle niveaus, een tegel Onderweg en per hoofdgroep een gekleurde verdeling. Bestaande scores worden automatisch ingedeeld.
+
 ### v8.84
 Versie 8.84: veiligheidsverbeteringen. De weekranglijst en uitdagingen tonen alleen nog echte gebruikersnamen, XP kan niet meer met scripts worden opgeblazen (max. +10 per 2 seconden), je kunt maximaal één uitdaging per 30 seconden versturen, gebruikersnamen kunnen niet meer worden gekaapt, je e-mailadres wordt niet meer bij uitdagingsresultaten opgeslagen en de app heeft een Content-Security-Policy. Niveautoetsen worden nu ook in Firestore bewaard.
 
@@ -62,7 +65,7 @@ Als automatisch doorgaan aanstaat, begint de ingestelde wachttijd pas nadat je a
 
 - Aantal vragen: kies 1 tot en met 100 vragen per oefensessie. Het A1-examen gebruikt 50 vragen.
 - Automatisch doorgaan: kies 0 tot en met 10 seconden. Bij 0 ga je handmatig verder.
-- Leerniveau: kies Alle niveaus, Nieuw, Oefenen, Beheerst of Vandaag herhalen.
+- Leerniveau: kies Alle niveaus, Nieuw, Oefenen, Beginner, Op weg, Gevorderd, Bijna beheerst, Beheerst of Vandaag herhalen.
 - Kleurthema: kies Systeem, Licht of Donker.
 - Automatische Spaanse uitspraak: zet het automatisch uitspreken aan of uit.
 - Uitloggen: meld je af via de groene knop onderaan Settings.

@@ -1,3 +1,6 @@
+### v8.85
+Version 8.85: learning levels based on correct answers in a row: New (not practised yet), Practising (last answer wrong), Beginner (1 correct in a row), Getting there (2), Advanced (3), Almost mastered (4) and Mastered (5 or more). You can practise each level via Learning level, and My statistics shows all levels, an In progress tile and a coloured breakdown per main group. Existing scores are classified automatically.
+
 ### v8.84
 Version 8.84: security improvements. The weekly ranking and challenges only show real usernames, XP can no longer be inflated by scripts (max +10 per 2 seconds), you can send at most one challenge per 30 seconds, usernames can no longer be hijacked, your email address is no longer stored with challenge results and the app has a Content Security Policy. Level tests are now also saved in Firestore.
 
@@ -137,7 +140,7 @@ When auto-advance is enabled, the selected delay starts only after you submit an
 
 - Number of questions: choose 1 to 100 questions per practice session. The A1 exam uses 50 questions.
 - Auto-advance: choose 0 to 10 seconds. At 0, advance manually.
-- Learning level: choose All levels, New, Practising, Mastered or Review today.
+- Learning level: choose All levels, New, Practising, Beginner, Getting there, Advanced, Almost mastered, Mastered or Review today.
 - Color theme: choose System, Light or Dark.
 - Automatic Spanish pronunciation: enable or disable automatic speech.
 - Sign out: sign out using the green button at the bottom of Settings.

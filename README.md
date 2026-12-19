@@ -1,3 +1,7 @@
+## v8.85 - Leerniveaus van Beginner tot Beheerst
+Versie 8.85: zes leerniveaus op basis van opeenvolgende goede antwoorden: Nieuw (nog niet geoefend), Oefenen (laatste antwoord fout), Beginner (1 goed op rij), Op weg (2), Gevorderd (3), Bijna beheerst (4) en Beheerst (5 of meer). Je kunt op elk niveau oefenen via Leerniveau, en Mijn statistieken toont alle niveaus, een tegel Onderweg en per hoofdgroep een gekleurde verdeling. Bestaande scores worden automatisch ingedeeld.
+Technisch: alleen app.js (level(), LEVELS, dashboard), index.html (filteropties en uitleg) en i18n.js. Geen wijziging in firestore.rules of functions; de bestaande streak in users/{uid}/scores wordt gebruikt.
+
 ## v8.84 - Veiligheidsverbeteringen
 Versie 8.84: veiligheidsverbeteringen. De weekranglijst en uitdagingen tonen alleen nog echte gebruikersnamen, XP kan niet meer met scripts worden opgeblazen (max. +10 per 2 seconden), je kunt maximaal één uitdaging per 30 seconden versturen, gebruikersnamen kunnen niet meer worden gekaapt, je e-mailadres wordt niet meer bij uitdagingsresultaten opgeslagen en de app heeft een Content-Security-Policy. Niveautoetsen worden nu ook in Firestore bewaard.
 Technisch: firestore.rules aangescherpt (weekranglijst: naam = gebruikersnaam, updatedAt + 2 s cooldown, weekformaat; uitdagingen: alleen schema 2, namen gecontroleerd tegen users/usernames, lastChallengeAt-limiet 30 s; usernames: get alleen voor actieve gebruikers, actieve naam niet verwijderbaar, oude naam moet worden vrijgegeven; invites: uitgenodigde zet eigen uitnodiging op accepted bij registratie; nieuwe regels voor settings/challenges en users/{uid}/levelTests/progress; resultaten zonder e-mail). Oude regelfragmenten verwijderd; alleen firestore.rules is leidend.
@@ -267,7 +271,7 @@ Bij Start uitdaging verschijnt uitsluitend de actieve test. Andere secties en op
 ## Belangrijkste functies
 
 - **Oefenen:** meerkeuze, typen, luisteren, uitspraak, A1-examen en Spaanse gesprekjes.
-- **Leerniveau:** alle niveaus, nieuw, oefenen, beheerst en vandaag herhalen.
+- **Leerniveau:** alle niveaus, nieuw, oefenen, beginner, op weg, gevorderd, bijna beheerst, beheerst en vandaag herhalen.
 - **Dagelijkse uitdaging:** tien vragen, met een korte startvertraging.
 - **Oefen mijn fouten:** herhaal eerder fout beantwoorde woorden.
 - **Uitdagingen met anderen:** kies een tegenstander uit de gebruikerslijst, verstuur een uitdaging, ontvang een bevestiging en bekijk uitnodigingen en de ranglijst in de app.

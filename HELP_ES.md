@@ -1,3 +1,6 @@
+### v8.85
+Versión 8.85: niveles de aprendizaje según los aciertos seguidos: Nuevo (sin practicar), Practicando (última respuesta incorrecta), Principiante (1 acierto seguido), En camino (2), Avanzado (3), Casi dominado (4) y Dominado (5 o más). Puedes practicar cada nivel en Nivel de aprendizaje, y Mis estadísticas muestra todos los niveles, una casilla En progreso y un reparto en colores por grupo. Las puntuaciones existentes se clasifican automáticamente.
+
 ### v8.84
 Versión 8.84: mejoras de seguridad. La clasificación semanal y los desafíos solo muestran nombres de usuario reales, los XP ya no se pueden inflar con scripts (máx. +10 cada 2 segundos), puedes enviar como máximo un desafío cada 30 segundos, los nombres de usuario ya no se pueden secuestrar, tu correo ya no se guarda con los resultados de los desafíos y la app tiene una Content Security Policy. Las pruebas de nivel ahora también se guardan en Firestore.
 
@@ -137,7 +140,7 @@ Si el avance automático está activado, el tiempo de espera comienza solo despu
 
 - Número de preguntas: elige entre 1 y 100 preguntas por sesión. El examen A1 utiliza 50 preguntas.
 - Avance automático: elige entre 0 y 10 segundos. Con 0, avanzas manualmente.
-- Nivel de aprendizaje: elige Todos los niveles, Nuevo, Practicando, Dominado o Repasar hoy.
+- Nivel de aprendizaje: elige Todos los niveles, Nuevo, Practicando, Principiante, En camino, Avanzado, Casi dominado, Dominado o Repasar hoy.
 - Tema de color: elige Sistema, Claro u Oscuro.
 - Pronunciación automática en español: activa o desactiva la pronunciación automática.
 - Cerrar sesión: utiliza el botón verde de la parte inferior de Configuración.

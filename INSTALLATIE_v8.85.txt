@@ -1,0 +1,16 @@
+Versie 8.85: leerniveaus van Beginner tot Beheerst.
+
+Wat is er veranderd:
+- Een woord krijgt nu een niveau op basis van het aantal opeenvolgende goede antwoorden:
+  Nieuw (nog niet geoefend) - Oefenen (laatste antwoord fout) - 1 Beginner - 2 Op weg - 3 Gevorderd - 4 Bijna beheerst - 5+ Beheerst.
+- Een fout antwoord zet het woord terug naar Oefenen (zoals voorheen de reeks op 0 ging).
+- Instellingen > Leerniveau: de vier nieuwe niveaus staan erbij, zodat je gericht op een niveau kunt oefenen.
+  Let op: "Oefenen" betekent nu alleen woorden waarvan het laatste antwoord fout was (voorheen ook 1-4 goed op rij).
+- Mijn statistieken: grafiek Leerniveaus toont alle zeven niveaus, nieuwe tegel "Onderweg (1-4 goed op rij)", en Voortgang per hoofdgroep toont een gekleurde verdeling over de niveaus.
+- Bestaande scores worden automatisch ingedeeld; er is geen migratie nodig.
+
+Wat je zelf nog moet doen:
+1. firestore.rules is NIET gewijzigd; niets te publiceren.
+2. functions/index.js is NIET gewijzigd; niets te deployen.
+3. App openen en vernieuwen (Ctrl+Shift+R, of de geïnstalleerde app sluiten en opnieuw openen). Er moet versie 8.85 staan.
+4. Even testen: Mijn statistieken openen en een leerniveau (bijv. Beginner) kiezen en oefenen.
