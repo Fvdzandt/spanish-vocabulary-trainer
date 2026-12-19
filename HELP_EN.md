@@ -1,3 +1,6 @@
+### v8.86
+Version 8.86: the buttons at the top right (language flag, settings, close) are now aligned with the title, and the buttons at the bottom right (statistics, help) with the greeting. Notices such as Admin questions and Users online have their own line below the title. Works on desktop, tablet and phone.
+
 ### v8.85
 Version 8.85: learning levels based on correct answers in a row: New (not practised yet), Practising (last answer wrong), Beginner (1 correct in a row), Getting there (2), Advanced (3), Almost mastered (4) and Mastered (5 or more). You can practise each level via Learning level, and My statistics shows all levels, an In progress tile and a coloured breakdown per main group. Existing scores are classified automatically.
 

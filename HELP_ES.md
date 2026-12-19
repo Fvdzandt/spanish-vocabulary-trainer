@@ -1,3 +1,6 @@
+### v8.86
+Versión 8.86: los botones de arriba a la derecha (bandera, ajustes, cerrar) están ahora alineados con el título, y los de abajo a la derecha (estadísticas, ayuda) con el saludo. Avisos como Preguntas al admin y Usuarios en línea tienen su propia línea debajo del título. Funciona en ordenador, tableta y móvil.
+
 ### v8.85
 Versión 8.85: niveles de aprendizaje según los aciertos seguidos: Nuevo (sin practicar), Practicando (última respuesta incorrecta), Principiante (1 acierto seguido), En camino (2), Avanzado (3), Casi dominado (4) y Dominado (5 o más). Puedes practicar cada nivel en Nivel de aprendizaje, y Mis estadísticas muestra todos los niveles, una casilla En progreso y un reparto en colores por grupo. Las puntuaciones existentes se clasifican automáticamente.
 

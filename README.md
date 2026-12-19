@@ -1,3 +1,7 @@
+## v8.86 - Knoppen in de kopbalk uitgelijnd
+Versie 8.86: de knoppen rechtsboven (taalvlag, instellingen, sluiten) staan nu op één lijn met de titel Spaanse woordentrainer, en de knoppen rechtsonder (statistieken, help) op één lijn met de begroeting. Meldingen zoals Adminvragen en Gebruikers online staan op een eigen regel onder de titel. Werkt op pc, tablet en telefoon.
+Technisch: index.html (nieuw blok <style id="header-align-v886"> en container #headerBadges), admin-messages.js en admin-presence.js plaatsen hun melding in #headerBadges. Geen wijziging in firestore.rules of functions.
+
 ## v8.85 - Leerniveaus van Beginner tot Beheerst
 Versie 8.85: zes leerniveaus op basis van opeenvolgende goede antwoorden: Nieuw (nog niet geoefend), Oefenen (laatste antwoord fout), Beginner (1 goed op rij), Op weg (2), Gevorderd (3), Bijna beheerst (4) en Beheerst (5 of meer). Je kunt op elk niveau oefenen via Leerniveau, en Mijn statistieken toont alle niveaus, een tegel Onderweg en per hoofdgroep een gekleurde verdeling. Bestaande scores worden automatisch ingedeeld.
 Technisch: alleen app.js (level(), LEVELS, dashboard), index.html (filteropties en uitleg) en i18n.js. Geen wijziging in firestore.rules of functions; de bestaande streak in users/{uid}/scores wordt gebruikt.

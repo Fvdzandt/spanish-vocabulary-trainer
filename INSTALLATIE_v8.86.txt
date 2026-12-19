@@ -1,0 +1,12 @@
+Versie 8.86: knoppen in de kopbalk uitgelijnd.
+
+Wat is er veranderd:
+- Rechtsboven: taalvlag, instellingen en sluiten staan op één lijn met de titel "Spaanse woordentrainer".
+- Rechtsonder: statistieken en help staan op één lijn met de begroeting ("Goedemiddag, ... Welkom terug.").
+- Adminvragen en Gebruikers online staan op een eigen regel onder de titel.
+- Responsief: getest op pc, tablet, telefoon staand en liggend.
+
+Wat je zelf nog moet doen:
+1. firestore.rules is NIET gewijzigd; niets te publiceren.
+2. functions/index.js is NIET gewijzigd; niets te deployen.
+3. App openen en vernieuwen (Ctrl+Shift+R, of de geïnstalleerde app sluiten en opnieuw openen). Er moet versie 8.86 staan.

@@ -1,3 +1,6 @@
+### v8.86
+Versie 8.86: de knoppen rechtsboven (taalvlag, instellingen, sluiten) staan nu op één lijn met de titel Spaanse woordentrainer, en de knoppen rechtsonder (statistieken, help) op één lijn met de begroeting. Meldingen zoals Adminvragen en Gebruikers online staan op een eigen regel onder de titel. Werkt op pc, tablet en telefoon.
+
 ### v8.85
 Versie 8.85: zes leerniveaus op basis van opeenvolgende goede antwoorden: Nieuw (nog niet geoefend), Oefenen (laatste antwoord fout), Beginner (1 goed op rij), Op weg (2), Gevorderd (3), Bijna beheerst (4) en Beheerst (5 of meer). Je kunt op elk niveau oefenen via Leerniveau, en Mijn statistieken toont alle niveaus, een tegel Onderweg en per hoofdgroep een gekleurde verdeling. Bestaande scores worden automatisch ingedeeld.
 
