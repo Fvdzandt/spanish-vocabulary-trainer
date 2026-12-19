@@ -1,3 +1,4 @@
+// Versie v8.91 – 19 december 2026 (activity/progress: voortgang over tijd)
 rules_version = '2';
 
 service cloud.firestore {
@@ -80,6 +81,14 @@ service cloud.firestore {
           >= request.resource.data.current
         && request.resource.data.lastDay is string
         && request.resource.data.lastDay.size() <= 40;
+    }
+
+    // v8.91: weekvoortgang, users/{uid}/activity/progress
+    // {weeks: {'jjjj-mm-dd': {up, mastered}}}, hooguit 60 weken.
+    function progressShape() {
+      return request.resource.data.keys().hasOnly(['weeks'])
+        && request.resource.data.weeks is map
+        && request.resource.data.weeks.size() <= 60;
     }
 
     // ==========================================
@@ -216,21 +225,21 @@ service cloud.firestore {
       }
 
       // ========================================
-      // DAGELIJKSE LEERREEKS
+      // DAGELIJKSE LEERREEKS EN WEEKVOORTGANG
       // ========================================
 
       match /activity/{activityId} {
 
         allow get: if active()
           && self(uid)
-          && activityId == 'daily';
+          && activityId in ['daily', 'progress'];
 
         allow list, delete: if false;
 
         allow create, update: if active()
           && self(uid)
-          && activityId == 'daily'
-          && activityShape();
+          && ((activityId == 'daily' && activityShape())
+            || (activityId == 'progress' && progressShape()));
       }
     }
 

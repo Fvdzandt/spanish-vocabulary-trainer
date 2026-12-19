@@ -1,3 +1,6 @@
+### v8.91
+Versie 8.91: in Mijn statistieken staat een nieuwe grafiek Voortgang over tijd. Per week zie je hoe vaak een woord een leerniveau omhoog ging (lichtgroen) en hoeveel woorden die week Beheerst werden (donkergroen). De laatste 8 weken worden getoond; de telling begint vanaf deze versie.
+
 ### v8.90
 Versie 8.90: de kloktijden gebruiken nu y cuarto, y media en menos (vanaf :35), bijvoorbeeld 'Son las tres menos cuarto'. Bij Importeren uit Google Sheets worden woorden die niet meer in het Google-bestand staan voortaan uit de app verwijderd, zodat er geen dubbele oude versies achterblijven.
 

@@ -1,3 +1,6 @@
+### v8.91
+Version 8.91: My statistics now has a new chart, Progress over time. For each week you see how often a word moved up a learning level (light green) and how many words became Mastered that week (dark green). The last 8 weeks are shown; counting starts from this version.
+
 ### v8.90
 Version 8.90: clock times now use y cuarto, y media and menos (from :35), for example 'Son las tres menos cuarto'. Import from Google Sheets now removes words that are no longer in the Google file, so no outdated duplicates remain.
 

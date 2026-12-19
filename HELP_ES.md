@@ -1,3 +1,6 @@
+### v8.91
+Versión 8.91: Mis estadísticas incluye un nuevo gráfico, Progreso en el tiempo. Cada semana ves cuántas veces una palabra subió de nivel (verde claro) y cuántas palabras pasaron a Dominado esa semana (verde oscuro). Se muestran las últimas 8 semanas; el recuento empieza con esta versión.
+
 ### v8.90
 Versión 8.90: las horas usan ahora y cuarto, y media y menos (desde :35), por ejemplo 'Son las tres menos cuarto'. Al importar desde Google Sheets se eliminan las palabras que ya no están en el archivo de Google, para que no queden duplicados antiguos.
 

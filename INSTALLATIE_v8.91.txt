@@ -1,0 +1,17 @@
+Versie 8.91: voortgang over tijd in de statistieken.
+
+Wat is er veranderd:
+- In Mijn statistieken staat onderaan de grafiek 'Voortgang over tijd'.
+- Per week (maandag t/m zondag) zie je hoe vaak een woord een leerniveau omhoog ging
+  (lichtgroen) en hoeveel woorden die week Beheerst werden (donkergroen). Laatste 8 weken.
+- De telling begint vanaf deze versie; eerdere weken blijven leeg.
+- Opslag per gebruiker in Firestore: users/{uid}/activity/progress (max. 52 weken).
+
+Wat je zelf nog moet doen:
+1. firestore.rules IS GEWIJZIGD (versie v8.91). Open de Firebase-console > Firestore > Regels,
+   plak de volledige inhoud van firestore.rules en klik op Publiceren.
+   Download: https://raw.githubusercontent.com/Zandtkasteel/spanish-vocabulary-trainer/main/firestore.rules
+   Zonder deze stap wordt de weekvoortgang niet opgeslagen (oefenen werkt wel gewoon).
+2. App openen en vernieuwen (Ctrl+Shift+R). Er moet versie 8.91 staan.
+3. Een paar vragen goed beantwoorden en Mijn statistieken openen: de balk van deze week groeit.
+4. functions/index.js is NIET gewijzigd.
