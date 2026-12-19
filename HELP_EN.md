@@ -1,3 +1,6 @@
+### v8.87
+Version 8.87: after the last question of a practice session, the A1 exam, the daily challenge or a challenge against another player, a result overview appears with the number correct, wrong, your percentage score and the words you got wrong. A perfect session still shows the congratulations window. Level tests already had their own result screen.
+
 ### v8.86
 Version 8.86: the buttons at the top right (language flag, settings, close) are now aligned with the title, and the buttons at the bottom right (statistics, help) with the greeting. Notices such as Admin questions and Users online have their own line below the title. Works on desktop, tablet and phone.
 

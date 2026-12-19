@@ -1,3 +1,6 @@
+### v8.87
+Versión 8.87: después de la última pregunta de una sesión, el examen A1, el reto diario o un reto contra otro jugador aparece un resumen con las respuestas correctas, incorrectas, tu puntuación en porcentaje y las palabras que fallaste. Una sesión sin errores sigue mostrando la ventana de felicitación. Las pruebas de nivel ya tenían su propia pantalla de resultados.
+
 ### v8.86
 Versión 8.86: los botones de arriba a la derecha (bandera, ajustes, cerrar) están ahora alineados con el título, y los de abajo a la derecha (estadísticas, ayuda) con el saludo. Avisos como Preguntas al admin y Usuarios en línea tienen su propia línea debajo del título. Funciona en ordenador, tableta y móvil.
 

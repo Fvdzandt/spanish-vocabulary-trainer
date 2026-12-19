@@ -1,0 +1,13 @@
+Versie 8.87: resultaatoverzicht na de laatste vraag.
+
+Wat is er veranderd:
+- Na de laatste vraag verschijnt een venster met: aantal goed, aantal fout, score in procenten, een balk en de lijst met foute antwoorden.
+- Geldt voor: gewone oefensessies (alle oefenmodi), A1-examen, dagelijkse uitdaging, fouten oefenen en uitdagingen tegen een andere speler.
+- Foutloos? Dan blijft het bestaande felicitatievenster verschijnen.
+- Niveautoetsen (A1/A2) hadden al een resultaatscherm; ongewijzigd.
+- Nieuw bestand: session-result.js (ook in de cache van sw.js).
+
+Wat je zelf nog moet doen:
+1. firestore.rules is NIET gewijzigd; niets te publiceren.
+2. functions/index.js is NIET gewijzigd; niets te deployen.
+3. App openen en vernieuwen (Ctrl+Shift+R, of de geïnstalleerde app sluiten en opnieuw openen). Er moet versie 8.87 staan.

@@ -1,3 +1,6 @@
+### v8.87
+Versie 8.87: na de laatste vraag van een oefensessie, het A1-examen, de dagelijkse uitdaging of een uitdaging tegen een andere speler verschijnt een resultaatoverzicht met het aantal goed, fout, je score in procenten en de woorden die je fout had. Bij een foutloze sessie blijft het felicitatievenster verschijnen. De niveautoetsen hadden al een eigen resultaatscherm.
+
 ### v8.86
 Versie 8.86: de knoppen rechtsboven (taalvlag, instellingen, sluiten) staan nu op één lijn met de titel Spaanse woordentrainer, en de knoppen rechtsonder (statistieken, help) op één lijn met de begroeting. Meldingen zoals Adminvragen en Gebruikers online staan op een eigen regel onder de titel. Werkt op pc, tablet en telefoon.
 
