@@ -1,0 +1,16 @@
+Versie 8.88: kleuren in de berichtenlijst en verwijderde berichten verbergen.
+
+Wat is er veranderd (Admin > Berichten van gebruikers):
+- Rood = nieuw (nog nooit geopend).
+- Blauw = gelezen: zodra je een nieuw bericht 1x opent, gaat de status naar "In behandeling" en wordt het blauw.
+- Groen = beantwoord.
+- Grijs = verwijderd (en ook gearchiveerd/afgesloten).
+- "Verwijderen" zet een bericht nu eerst op grijs i.p.v. het meteen te wissen. In een grijs bericht staan "Terugzetten" en "Definitief verwijderen".
+- Vinkje "Verwijderde berichten verbergen" boven de lijst; de keuze wordt onthouden op dit apparaat.
+- Grijze berichten tellen niet mee in de teller op het hoofdscherm; de gebruiker ziet een verwijderd bericht niet meer in "Mijn berichten".
+- Versie en cache naar 8.88 (spaans-v8-88).
+
+Wat je zelf nog moet doen:
+- firestore.rules IS GEWIJZIGD: de status 'deleted' is toegestaan voor de beheerder. Plak de nieuwe firestore.rules in de Firebase-console (Firestore > Regels) en klik Publiceren. Zonder dit geeft "Verwijderen" een foutmelding (kleuren en gelezen werken wel).
+- functions/index.js is niet gewijzigd; niets te deployen.
+- App vernieuwen (Ctrl+Shift+R) en controleren dat versie 8.88 staat.

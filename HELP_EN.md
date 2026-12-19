@@ -1,3 +1,6 @@
+### v8.88
+Version 8.88: in User messages each message has a colour: new red, read (opened once) blue, answered green, deleted/archived grey. Deleting first turns a message grey (it can be restored); from a grey message you can delete it permanently. Tick 'Hide deleted messages' to hide the grey ones.
+
 ### v8.87
 Version 8.87: after the last question of a practice session, the A1 exam, the daily challenge or a challenge against another player, a result overview appears with the number correct, wrong, your percentage score and the words you got wrong. A perfect session still shows the congratulations window. Level tests already had their own result screen.
 

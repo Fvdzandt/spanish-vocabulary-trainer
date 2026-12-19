@@ -1,3 +1,6 @@
+## v8.88 - Kleuren in berichtenlijst en verwijderde verbergen
+Versie 8.88: in Berichten van gebruikers hebben de berichten een kleur: nieuw rood, gelezen (1x geopend) blauw, beantwoord groen, verwijderd/gearchiveerd grijs. Verwijderen zet een bericht eerst op grijs (terugzetten kan); vanuit een grijs bericht kun je het definitief verwijderen. Met het vinkje 'Verwijderde berichten verbergen' zie je de grijze berichten niet meer. Let op: firestore.rules gewijzigd (status 'deleted').
+
 ## v8.87 - Resultaatoverzicht na de laatste vraag
 Versie 8.87: na de laatste vraag van een oefensessie, het A1-examen, de dagelijkse uitdaging of een uitdaging tegen een andere speler verschijnt een resultaatoverzicht met het aantal goed, fout, je score in procenten en de woorden die je fout had. Bij een foutloze sessie blijft het felicitatievenster verschijnen. De niveautoetsen hadden al een eigen resultaatscherm.
 

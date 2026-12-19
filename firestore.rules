@@ -578,7 +578,7 @@ service cloud.firestore {
       allow update: if owner()
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['status','reply','updatedAt'])
-        && request.resource.data.status in ['new','progress','answered','closed']
+        && request.resource.data.status in ['new','progress','answered','closed','deleted']
         && request.resource.data.reply is string
         && request.resource.data.reply.size() <= 2000
         && request.resource.data.updatedAt == request.time;

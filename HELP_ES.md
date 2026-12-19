@@ -1,3 +1,6 @@
+### v8.88
+Versión 8.88: en Mensajes de usuarios cada mensaje tiene un color: nuevo rojo, leído (abierto una vez) azul, respondido verde, eliminado/archivado gris. Eliminar primero pone el mensaje en gris (se puede restaurar); desde un mensaje gris puedes eliminarlo definitivamente. Marca 'Ocultar mensajes eliminados' para ocultar los grises.
+
 ### v8.87
 Versión 8.87: después de la última pregunta de una sesión, el examen A1, el reto diario o un reto contra otro jugador aparece un resumen con las respuestas correctas, incorrectas, tu puntuación en porcentaje y las palabras que fallaste. Una sesión sin errores sigue mostrando la ventana de felicitación. Las pruebas de nivel ya tenían su propia pantalla de resultados.
 
