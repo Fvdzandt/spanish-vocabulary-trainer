@@ -1,0 +1,12 @@
+Versie 8.83: teller Adminvragen op het hoofdscherm klopt.
+
+Wat is er veranderd:
+- De knop "Adminvragen" telde een nieuw bericht ook als onbeantwoord (bv. "1 nieuw · 1 onbeantwoord" terwijl het tweede bericht al beantwoord was).
+- Nu telt elk bericht in precies één groep: nieuw, onbeantwoord (geopend/in behandeling, nog geen antwoord) of beantwoord. Afgesloten berichten tellen niet mee.
+- Weergave bv. "1 nieuw · 1 beantwoord"; "onbeantwoord" verschijnt alleen als dat aantal groter dan 0 is.
+- Het rode getal bij Berichten van gebruikers = nieuw + onbeantwoord (wat nog actie vraagt).
+- Versie en cache naar 8.83 (spaans-v8-83). 8.82 is gereserveerd voor de veiligheidsfixes.
+
+Wat je zelf nog moet doen:
+- firestore.rules en functions/index.js zijn NIET gewijzigd door deze versie; niets te publiceren of te deployen.
+- App vernieuwen (Ctrl+Shift+R, of geïnstalleerde app sluiten en opnieuw openen) en controleren dat versie 8.83 staat en de teller "1 nieuw · 1 beantwoord" toont.

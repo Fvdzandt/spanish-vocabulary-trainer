@@ -1,3 +1,6 @@
+### v8.83
+Versión 8.83: el botón Preguntas de administración de la pantalla principal cuenta por separado nuevas, respondidas y sin responder; un mensaje nuevo ya no cuenta también como sin responder.
+
 ### v8.81
 Versión 8.81: la app se adapta a la pantalla (móvil vertical y horizontal, tableta y PC), con márgenes seguros en móviles con notch y sin zoom en los campos de texto. Copyright cambiado a Zandtkasteel.
 

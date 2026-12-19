@@ -1,3 +1,6 @@
+### v8.83
+Version 8.83: the Admin questions button on the home screen counts new, answered and unanswered separately; a new message is no longer also counted as unanswered.
+
 ### v8.81
 Version 8.81: the app adapts to your screen (phone portrait and landscape, tablet and PC), with safe margins on phones with a notch and no zooming on input fields. Copyright changed to Zandtkasteel.
 

@@ -1,3 +1,6 @@
+## v8.83 - Teller adminvragen klopt
+Versie 8.83: de knop Adminvragen op het hoofdscherm telt nieuw, beantwoord en onbeantwoord apart. Een nieuw bericht telde ook als onbeantwoord; nu staat er bv. "1 nieuw · 1 beantwoord". Onbeantwoord verschijnt alleen voor berichten die al geopend/in behandeling zijn maar nog geen antwoord hebben.
+
 ## v8.81 - Responsieve schermindeling en Zandtkasteel
 Versie 8.81: de app past zich aan het scherm aan (telefoon staand en liggend, tablet en pc), met veilige randen op telefoons met notch en geen inzoomen bij invoervelden. Copyright gewijzigd naar Zandtkasteel.
 
