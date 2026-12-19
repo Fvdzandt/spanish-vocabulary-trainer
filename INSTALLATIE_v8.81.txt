@@ -1,0 +1,17 @@
+Versie 8.81: responsieve schermindeling en copyright Zandtkasteel.
+
+Wat is er veranderd:
+- Telefoon: de app vult het hele scherm, houdt rekening met de notch/ronde hoeken (safe area) en zoomt niet meer in bij het tikken in een invoerveld.
+- Telefoon liggend: compactere header zodat er meer ruimte overblijft voor de oefening.
+- Tablet: kolom tot ca. 920 px breed, netjes gecentreerd.
+- Pc: kolom maximaal 1000 px breed zodat knoppen en panelen niet te breed uitrekken.
+- Dialogen (Settings, Statistieken, Over de app, Admin) blijven op elk scherm binnen beeld en scrollen als ze te hoog zijn.
+- Uitdagingen-pagina (competition.html) volgt dezelfde indeling.
+- Footer: (c) 2026 Zandtkasteel (was Zandkasteel).
+- Label "Over de app" toonde nog v8.78, nu v8.81.
+- Cache naar spaans-v8-81.
+
+Wat je zelf nog moet doen:
+- firestore.rules en functions/index.js zijn NIET gewijzigd; niets te publiceren of te deployen.
+- App openen en vernieuwen (Ctrl+Shift+R, of de geïnstalleerde app sluiten en opnieuw openen). Rechtsboven/in de header moet versie 8.81 staan.
+- Even controleren op telefoon (staand en liggend), tablet en pc.

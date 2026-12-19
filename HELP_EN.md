@@ -1,3 +1,6 @@
+### v8.81
+Version 8.81: the app adapts to your screen (phone portrait and landscape, tablet and PC), with safe margins on phones with a notch and no zooming on input fields. Copyright changed to Zandtkasteel.
+
 ### v8.80
 Version 8.80: the version number shown in the app is correct again (it still said 8.78), cache refreshed and the invitation link points to zandtkasteel.github.io. Administrator is zandtkasteel@gmail.com.
 

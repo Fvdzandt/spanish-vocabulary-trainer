@@ -1,3 +1,6 @@
+### v8.81
+Versie 8.81: de app past zich aan het scherm aan (telefoon staand en liggend, tablet en pc), met veilige randen op telefoons met notch en geen inzoomen bij invoervelden. Copyright gewijzigd naar Zandtkasteel.
+
 ### v8.80
 Versie 8.80: versienummer in de app klopt weer (stond nog op 8.78), cache vernieuwd en de uitnodigingslink wijst naar zandtkasteel.github.io. Beheerder is zandtkasteel@gmail.com.
 

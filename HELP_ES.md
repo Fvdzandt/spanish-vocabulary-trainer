@@ -1,3 +1,6 @@
+### v8.81
+Versión 8.81: la app se adapta a la pantalla (móvil vertical y horizontal, tableta y PC), con márgenes seguros en móviles con notch y sin zoom en los campos de texto. Copyright cambiado a Zandtkasteel.
+
 ### v8.80
 Versión 8.80: el número de versión de la app vuelve a ser correcto (seguía en 8.78), caché renovada y el enlace de invitación apunta a zandtkasteel.github.io. El administrador es zandtkasteel@gmail.com.
 
