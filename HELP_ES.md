@@ -1,3 +1,6 @@
+### v8.92
+Versión 8.92: nueva página de pruebas para administración (Configuración > Administración > 🩺). Un botón comprueba el inicio de sesión y los permisos de administrador, la versión y la caché, la lectura y escritura en Firestore, si las reglas de Firestore publicadas coinciden con el repositorio y si la importación de Google Sheets está lista. Un segundo botón prueba el acceso real a Google Sheets y compara el número de palabras por pestaña con la app. Solo visible para el administrador.
+
 ### v8.91
 Versión 8.91: Mis estadísticas incluye un nuevo gráfico, Progreso en el tiempo. Cada semana ves cuántas veces una palabra subió de nivel (verde claro) y cuántas palabras pasaron a Dominado esa semana (verde oscuro). Se muestran las últimas 8 semanas; el recuento empieza con esta versión.
 

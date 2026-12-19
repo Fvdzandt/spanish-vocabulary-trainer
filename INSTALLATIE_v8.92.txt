@@ -1,0 +1,27 @@
+Versie 8.92: Testpagina voor beheer.
+
+Wat is er veranderd:
+- Nieuw in Instellingen > Admin: "🩺 Testpagina beheer" (alleen zichtbaar voor zandtkasteel@gmail.com).
+- Knop "Alles controleren" test in één keer:
+  * internet, webadres, ingelogd met Google, beheerder, eigen profiel actief;
+  * appversie, nieuwste versie online, serviceworker en cache;
+  * lezen per collectie (vocabulary, users, invites, usernames, settings, adminMessages, competitions);
+  * aantal woorden per categorie;
+  * schrijven/teruglezen/verwijderen van het testdocument diagnostics/selftest (geen echte data);
+  * of de regels verboden toegang weigeren;
+  * of de live Firestore-regels dezelfde versie hebben als firestore.rules in de repo;
+  * of de Google-login voor de import geladen is.
+- Knop "Test Google Sheets-toegang" opent een Google-venster (alleen lezen), controleert alle tabbladen
+  en vergelijkt het aantal rijen per tabblad met de app.
+- Elke controle is groen, oranje of rood, met uitleg wat je moet doen.
+
+Wat je zelf nog moet doen:
+1. firestore.rules IS gewijzigd (versie v8.92). Download:
+   https://raw.githubusercontent.com/Zandtkasteel/spanish-vocabulary-trainer/main/firestore.rules
+   Plak de inhoud in de Firebase-console (Firestore > Regels) en klik Publiceren.
+2. App vernieuwen (Ctrl+Shift+R). Er moet versie 8.92 staan.
+3. Instellingen > Admin > Testpagina beheer > "Alles controleren". Alles hoort groen te zijn;
+   "Live Firestore-regels gelijk aan repo" is rood zolang stap 1 niet gedaan is.
+4. functions/index.js is NIET gewijzigd.
+
+Voor latere wijzigingen aan firestore.rules: werk de versieregel bovenaan EN rulesVersion() bij.

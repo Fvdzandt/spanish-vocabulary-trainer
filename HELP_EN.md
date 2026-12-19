@@ -1,3 +1,6 @@
+### v8.92
+Version 8.92: new Admin test page (Settings > Admin > 🩺 Admin test page). One button checks sign-in and admin rights, app version and cache, Firestore read and write access, whether the live Firestore rules match the repository, and whether the Google Sheets import is ready. A second button tests real Google Sheets access and compares word counts per tab with the app. Visible to the administrator only.
+
 ### v8.91
 Version 8.91: My statistics now has a new chart, Progress over time. For each week you see how often a word moved up a learning level (light green) and how many words became Mastered that week (dark green). The last 8 weeks are shown; counting starts from this version.
 

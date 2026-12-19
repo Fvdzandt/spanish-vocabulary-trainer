@@ -1,4 +1,4 @@
-// Versie v8.91 – 19 december 2026 (activity/progress: voortgang over tijd)
+// Versie v8.92 – 19 december 2026 (zelftest beheer; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -622,6 +622,29 @@ service cloud.firestore {
       allow delete: if owner() || (signed() && request.auth.uid == uid);
     }
     
+
+    // ==========================================
+    // ZELFTEST BEHEERDER (v8.92)
+    // ==========================================
+    // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
+    // De testpagina leest diagnostics/rules-<versie>: alleen de live
+    // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
+    function rulesVersion() { return 'v8.92'; }
+
+    match /diagnostics/{docId} {
+      allow get: if owner()
+        && (docId == 'rules-' + rulesVersion() || docId == 'selftest');
+
+      allow create, update: if owner()
+        && docId == 'selftest'
+        && request.resource.data.keys().hasOnly(['uid', 'at', 'appVersion'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time
+        && request.resource.data.appVersion is string
+        && request.resource.data.appVersion.size() <= 12;
+
+      allow delete: if owner() && docId == 'selftest';
+    }
 
     // ALLE OVERIGE TOEGANG BLOKKEREN
     // ==========================================

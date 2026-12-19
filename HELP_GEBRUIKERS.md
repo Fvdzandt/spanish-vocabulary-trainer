@@ -1,3 +1,6 @@
+### v8.92
+Versie 8.92: nieuwe Testpagina beheer (Instellingen > Admin > 🩺 Testpagina beheer). Eén knop controleert inloggen en beheerdersrechten, appversie en cache, lezen en schrijven in Firestore, of de live Firestore-regels gelijk zijn aan de repo, en of de Google Sheets-import klaarstaat. Een tweede knop test de echte Google Sheets-toegang en vergelijkt het aantal woorden per tabblad met de app. Alleen zichtbaar voor de beheerder.
+
 ### v8.91
 Versie 8.91: in Mijn statistieken staat een nieuwe grafiek Voortgang over tijd. Per week zie je hoe vaak een woord een leerniveau omhoog ging (lichtgroen) en hoeveel woorden die week Beheerst werden (donkergroen). De laatste 8 weken worden getoond; de telling begint vanaf deze versie.
 
