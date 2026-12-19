@@ -1,3 +1,6 @@
+### v8.90
+Versión 8.90: las horas usan ahora y cuarto, y media y menos (desde :35), por ejemplo 'Son las tres menos cuarto'. Al importar desde Google Sheets se eliminan las palabras que ya no están en el archivo de Google, para que no queden duplicados antiguos.
+
 ### v8.89
 Versión 8.89: estadísticas y ayuda están ahora arriba a la derecha junto a la bandera, y todos los botones de la cabecera (bandera, estadísticas, ayuda, ajustes, cerrar) tienen el mismo tamaño que el botón de cerrar. En el móvil el logo, el título y los botones son algo más pequeños para que todo quepa en una línea.
 

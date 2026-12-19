@@ -1,3 +1,7 @@
+## v8.90 - Kloktijden met cuarto, media en menos; import ruimt oude woorden op
+Versie 8.90: de kloktijden gebruiken nu y cuarto, y media en menos (vanaf :35), bijvoorbeeld 'Son las tres menos cuarto'. Bij Importeren uit Google Sheets worden woorden die niet meer in het Google-bestand staan voortaan uit de app verwijderd, zodat er geen dubbele oude versies achterblijven.
+Technisch: app.js (import verwijdert per categorie vocabulary-documenten die niet meer in het tabblad staan, alleen als het tabblad niet leeg is). Geen wijziging in firestore.rules of functions.
+
 ## v8.89 - Kopbalkknoppen even groot, statistieken en help naast de vlag
 Versie 8.89: statistieken en help staan nu rechtsboven naast de taalvlag, en alle knoppen in de kopbalk (vlag, statistieken, help, instellingen, sluiten) zijn even groot als het kruisje. Op de telefoon worden logo, titel en knoppen iets kleiner zodat alles op één regel past.
 Technisch: index.html (knoppen #homeStatsBtn en #homeHelpBtn verplaatst naar .home-top-actions; nieuw blok <style id="header-buttons-v889">). Geen wijziging in firestore.rules of functions.

@@ -1,3 +1,6 @@
+### v8.90
+Versie 8.90: de kloktijden gebruiken nu y cuarto, y media en menos (vanaf :35), bijvoorbeeld 'Son las tres menos cuarto'. Bij Importeren uit Google Sheets worden woorden die niet meer in het Google-bestand staan voortaan uit de app verwijderd, zodat er geen dubbele oude versies achterblijven.
+
 ### v8.89
 Versie 8.89: statistieken en help staan nu rechtsboven naast de taalvlag, en alle knoppen in de kopbalk (vlag, statistieken, help, instellingen, sluiten) zijn even groot als het kruisje. Op de telefoon worden logo, titel en knoppen iets kleiner zodat alles op één regel past.
 

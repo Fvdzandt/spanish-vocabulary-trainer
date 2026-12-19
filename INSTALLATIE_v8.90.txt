@@ -1,0 +1,14 @@
+Versie 8.90: kloktijden met cuarto, media en menos; import ruimt oude woorden op.
+
+Wat is er veranderd:
+- Nieuwe Spaanse kloktijden (in het Google-bestand): y cuarto, y media, en vanaf :35 menos met het volgende uur.
+- Importeren uit Google Sheets verwijdert nu woorden die niet meer in het Google-bestand staan
+  (per tabblad, en alleen als dat tabblad niet leeg is). Zo blijven de oude kloktijden niet dubbel staan.
+
+Wat je zelf nog moet doen:
+1. In Google Drive het tabblad Kloktijden van 'Spanish Vocabulary Trainer' bijwerken
+   (kolom B vervangen door de nieuwe tijden uit het aangeleverde Excel-bestand).
+2. App openen en vernieuwen (Ctrl+Shift+R). Er moet versie 8.90 staan.
+3. Als beheerder in Instellingen op 'Importeer woorden uit Google Sheets' drukken.
+4. firestore.rules is NIET gewijzigd; functions/index.js is NIET gewijzigd.
+Let op: voortgang van gebruikers op de 168 gewijzigde kloktijden begint opnieuw (nieuwe woorden).

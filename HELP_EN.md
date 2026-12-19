@@ -1,3 +1,6 @@
+### v8.90
+Version 8.90: clock times now use y cuarto, y media and menos (from :35), for example 'Son las tres menos cuarto'. Import from Google Sheets now removes words that are no longer in the Google file, so no outdated duplicates remain.
+
 ### v8.89
 Version 8.89: statistics and help are now at the top right next to the language flag, and all header buttons (flag, statistics, help, settings, close) are the same size as the close button. On phones the logo, title and buttons are slightly smaller so everything fits on one line.
 
