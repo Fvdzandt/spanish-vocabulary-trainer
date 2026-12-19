@@ -1,3 +1,7 @@
+## v8.84 - Veiligheidsverbeteringen
+Versie 8.84: veiligheidsverbeteringen. De weekranglijst en uitdagingen tonen alleen nog echte gebruikersnamen, XP kan niet meer met scripts worden opgeblazen (max. +10 per 2 seconden), je kunt maximaal één uitdaging per 30 seconden versturen, gebruikersnamen kunnen niet meer worden gekaapt, je e-mailadres wordt niet meer bij uitdagingsresultaten opgeslagen en de app heeft een Content-Security-Policy. Niveautoetsen worden nu ook in Firestore bewaard.
+Technisch: firestore.rules aangescherpt (weekranglijst: naam = gebruikersnaam, updatedAt + 2 s cooldown, weekformaat; uitdagingen: alleen schema 2, namen gecontroleerd tegen users/usernames, lastChallengeAt-limiet 30 s; usernames: get alleen voor actieve gebruikers, actieve naam niet verwijderbaar, oude naam moet worden vrijgegeven; invites: uitgenodigde zet eigen uitnodiging op accepted bij registratie; nieuwe regels voor settings/challenges en users/{uid}/levelTests/progress; resultaten zonder e-mail). Oude regelfragmenten verwijderd; alleen firestore.rules is leidend.
+
 ## v8.83 - Teller adminvragen klopt
 Versie 8.83: de knop Adminvragen op het hoofdscherm telt nieuw, beantwoord en onbeantwoord apart. Een nieuw bericht telde ook als onbeantwoord; nu staat er bv. "1 nieuw · 1 beantwoord". Onbeantwoord verschijnt alleen voor berichten die al geopend/in behandeling zijn maar nog geen antwoord hebben.
 

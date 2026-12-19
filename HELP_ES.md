@@ -1,3 +1,6 @@
+### v8.84
+Versión 8.84: mejoras de seguridad. La clasificación semanal y los desafíos solo muestran nombres de usuario reales, los XP ya no se pueden inflar con scripts (máx. +10 cada 2 segundos), puedes enviar como máximo un desafío cada 30 segundos, los nombres de usuario ya no se pueden secuestrar, tu correo ya no se guarda con los resultados de los desafíos y la app tiene una Content Security Policy. Las pruebas de nivel ahora también se guardan en Firestore.
+
 ### v8.83
 Versión 8.83: el botón Preguntas de administración de la pantalla principal cuenta por separado nuevas, respondidas y sin responder; un mensaje nuevo ya no cuenta también como sin responder.
 

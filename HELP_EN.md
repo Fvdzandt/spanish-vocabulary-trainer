@@ -1,3 +1,6 @@
+### v8.84
+Version 8.84: security improvements. The weekly ranking and challenges only show real usernames, XP can no longer be inflated by scripts (max +10 per 2 seconds), you can send at most one challenge per 30 seconds, usernames can no longer be hijacked, your email address is no longer stored with challenge results and the app has a Content Security Policy. Level tests are now also saved in Firestore.
+
 ### v8.83
 Version 8.83: the Admin questions button on the home screen counts new, answered and unanswered separately; a new message is no longer also counted as unanswered.
 

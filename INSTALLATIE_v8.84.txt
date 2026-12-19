@@ -1,0 +1,20 @@
+Versie 8.84: veiligheidsverbeteringen (uit de veiligheidscontrole van 19-12-2026).
+
+Wat is er veranderd:
+- Weekranglijst: de naam is altijd je eigen gebruikersnaam (niet meer je Google-naam), maximaal +10 XP per 2 seconden en een vast weekformaat. XP opblazen met een script werkt niet meer.
+- Uitdagingen: namen worden gecontroleerd tegen de echte gebruikersnamen (niemand kan zich als een ander voordoen). Maximaal 1 uitdaging per 30 seconden per gebruiker, afgedwongen door Firestore. Oude uitdagingen met e-maillijsten kunnen niet meer worden gemaakt (bestaande blijven zichtbaar).
+- settings/challenges (maximum openstaande uitdagingen) is nu leesbaar voor gebruikers en alleen door de beheerder te wijzigen. Voorheen werkte de ingestelde limiet niet.
+- Gebruikersnamen: de lijst is alleen nog zichtbaar voor actieve (uitgenodigde) gebruikers. Je actieve naam kun je niet los verwijderen, en bij een naamswijziging moet de oude naam worden vrijgegeven. Zo kan niemand een naam kapen of namen hamsteren.
+- Uitdagingsresultaten slaan je e-mailadres niet meer op.
+- Registratie: bij de eerste keer inloggen wordt de uitnodiging automatisch op "accepted" gezet.
+- Niveautoetsen A1/A2 (users/{uid}/levelTests/progress) hebben nu regels en worden weer in Firestore bewaard.
+- Content-Security-Policy toegevoegd aan index.html, competition.html, admin.html, tests.html en help.html.
+- Oude regelbestanden en fragmenten verwijderd (o.a. "Download firestore (2).rules", FIRESTORE_*_REGELS.txt, Fire*.txt). Alleen firestore.rules is leidend.
+- Alle regels zijn getest met de Firebase-emulator (30 tests geslaagd).
+
+Wat je zelf nog moet doen:
+1. BELANGRIJK: firestore.rules is gewijzigd. Open de Firebase-console > Firestore Database > Regels, vervang alles door de inhoud van firestore.rules en klik op Publiceren. Zonder deze stap werken de nieuwe app-versie en de oude regels deels niet samen (bijv. weekranglijst en uitdagingen).
+2. functions/index.js is NIET gewijzigd; niets te deployen. (Het project draait op Spark zonder Cloud Functions; de app registreert zelf.)
+3. App openen en vernieuwen (Ctrl+Shift+R, of de geïnstalleerde app sluiten en opnieuw openen). Er moet versie 8.84 staan.
+4. Even testen: inloggen met Google, een oefening doen, een uitdaging versturen en de weekranglijst bekijken. Werkt het inloggen niet, open dan de console (F12) en zoek naar "Content Security Policy": laat het me weten, dan pas ik de CSP aan.
+5. Aanrader (zelf in Google Cloud Console > API's en services > Inloggegevens): beperk de Browser-API-key tot de websites zandtkasteel.github.io/* en spanish-vocabulary-trainer.firebaseapp.com/*. Overweeg App Check in Firebase.

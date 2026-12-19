@@ -1,3 +1,6 @@
+### v8.84
+Versie 8.84: veiligheidsverbeteringen. De weekranglijst en uitdagingen tonen alleen nog echte gebruikersnamen, XP kan niet meer met scripts worden opgeblazen (max. +10 per 2 seconden), je kunt maximaal één uitdaging per 30 seconden versturen, gebruikersnamen kunnen niet meer worden gekaapt, je e-mailadres wordt niet meer bij uitdagingsresultaten opgeslagen en de app heeft een Content-Security-Policy. Niveautoetsen worden nu ook in Firestore bewaard.
+
 ### v8.83
 Versie 8.83: de knop Adminvragen op het hoofdscherm telt nieuw, beantwoord en onbeantwoord apart; een nieuw bericht telt niet meer ook als onbeantwoord.
 

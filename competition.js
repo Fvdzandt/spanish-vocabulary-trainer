@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,collection,getDocs,getDocsFromServer,getDocFromServer,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,writeBatch,serverTimestamp,collection,getDocs,getDocsFromServer,getDocFromServer,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,answered=false,username='',directory=new Map(),challengeUnsub=null;
 const msg=t=>$('status').textContent=t;
@@ -78,6 +78,7 @@ function showChallengeSentConfirmation(opponentName,questionCount){
  if(!sentDialog.open)sentDialog.showModal();
 }
 
+let lastChallengeSent=0;
 $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').value;
  if(!opponentUid||opponentUid===user.uid){msg('Kies eerst een andere gebruiker.');return;}
  const button=$('create');limitBusy=true;button.disabled=true;
@@ -88,8 +89,13 @@ $('create').onclick=async()=>{if(!user)return;const opponentUid=$('opponent').va
  const ids=(await getDocs(collection(db,'vocabulary'))).docs.map(x=>({id:x.id,...x.data()})).filter(w=>w.nl&&w.es);
  const count=Number($('count').value);if(ids.length<count)throw Error('Te weinig woorden beschikbaar.');
  const chosen=shuffle(ids).slice(0,count),questions=chosen.map(w=>{const others=shuffle(ids.filter(x=>x.cat===w.cat&&norm(x.es)!==norm(w.es))).slice(0,3);return {q:w.nl,options:shuffle([w.es,...others.map(x=>x.es)]),correct:w.es};});
+ if(!username)throw Error('Stel eerst een gebruikersnaam in.');
+ if(Date.now()-lastChallengeSent<31000)throw Error('Wacht even: je kunt maximaal één uitdaging per 30 seconden versturen.');
  const ref=doc(collection(db,'competitions'));const now=Date.now();
- await setDoc(ref,{schemaVersion:2,title:(isAutoTitle($('title').value.trim())?defaultTitle():$('title').value.trim()).slice(0,60),ownerUid:user.uid,participantUids:[user.uid,opponentUid],participantNames:[username||'Speler',directory.get(opponentUid)||'Speler'],createdAt:now,expires:now+48*3600*1000,questions});
+ // v8.82: profiel krijgt lastChallengeAt in dezelfde batch (limiet 1 per 30 s in de Firestore-regels).
+ const batch=writeBatch(db);batch.update(doc(db,'users',user.uid),{lastChallengeAt:serverTimestamp()});
+ batch.set(ref,{schemaVersion:2,title:(isAutoTitle($('title').value.trim())?defaultTitle():$('title').value.trim()).slice(0,60),ownerUid:user.uid,participantUids:[user.uid,opponentUid],participantNames:[username,directory.get(opponentUid)||''],createdAt:now,expires:now+48*3600*1000,questions});
+ await batch.commit();lastChallengeSent=Date.now();
  $('code').value=ref.id;$('title').value=defaultTitle();
   msg('Uitdaging verzonden binnen de app.');
   showChallengeSentConfirmation(directory.get(opponentUid)||'je tegenstander',count);
@@ -109,7 +115,7 @@ $('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdagin
 $('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
 function startQuiz(){document.body.classList.add('challenge-quiz-active');index=0;good=0;$('quiz').hidden=false;show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
 function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;$('next').hidden=false};$('answers').append(b)})}
-$('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,email:norm(user.email),username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;document.body.classList.remove('challenge-quiz-active');msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
+$('next').onclick=async()=>{index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now()});$('quiz').hidden=true;document.body.classList.remove('challenge-quiz-active');msg('Klaar! Je score: '+good+'/'+game.questions.length);await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+e.message)}finally{$('next').disabled=false}};
 
 // Admin-only overzicht; Firestore rules must independently enforce owner access.
 $('loadAllScores').addEventListener('click',async()=>{
