@@ -1,0 +1,39 @@
+Versie 8.93: Firestore-regels automatisch publiceren.
+
+Wat is er veranderd:
+- Nieuwe GitHub-actie .github/workflows/deploy-firestore-rules.yml ("Firestore-regels publiceren").
+- Bij elke push naar main waarin firestore.rules (of firebase.json) wijzigt, publiceert de actie
+  de regels zelf naar Firebase-project spanish-vocabulary-trainer. Plakken in de console is dan niet meer nodig.
+- Handmatig starten kan ook: GitHub > Actions > Firestore-regels publiceren > Run workflow.
+- firestore.rules zelf is NIET gewijzigd (blijft v8.92). functions/index.js is NIET gewijzigd.
+
+Wat je zelf nog moet doen (eenmalig, ca. 5 minuten):
+
+1. Serviceaccount aanmaken (Google Cloud-console)
+   - Ga naar https://console.cloud.google.com/iam-admin/serviceaccounts?project=spanish-vocabulary-trainer
+   - "Serviceaccount maken". Naam: github-rules-deploy. Klik "Maken en doorgaan".
+   - Rollen toevoegen:
+       * Firebase Rules Admin   (Beheerder Firebase-regels)
+       * Service Usage Consumer (Consument van servicegebruik)
+     Klik "Doorgaan" en "Klaar". Meer rechten zijn niet nodig.
+
+2. Sleutel downloaden
+   - Klik op het nieuwe serviceaccount > tabblad "Sleutels" > "Sleutel toevoegen" > "Nieuwe sleutel maken" > JSON > Maken.
+   - Er wordt een .json-bestand gedownload. Dit is een wachtwoord: niet delen, niet in de repo zetten.
+   - Lukt het niet omdat sleutels geblokkeerd zijn (organisatiebeleid)? Meld het, dan kies ik een andere route.
+
+3. Sleutel als geheim in GitHub zetten
+   - Ga naar https://github.com/Zandtkasteel/spanish-vocabulary-trainer/settings/secrets/actions
+   - "New repository secret". Name: FIREBASE_SERVICE_ACCOUNT
+   - Secret: open het .json-bestand in Kladblok, kopieer de HELE inhoud en plak die hier. "Add secret".
+   - Verwijder daarna het .json-bestand van je computer.
+
+4. Testen
+   - Ga naar https://github.com/Zandtkasteel/spanish-vocabulary-trainer/actions/workflows/deploy-firestore-rules.yml
+   - "Run workflow" > Run workflow. Na ongeveer een minuut hoort er een groen vinkje te staan.
+   - Controle in de app: Instellingen > Admin > Testpagina beheer > "Alles controleren":
+     "Live Firestore-regels gelijk aan repo" moet groen zijn.
+
+Daarna: bij elke regelwijziging gaan de regels vanzelf live na de push. Mislukt de actie (rood kruis),
+dan krijg je van GitHub een mail; plak de regels dan nog met de hand in de Firebase-console (Firestore > Regels).
+Zolang het secret ontbreekt, slaat de actie het publiceren over met een waarschuwing.

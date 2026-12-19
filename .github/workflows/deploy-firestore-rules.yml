@@ -1,0 +1,54 @@
+# v8.93 - Publiceert firestore.rules automatisch naar Firebase.
+# Draait bij elke push naar main waarin firestore.rules wijzigt, en handmatig
+# via Actions > "Firestore-regels publiceren" > Run workflow.
+# Vereist repo-secret FIREBASE_SERVICE_ACCOUNT (JSON-sleutel van een
+# serviceaccount met de rol "Firebase Rules Admin"). Zonder secret wordt de
+# stap overgeslagen met een melding; dan moeten de regels nog met de hand.
+name: Firestore-regels publiceren
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - firebase.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firestore-rules
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controleer secret
+        if: env.HAS_KEY != 'true'
+        run: |
+          echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT ontbreekt. Regels NIET gepubliceerd; plak ze met de hand in de Firebase-console (Firestore > Regels)."
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          node-version: 20
+
+      - name: Publiceer firestore.rules
+        if: env.HAS_KEY == 'true'
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          KEYFILE="$RUNNER_TEMP/sa.json"
+          printf '%s' "$SA_JSON" > "$KEYFILE"
+          export GOOGLE_APPLICATION_CREDENTIALS="$KEYFILE"
+          head -1 firestore.rules
+          npx --yes firebase-tools@13 deploy --only firestore:rules --project spanish-vocabulary-trainer --non-interactive
+          rm -f "$KEYFILE"
+          echo "### Firestore-regels gepubliceerd" >> "$GITHUB_STEP_SUMMARY"
+          head -1 firestore.rules >> "$GITHUB_STEP_SUMMARY"

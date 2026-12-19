@@ -1,3 +1,6 @@
+### v8.93
+Version 8.93: firestore.rules is now published automatically. A GitHub Action (Firestore-regels publiceren) deploys the rules to Firebase on every push to main that changes firestore.rules, and can also be started by hand. One-time setup: a service account key as repository secret FIREBASE_SERVICE_ACCOUNT. Until that secret exists, the rules must still be pasted into the Firebase console by hand.
+
 ### v8.92
 Version 8.92: new Admin test page (Settings > Admin > 🩺 Admin test page). One button checks sign-in and admin rights, app version and cache, Firestore read and write access, whether the live Firestore rules match the repository, and whether the Google Sheets import is ready. A second button tests real Google Sheets access and compares word counts per tab with the app. Visible to the administrator only.
 

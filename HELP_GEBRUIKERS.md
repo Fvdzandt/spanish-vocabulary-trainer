@@ -1,3 +1,6 @@
+### v8.93
+Versie 8.93: firestore.rules gaat nu automatisch live. Een GitHub-actie (Firestore-regels publiceren) publiceert de regels naar Firebase bij elke push naar main waarin firestore.rules wijzigt, en kan ook met de hand gestart worden. Eenmalig nodig: een serviceaccount-sleutel als secret FIREBASE_SERVICE_ACCOUNT in de repo. Zolang dat secret ontbreekt, moeten de regels nog met de hand in de Firebase-console geplakt worden.
+
 ### v8.92
 Versie 8.92: nieuwe Testpagina beheer (Instellingen > Admin > 🩺 Testpagina beheer). Eén knop controleert inloggen en beheerdersrechten, appversie en cache, lezen en schrijven in Firestore, of de live Firestore-regels gelijk zijn aan de repo, en of de Google Sheets-import klaarstaat. Een tweede knop test de echte Google Sheets-toegang en vergelijkt het aantal woorden per tabblad met de app. Alleen zichtbaar voor de beheerder.
 

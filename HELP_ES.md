@@ -1,3 +1,6 @@
+### v8.93
+Versión 8.93: firestore.rules se publica ahora automáticamente. Una acción de GitHub publica las reglas en Firebase con cada push a main que cambie firestore.rules, y también se puede iniciar a mano. Configuración única: una clave de cuenta de servicio como secreto FIREBASE_SERVICE_ACCOUNT del repositorio. Mientras falte ese secreto, las reglas se siguen pegando a mano en la consola de Firebase.
+
 ### v8.92
 Versión 8.92: nueva página de pruebas para administración (Configuración > Administración > 🩺). Un botón comprueba el inicio de sesión y los permisos de administrador, la versión y la caché, la lectura y escritura en Firestore, si las reglas de Firestore publicadas coinciden con el repositorio y si la importación de Google Sheets está lista. Un segundo botón prueba el acceso real a Google Sheets y compara el número de palabras por pestaña con la app. Solo visible para el administrador.
 
