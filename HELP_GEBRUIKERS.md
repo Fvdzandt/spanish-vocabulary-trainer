@@ -1,3 +1,6 @@
+### v8.80
+Versie 8.80: versienummer in de app klopt weer (stond nog op 8.78), cache vernieuwd en de uitnodigingslink wijst naar zandtkasteel.github.io. Beheerder is zandtkasteel@gmail.com.
+
 ### v8.78
 Bij het starten van een uitdaging worden de overige schermonderdelen tijdelijk verborgen. Na het opslaan van de score verschijnen deze weer.
 

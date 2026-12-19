@@ -1,3 +1,6 @@
+### v8.80
+Versión 8.80: el número de versión de la app vuelve a ser correcto (seguía en 8.78), caché renovada y el enlace de invitación apunta a zandtkasteel.github.io. El administrador es zandtkasteel@gmail.com.
+
 ### v8.78
 La presencia funciona en Firebase Spark sin Cloud Functions. Solo administración ve la lista; cada usuario registra su propia actividad.
 

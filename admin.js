@@ -32,7 +32,7 @@ else {
 Je bent uitgenodigd voor de Spaanse Woordentrainer A1, gemaakt door Frank van der Zandt.
 
 Open de app via:
-https://fvdzandt.github.io/spanish-vocabulary-trainer/
+https://zandtkasteel.github.io/spanish-vocabulary-trainer/
 
 Zo werkt het:
 1. Open de link op je computer of Android-telefoon.

@@ -1,3 +1,6 @@
+## v8.80 - Versienummer, cache en nieuwe app-URL
+Versie 8.80: versienummer in de app klopt weer (stond nog op 8.78), cache vernieuwd en de uitnodigingslink wijst naar zandtkasteel.github.io. Beheerder is zandtkasteel@gmail.com.
+
 ## v8.78 - Weekranglijst afgeschermd
 Alleen actieve, uitgenodigde gebruikers kunnen de weekranglijst lezen en er punten in zetten. Voorheen kon iedereen met een Google-account die inlogde de namen in de ranglijst zien. Beheerder kan ranglijstregels verwijderen.
 

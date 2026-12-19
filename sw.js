@@ -1,7 +1,7 @@
-const CACHE='spaans-v8-79';
-const CORE=['./','./index.html','./admin-presence.js?v=8.79','./admin-messages.js?v=8.79',
-  './settings-menu-layout.js?v=8.79',
-  './verb-help.js?v=8.79','./help.html','./app.js?v=8.79','./conversations.js?v=8.79','./update.js?v=8.79','./translator.js?v=8.79','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.79','./username-settings.js?v=8.79','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.79','./competition.html?v=8.79','./competition.js?v=8.79','./pwa-actions.js?v=8.79','./tests.html?v=8.79','./tests.js?v=8.79','./tests-data.json?v=8.79','./help.html'];
+const CACHE='spaans-v8-80';
+const CORE=['./','./index.html','./admin-presence.js?v=8.80','./admin-messages.js?v=8.80',
+  './settings-menu-layout.js?v=8.80',
+  './verb-help.js?v=8.80','./help.html','./app.js?v=8.80','./conversations.js?v=8.80','./update.js?v=8.80','./translator.js?v=8.80','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.80','./username-settings.js?v=8.80','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.80','./competition.html?v=8.80','./competition.js?v=8.80','./pwa-actions.js?v=8.80','./tests.html?v=8.80','./tests.js?v=8.80','./tests-data.json?v=8.80','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));

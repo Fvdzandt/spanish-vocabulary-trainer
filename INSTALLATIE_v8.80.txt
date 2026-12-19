@@ -1,0 +1,6 @@
+Versie 8.80: zichtbaar versienummer bijgewerkt (stond nog op 8.78 terwijl de code al 8.79 was), cache naar spaans-v8-80, uitnodigingslink in admin.js naar https://zandtkasteel.github.io/spanish-vocabulary-trainer/, versielog in HELP en README.
+firestore.rules en functions/index.js zijn in deze versie NIET gewijzigd, maar de wijzigingen uit v8.79 (beheerder zandtkasteel@gmail.com) moeten nog live:
+1. Firebase-console > Firestore Database > Regels: plak de volledige inhoud van firestore.rules en klik op Publiceren. Zonder deze stap krijgt zandtkasteel@gmail.com "Missing or insufficient permissions".
+2. Cloud Functions opnieuw deployen: firebase deploy --only functions.
+3. Firebase-console > Authentication > Instellingen > Geautoriseerde domeinen: zandtkasteel.github.io moet erin staan (is al gedaan).
+4. App openen, Ctrl+Shift+R (of app sluiten/heropenen), inloggen met zandtkasteel@gmail.com. Rechtsboven moet versie 8.80 staan.

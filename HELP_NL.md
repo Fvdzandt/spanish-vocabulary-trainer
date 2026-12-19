@@ -1,3 +1,6 @@
+### v8.80
+Versie 8.80: versienummer in de app klopt weer (stond nog op 8.78), cache vernieuwd en de uitnodigingslink wijst naar zandtkasteel.github.io. Beheerder is zandtkasteel@gmail.com.
+
 ### v8.78
 Aanwezigheid werkt weer met Firebase Spark. Alleen Admin ziet de gebruikerslijst; eigen activiteit wordt automatisch geregistreerd.
 

@@ -1,3 +1,6 @@
+### v8.80
+Version 8.80: the version number shown in the app is correct again (it still said 8.78), cache refreshed and the invitation link points to zandtkasteel.github.io. Administrator is zandtkasteel@gmail.com.
+
 ### v8.78
 Presence works on Firebase Spark without Cloud Functions. Only Admin sees the user list; users register their own activity.
 
