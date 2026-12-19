@@ -1,3 +1,6 @@
+### v8.89
+Version 8.89: statistics and help are now at the top right next to the language flag, and all header buttons (flag, statistics, help, settings, close) are the same size as the close button. On phones the logo, title and buttons are slightly smaller so everything fits on one line.
+
 ### v8.88
 Version 8.88: in User messages each message has a colour: new red, read (opened once) blue, answered green, deleted/archived grey. Deleting first turns a message grey (it can be restored); from a grey message you can delete it permanently. Tick 'Hide deleted messages' to hide the grey ones.
 

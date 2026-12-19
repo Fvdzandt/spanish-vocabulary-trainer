@@ -1,3 +1,7 @@
+## v8.89 - Kopbalkknoppen even groot, statistieken en help naast de vlag
+Versie 8.89: statistieken en help staan nu rechtsboven naast de taalvlag, en alle knoppen in de kopbalk (vlag, statistieken, help, instellingen, sluiten) zijn even groot als het kruisje. Op de telefoon worden logo, titel en knoppen iets kleiner zodat alles op één regel past.
+Technisch: index.html (knoppen #homeStatsBtn en #homeHelpBtn verplaatst naar .home-top-actions; nieuw blok <style id="header-buttons-v889">). Geen wijziging in firestore.rules of functions.
+
 ## v8.88 - Kleuren in berichtenlijst en verwijderde verbergen
 Versie 8.88: in Berichten van gebruikers hebben de berichten een kleur: nieuw rood, gelezen (1x geopend) blauw, beantwoord groen, verwijderd/gearchiveerd grijs. Verwijderen zet een bericht eerst op grijs (terugzetten kan); vanuit een grijs bericht kun je het definitief verwijderen. Met het vinkje 'Verwijderde berichten verbergen' zie je de grijze berichten niet meer. Let op: firestore.rules gewijzigd (status 'deleted').
 

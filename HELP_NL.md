@@ -1,3 +1,6 @@
+### v8.89
+Versie 8.89: statistieken en help staan nu rechtsboven naast de taalvlag, en alle knoppen in de kopbalk (vlag, statistieken, help, instellingen, sluiten) zijn even groot als het kruisje. Op de telefoon worden logo, titel en knoppen iets kleiner zodat alles op één regel past.
+
 ### v8.88
 Versie 8.88: in Berichten van gebruikers hebben de berichten een kleur: nieuw rood, gelezen (1x geopend) blauw, beantwoord groen, verwijderd/gearchiveerd grijs. Verwijderen zet een bericht eerst op grijs (terugzetten kan); vanuit een grijs bericht kun je het definitief verwijderen. Met het vinkje 'Verwijderde berichten verbergen' zie je de grijze berichten niet meer.
 

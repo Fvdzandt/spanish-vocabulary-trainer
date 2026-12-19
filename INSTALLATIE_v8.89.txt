@@ -1,0 +1,11 @@
+Versie 8.89: kopbalkknoppen even groot, statistieken en help naast de vlag.
+
+Wat is er veranderd:
+- Rechtsboven staan nu op één rij: vlag, statistieken, help, instellingen, sluiten.
+- Alle vijf zijn even groot als het kruisje.
+- Op de telefoon zijn logo, titel en knoppen iets kleiner, zodat alles naast de titel past.
+
+Wat je zelf nog moet doen:
+1. firestore.rules is NIET gewijzigd; niets te publiceren.
+2. functions/index.js is NIET gewijzigd; niets te deployen.
+3. App openen en vernieuwen (Ctrl+Shift+R, of de geïnstalleerde app sluiten en opnieuw openen). Er moet versie 8.89 staan.

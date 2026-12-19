@@ -1,3 +1,6 @@
+### v8.89
+Versión 8.89: estadísticas y ayuda están ahora arriba a la derecha junto a la bandera, y todos los botones de la cabecera (bandera, estadísticas, ayuda, ajustes, cerrar) tienen el mismo tamaño que el botón de cerrar. En el móvil el logo, el título y los botones son algo más pequeños para que todo quepa en una línea.
+
 ### v8.88
 Versión 8.88: en Mensajes de usuarios cada mensaje tiene un color: nuevo rojo, leído (abierto una vez) azul, respondido verde, eliminado/archivado gris. Eliminar primero pone el mensaje en gris (se puede restaurar); desde un mensaje gris puedes eliminarlo definitivamente. Marca 'Ocultar mensajes eliminados' para ocultar los grises.
 
