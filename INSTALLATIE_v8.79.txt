@@ -1,0 +1,6 @@
+Versie 8.79: beheerdersadres gewijzigd van frank.van.der.zandt@gmail.com naar zandtkasteel@gmail.com in app.js, admin.js, admin-messages.js, admin-presence.js, competition.js, firestore.rules, functions/index.js en de oude regelbestanden (ook archief). Cache-versie (sw.js en ?v=) verhoogd naar 8.79.
+LET OP, drie stappen:
+1. Firestore-regels: Firebase-console > Firestore Database > Regels, plak de volledige inhoud van firestore.rules en klik op Publiceren.
+2. Cloud Functions: opnieuw deployen (firebase deploy --only functions), anders blijft de server het oude adres als eigenaar zien.
+3. Commit en push de overige bestanden, Ctrl+Shift+R. Log daarna in met zandtkasteel@gmail.com.
+Het oude account is daarna geen beheerder meer. Gebruikersgegevens hangen aan het Google-account, dus het nieuwe account begint zonder de voortgang van het oude. Niet live getest.

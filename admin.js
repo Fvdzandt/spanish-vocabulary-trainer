@@ -2,7 +2,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import {firebaseConfig} from './firebase-config.js';
-const $=id=>document.getElementById(id),owner='frank.van.der.zandt@gmail.com';
+const $=id=>document.getElementById(id),owner='zandtkasteel@gmail.com';
 const status=text=>$('status').textContent=text;
 if(firebaseConfig.apiKey==='REPLACE_ME')status('Vul eerst firebase-config.js in.');
 else {
@@ -52,7 +52,7 @@ Veel plezier met oefenen!
 
 Groeten,
 Frank van der Zandt
-Vragen: frank.van.der.zandt@gmail.com`;}
+Vragen: zandtkasteel@gmail.com`;}
  $('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText($('inviteText').value);status('Uitnodigingstekst gekopieerd.');}catch(e){$('inviteText').select();status('Selecteer en kopieer de uitnodigingstekst handmatig.');}};
  $('refresh').onclick=refresh;
  $('invite').onsubmit=async e=>{e.preventDefault();try{const address=$('email').value.trim();await call('adminInvite',{email:address});$('inviteText').value=invitation(address);$('email').value='';status('Gebruiker uitgenodigd. Kopieer de tekst en verstuur die zelf.');await refresh();}catch(e){status('Uitnodigen mislukt: '+e.message);}};

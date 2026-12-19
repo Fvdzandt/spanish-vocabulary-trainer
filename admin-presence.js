@@ -4,7 +4,7 @@ import {getFirestore,collection,getDocs,doc,updateDoc,serverTimestamp} from 'htt
 import {firebaseConfig} from './firebase-config.js';
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 
-const OWNER='frank.van.der.zandt@gmail.com',ACTIVE_MS=150000;
+const OWNER='zandtkasteel@gmail.com',ACTIVE_MS=150000;
 let user=null,heartbeatTimer=null,refreshTimer=null,busy=false;
 const button=document.createElement('button');button.type='button';button.id='adminPresenceButton';button.hidden=true;button.textContent='👥 Gebruikers online';
 const dialog=document.createElement('dialog');dialog.id='adminPresenceDialog';

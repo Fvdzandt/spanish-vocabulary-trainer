@@ -4,7 +4,7 @@ import {getFirestore,collection,addDoc,query,where,onSnapshot,doc,updateDoc,dele
 
 // v8.28. The Firebase rules, not the UI, enforce access control.
 const db=getFirestore(getApp()),auth=getAuth(getApp());
-const OWNER='frank.van.der.zandt@gmail.com';
+const OWNER='zandtkasteel@gmail.com';
 const $=id=>document.getElementById(id);
 const locale=()=>['nl','en','es'].includes(localStorage.getItem('spaans-a1-ui-language'))?localStorage.getItem('spaans-a1-ui-language'):'nl';
 const L={

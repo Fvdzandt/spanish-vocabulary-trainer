@@ -46,7 +46,7 @@ async function loadUsername(){
 }
 onAuthStateChanged(auth,async u=>{if(!u)document.body.classList.remove('challenge-quiz-active');user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
- $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='frank.van.der.zandt@gmail.com');$('myChallenges').hidden=!u;if($('challengeStatusSummary'))$('challengeStatusSummary').hidden=!u;$('setup').hidden=!u;$('join').hidden=true;
+ $('allScoresSection').hidden=!(u&&u.email?.toLowerCase()==='zandtkasteel@gmail.com');$('myChallenges').hidden=!u;if($('challengeStatusSummary'))$('challengeStatusSummary').hidden=!u;$('setup').hidden=!u;$('join').hidden=true;
  if(u){await loadUsername();void loadDirectory();$('simpleLeaderboard').hidden=false;void loadLeaderboard();if(challengeUnsub){challengeUnsub();challengeUnsub=null;}refreshOnOpen();}else{username='';$('myChallengesList').replaceChildren();$('simpleLeaderboard').hidden=true;if(challengeUnsub)challengeUnsub();challengeUnsub=null;}
 });
 const norm=s=>String(s||'').trim().toLowerCase();
@@ -115,7 +115,7 @@ $('next').onclick=async()=>{index++;if(index<game.questions.length){show();retur
 $('loadAllScores').addEventListener('click',async()=>{
  const box=$('allScoresList'),status=$('allScoresStatus'),button=$('loadAllScores');
  box.replaceChildren();
- if(!user||user.email?.toLowerCase()!=='frank.van.der.zandt@gmail.com'){status.textContent='Alleen beschikbaar voor de beheerder.';return;}
+ if(!user||user.email?.toLowerCase()!=='zandtkasteel@gmail.com'){status.textContent='Alleen beschikbaar voor de beheerder.';return;}
  button.disabled=true;status.textContent='Resultaten ophalen...';
  try{
   const games=await getDocs(collection(db,'competitions'));

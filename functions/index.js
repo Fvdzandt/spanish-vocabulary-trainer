@@ -3,7 +3,7 @@ const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const admin=require('firebase-admin');
 admin.initializeApp();
 const db=admin.firestore();
-const OWNER='frank.van.der.zandt@gmail.com';
+const OWNER='zandtkasteel@gmail.com';
 const norm=v=>String(v||'').trim().toLowerCase();
 function checkAdmin(request){if(!request.auth||!request.auth.token.email_verified||norm(request.auth.token.email)!==OWNER)throw new HttpsError('permission-denied','Alleen de eigenaar.');}
 function requireAuth(request){if(!request.auth||!request.auth.token.email_verified)throw new HttpsError('unauthenticated','Log in met een geverifieerd Google-account.');}

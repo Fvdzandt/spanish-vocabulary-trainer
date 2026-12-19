@@ -15,7 +15,7 @@ service cloud.firestore {
     function owner() {
       return signed()
         && request.auth.token.email ==
-          'frank.van.der.zandt@gmail.com';
+          'zandtkasteel@gmail.com';
     }
 
     function self(uid) {
