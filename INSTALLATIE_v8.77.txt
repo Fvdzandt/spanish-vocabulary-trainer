@@ -1,0 +1,1 @@
+Versie 8.77: in de uitdagingsquiz was de vraag onleesbaar (witte tekst op lichte achtergrond) bij een toestel in donkere modus. Kleuren van de quizkaart vastgezet in competition.html. Vervang bestanden in bestaande GitHub-map, commit en push, Ctrl+Shift+R. Niet live getest.
